@@ -228,3 +228,8 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}
   .login-actions{margin-top:auto;padding-top:28px}
   .login-options{margin-top:13px}
 }
+
+/* Stacked Punyalan brand lockup */
+.login-brand .brand-lockup-stacked{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
+.login-brand .brand-lockup-stacked .brand-mark{flex:none}
+.login-brand .brand-lockup-stacked .brand-name{display:block;line-height:1;font-size:20px}
