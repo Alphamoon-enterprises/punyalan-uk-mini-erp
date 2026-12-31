@@ -362,3 +362,143 @@ A feature is not complete merely because its screen exists. It should:
 ## Project status
 
 This README describes the **product blueprint and intended direction**. It is not a declaration that every listed feature has been implemented. Final architecture, detailed workflows, integrations, regulatory configuration and release priorities should be confirmed as the project progresses.
+
+
+---
+
+## 14. Naming conventions and coding standards
+
+These conventions are the project's baseline for consistent, readable and maintainable code. They are intentionally stack-agnostic until the final framework and tooling are confirmed. Apply the equivalent convention consistently if the selected language or framework has an established standard.
+
+### 14.1 Naming conventions
+
+| Area | Convention | Example |
+|---|---|---|
+| Folders and general file names | `kebab-case` | `sales-orders/`, `order-summary.ts` |
+| UI components | `PascalCase` | `OrderSummary`, `CustomerProfile` |
+| Component files | Match the component name where practical | `OrderSummary.tsx` |
+| Variables and functions | `camelCase` | `customerBalance`, `calculateCommission()` |
+| Boolean variables | Use clear prefixes such as `is`, `has`, `can`, `should` | `isApproved`, `canEditOrder` |
+| Constants | `UPPER_SNAKE_CASE` for true module-wide constants | `DEFAULT_CURRENCY` |
+| Types, interfaces, classes and enums | `PascalCase` | `SalesOrder`, `PaymentStatus` |
+| Custom hooks (when supported) | `use` + `camelCase` | `useCustomerOrders` |
+| Database tables and columns | `snake_case` | `sales_orders`, `created_at` |
+| API resource paths | Lowercase, plural, kebab-case | `/api/v1/sales-orders` |
+| Environment variables | `UPPER_SNAKE_CASE` | `DATABASE_URL` |
+| CSS design tokens | Consistent semantic names | `--color-primary`, `--surface-card` |
+| Tests | Name after the unit or feature being tested | `order-summary.test.ts` |
+
+**Additional naming rules**
+- Use business language consistently: prefer `salesOrder`, `purchaseOrder`, `customer`, `supplier`, `stockMovement` and `payment` over vague names such as `data1`, `itemObj` or `processThing`.
+- Avoid unexplained abbreviations. Use established domain abbreviations such as PO, SO, SKU and GBP only where their meaning is clear.
+- Use singular names for one entity and plural names for collections.
+- Name functions after the action they perform: `approveSalesOrder()`, `allocateStock()`, `recordPayment()`.
+- Use explicit status names and avoid ambiguous booleans where a state or enum is more appropriate.
+- Never use display labels as internal identifiers. Keep stable IDs separate from editable names and labels.
+- Do not put personal names, customer names, secrets or environment-specific values into source identifiers.
+
+### 14.2 Project and module organisation
+
+- Organise code by business domain or feature where practical: authentication, users, customers, products, purchasing, sales, inventory, fulfilment, payments, expenses and notifications.
+- Keep shared UI components, design tokens, utilities and domain logic in clearly defined shared locations.
+- Separate presentation, application/workflow logic, domain rules and data-access responsibilities.
+- Keep files focused; split large modules when they become difficult to understand, test or maintain.
+- Avoid circular dependencies and avoid importing internal implementation details across feature boundaries.
+- Keep configuration separate from business logic.
+- Do not create duplicate implementations of the same business rule in multiple screens or services.
+
+### 14.3 Code quality and style
+
+- Use the formatter and linter selected for the project; formatting must be automated and consistent.
+- Follow the official style guide for the chosen language and framework.
+- Prefer readable, straightforward code over clever or overly compressed expressions.
+- Use descriptive names and small, single-purpose functions.
+- Keep functions and components focused on one responsibility.
+- Avoid deeply nested conditionals; use early returns or clear guard clauses where appropriate.
+- Avoid unexplained magic numbers and strings; define named constants or configuration values.
+- Use strict typing where the language supports it. Avoid unsafe type casts and untyped escape hatches unless justified and documented.
+- Handle errors explicitly. Do not silently swallow exceptions or return misleading success states.
+- Validate untrusted input at system boundaries and validate business invariants in the appropriate domain/service layer.
+- Use asynchronous operations safely; show loading and failure states and prevent duplicate submissions where relevant.
+- Remove dead code, temporary debugging statements and unused dependencies before merging.
+
+### 14.4 Business logic and data integrity
+
+- Keep important business rules in a reusable domain or service layer, not only in UI components.
+- Treat stock movements, payment allocations, order approvals and document numbering as transaction-sensitive operations.
+- Use database transactions or equivalent atomic operations for multi-step changes that must succeed or fail together.
+- Use server-generated timestamps for authoritative audit events; store timestamps in a consistent machine-readable format and format them for display in the UI.
+- Store money as integer minor units (for example, pence) or an appropriate precise decimal type; never use binary floating-point arithmetic for financial calculations.
+- Store currency explicitly with monetary values. Do not assume every future transaction is GBP.
+- Preserve historical prices, commission agreements and transaction snapshots; do not silently rewrite history when current settings change.
+- Use explicit status transitions and validate whether a transition is allowed.
+- Make retryable operations idempotent where possible, especially payment callbacks, imports, notifications and document-number generation.
+- Record who performed sensitive actions, what changed, and when.
+
+### 14.5 Database and API standards
+
+- Use stable primary identifiers; do not rely on names, email addresses or phone numbers as record identity.
+- Use consistent foreign-key relationships and enforce referential integrity.
+- Add indexes based on real query patterns, especially for customer ownership, order status, dates and frequently searched identifiers.
+- Define database constraints for required fields, uniqueness and valid ranges wherever possible.
+- Manage schema changes through version-controlled, ordered migrations; do not make undocumented production schema edits.
+- Keep API request and response shapes predictable and documented.
+- Use consistent HTTP methods and status codes; return structured errors without exposing stack traces or internal secrets.
+- Validate authentication and authorisation on every protected server-side operation.
+- Paginate potentially large collections and support deliberate filtering and sorting.
+- Version public or externally consumed APIs when breaking changes are introduced.
+
+### 14.6 Security and privacy in code
+
+- Never commit API keys, passwords, private keys, access tokens, service-account files or real customer data.
+- Keep secrets in approved environment or secret-management facilities; commit only safe example placeholders.
+- Treat all client input, uploaded files, external API responses and assistant-generated content as untrusted.
+- Enforce access rules on the server/data layer; frontend visibility is not a security boundary.
+- Apply least-privilege access to users, services, storage and integrations.
+- Avoid logging passwords, tokens, full payment details or unnecessary personal information.
+- Use secure, expiring and access-controlled links for private documents.
+- Review dependencies and remove packages that are unnecessary or unmaintained.
+
+### 14.7 Testing standards
+
+- Add unit tests for calculations and domain rules, especially pricing, commissions, stock allocation, payment allocation and status transitions.
+- Add integration tests for database operations, authentication, authorisation and API workflows.
+- Add end-to-end tests for critical journeys such as customer order creation, administrator approval, stock dispatch and payment recording.
+- Test permission boundaries, including attempts to access another agent's customers or restricted financial data.
+- Test edge cases: partial fulfilment, cancellation, duplicate submissions, concurrent stock allocation, rounding, missing data and failed network requests.
+- Use synthetic or anonymised test data; never copy live customer or payment data into test fixtures.
+- A bug fix should include a regression test where practical.
+
+### 14.8 Git and contribution workflow
+
+- Use short, descriptive branch names, for example `feature/customer-management`, `fix/stock-allocation-race` and `docs/readme-blueprint`.
+- Use Conventional Commits where practical: `feat:`, `fix:`, `docs:`, `refactor:`, `test:`, `chore:` and `build:`.
+- Keep commits focused on one logical change.
+- Do not commit generated build output, local environment files, credentials, temporary exports or uploaded customer documents.
+- Review the diff before committing; remove accidental formatting churn and unrelated changes.
+- Run formatting, linting, type checks and relevant tests before merging.
+- Prefer small, reviewable pull requests with a clear purpose, implementation notes and test evidence.
+- Update documentation when behaviour, configuration, setup or business rules change.
+
+### 14.9 Documentation and comments
+
+- Document why a non-obvious decision exists, not what an obvious line of code does.
+- Explain business rules, assumptions, edge cases and external integration requirements near the relevant implementation.
+- Keep public functions, complex services and shared components documented where their contract is not self-evident.
+- Update README and setup documentation when developer workflows or project requirements change.
+- Keep examples free of real secrets and personal information.
+
+### 14.10 Completion checklist
+
+Before considering a change ready:
+- [ ] Naming and folder conventions are followed.
+- [ ] Formatting, linting and type checks pass.
+- [ ] Relevant tests pass and new business rules have suitable coverage.
+- [ ] Permissions are enforced on the backend.
+- [ ] Financial and stock operations preserve data integrity.
+- [ ] Loading, empty, success and error states are handled.
+- [ ] Both Light and Dark themes are supported where UI is affected.
+- [ ] No secrets, personal data or temporary debug code are committed.
+- [ ] Documentation is updated where necessary.
+
+**Tooling note:** exact formatter, linter, test runner, framework-specific file conventions and CI commands will be recorded here after the technology stack is finalised. Do not introduce a second tool or competing convention without an explicit project decision.
