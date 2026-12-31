@@ -24,12 +24,6 @@ function App() {
     <div className="ambient ambient-one" /><div className="ambient ambient-two" />
     <header className="topbar">
       <BrandMark />
-      <div className="topbar-actions">
-        <span className="secure-label"><AppIcon name="shield-check" size="sm" /> Secure workspace</span>
-        <button className="icon-button theme-toggle" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setDark(v => !v)}>
-          {dark ? <AppIcon name="sun" size="md" /> : <AppIcon name="moon" size="md" />}
-        </button>
-      </div>
     </header>
 
     <section className="auth-layout" aria-label="Sign in to Punyalan">
