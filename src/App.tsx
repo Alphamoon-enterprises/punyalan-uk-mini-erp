@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
 import { AppIcon } from './components/ui/AppIcon';
 
 type Notice = 'google' | 'passkey' | null;
@@ -14,82 +13,62 @@ function BrandMark() {
 function App() {
   const [notice, setNotice] = useState<Notice>(null);
   const [helpOpen, setHelpOpen] = useState(false);
-  const [dark, setDark] = useState(false);
+  const [remember, setRemember] = useState(true);
+
   const showNotice = (kind: Exclude<Notice, null>) => {
     setNotice(kind);
     window.setTimeout(() => setNotice(null), 4200);
   };
 
-  return <main className={dark ? 'app-shell theme-dark' : 'app-shell'}>
-    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-    <header className="topbar">
-      <BrandMark />
-    </header>
+  return <main className="app-shell login-minimal">
+    <section className="login-frame" aria-label="Sign in to Punyalan">
+      <header className="login-brand"><BrandMark /></header>
 
-    <section className="auth-layout" aria-label="Sign in to Punyalan">
-      <div className="welcome-panel">
-        <div className="welcome-copy">
-          <div className="eyebrow"><span className="eyebrow-dot" /> BUSINESS, IN BALANCE</div>
-          <h1>Make room for<br /><em>better work.</em></h1>
-          <p className="welcome-description">One thoughtful workspace for the people, products and everyday decisions that keep your business moving.</p>
-          <div className="trust-note">
-            <div className="trust-icon"><AppIcon name="lock-keyhole" size="md" /></div>
-            <div><strong>Your work stays yours.</strong><span>Private access, built around your role.</span></div>
-          </div>
+      <div className="login-content">
+        <div className="form-heading">
+          <h1>Welcome back<span>.</span></h1>
+          <p>Sign in to continue.</p>
         </div>
-        <div className="decorative-art" aria-hidden="true">
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-          <div className="art-card art-card-back"><span /><span /><span /></div>
-          <div className="art-card art-card-front">
-            <div className="art-card-top"><div className="art-mini-mark">P</div><span>WORKSPACE</span><i /></div>
-            <div className="art-lines"><b /><b /><b /></div>
-            <div className="art-card-bottom"><div /><div /><div /></div>
-          </div>
-          <div className="art-sparkle sparkle-one"><AppIcon name="sparkles" size="lg" /></div><div className="art-sparkle sparkle-two"><span /></div>
+
+        <div className="login-actions">
+          <button className="google-button" type="button" onClick={() => showNotice('google')}>
+            <span className="google-g" aria-hidden="true">G</span>
+            <span>Continue with Google</span>
+          </button>
+          <button className="fingerprint-button" type="button" aria-label="Sign in with a passkey" title="Use a passkey" onClick={() => showNotice('passkey')}>
+            <AppIcon name="fingerprint" size="md" />
+          </button>
         </div>
-        <div className="welcome-footer"><span>BUILT FOR THE WAY YOU WORK</span><span>01 — SIMPLE BY DESIGN</span></div>
+
+        <div className="login-options">
+          <button className="help-link" type="button" onClick={() => setHelpOpen(true)}>Trouble signing in?</button>
+          <label className="remember-option">
+            <input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} />
+            <span>Remember me</span>
+          </label>
+        </div>
       </div>
 
-      <div className="form-panel">
-        <div className="auth-card">
-          <div className="mobile-brand"><BrandMark /></div>
-          <div className="form-heading">
-            <div className="form-kicker">YOUR WORKSPACE AWAITS</div>
-            <h2>Welcome back<span>.</span></h2>
-            <p>Sign in to continue to your Punyalan workspace.</p>
-          </div>
-          <div className="sign-in-actions">
-            <button className="google-button" type="button" onClick={() => showNotice('google')}>
-              <span className="google-g" aria-hidden="true">G</span><span>Continue with Google</span><AppIcon name="arrow-right" size="md" className="button-arrow" />
-            </button>
-            <div className="separator"><span /><small>OR</small><span /></div>
-            <button className="passkey-button" type="button" onClick={() => showNotice('passkey')}>
-              <span className="passkey-icon"><AppIcon name="fingerprint" size="lg" /></span>
-              <span className="passkey-copy"><strong>Use a passkey</strong><small>Fingerprint, face or device screen lock</small></span>
-              <ArrowRight className="passkey-arrow" size={18} />
-            </button>
-          </div>
-          <div className="privacy-note"><AppIcon name="shield-check" size="sm" /><span>Your sign-in is protected. We never see your device biometrics.</span></div>
-          <button className="help-link" type="button" onClick={() => setHelpOpen(true)}><AppIcon name="circle-help" size="sm" /> Having trouble signing in?</button>
-        </div>
-        <footer className="form-footer"><span>© 2027 Punyalan Ltd.</span><span className="footer-status"><i /> AUTHENTICATION PREVIEW</span></footer>
-      </div>
+      <footer className="login-footer">
+        <span>Made by a mallu, for a Laddu!</span>
+        <span>Powered by <b>Keshu BI</b></span>
+      </footer>
     </section>
 
     {notice && <div className="toast" role="status">
       <div className="toast-icon"><AppIcon name="check" size="sm" /></div>
       <div><strong>{notice === 'google' ? 'Google sign-in preview' : 'Passkey preview'}</strong>
-        <span>{notice === 'google' ? 'Google authentication will be connected in a later phase.' : 'Passkey registration and verification are not connected yet.'}</span></div>
+        <span>{notice === 'google' ? 'Google authentication is not connected yet.' : 'Passkey authentication is not connected yet.'}</span></div>
       <button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><AppIcon name="x" size="sm" /></button>
     </div>}
 
     {helpOpen && <div className="modal-backdrop" role="presentation" onClick={() => setHelpOpen(false)}>
       <section className="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" onClick={event => event.stopPropagation()}>
         <button className="modal-close icon-button" type="button" aria-label="Close help" onClick={() => setHelpOpen(false)}><AppIcon name="x" size="md" /></button>
-        <div className="modal-icon"><AppIcon name="mail" size="lg" /></div>
-        <div className="form-kicker">SIGN-IN SUPPORT</div><h3 id="help-title">A little help?</h3>
-        <p>This is an interface preview. Google sign-in, passkeys and account recovery will become available after the authentication service is integrated.</p>
-        <button className="modal-done" type="button" onClick={() => setHelpOpen(false)}>Got it <AppIcon name="arrow-right" size="sm" /></button>
+        <div className="form-kicker">SIGN-IN SUPPORT</div>
+        <h3 id="help-title">Need a hand?</h3>
+        <p>Google sign-in and passkeys will be available once authentication is connected.</p>
+        <button className="modal-done" type="button" onClick={() => setHelpOpen(false)}>Got it</button>
       </section>
     </div>}
   </main>;
