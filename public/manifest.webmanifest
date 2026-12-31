@@ -1,0 +1,7 @@
+{
+  "id": "./", "name": "Punyalan UK Mini ERP", "short_name": "Punyalan",
+  "description": "A calmer workspace for Punyalan business operations.",
+  "start_url": "./", "scope": "./", "display": "standalone",
+  "background_color": "#f7f5ef", "theme_color": "#f7f5ef", "orientation": "any",
+  "icons": [{ "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
