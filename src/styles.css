@@ -353,3 +353,155 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}
   .reference-hero h1{font-size:clamp(60px,14vw,74px)}
   .reference-actions{padding-top:clamp(48px,9vh,84px)}
 }
+
+
+
+/* Pixel-proportion layout from the supplied Canva auth reference */
+.auth-reference{
+  min-height:100svh;
+  height:100svh;
+  padding:0;
+  overflow:hidden;
+  background:#111116;
+}
+.reference-screen{
+  width:100%;
+  max-width:620px;
+  height:100svh;
+  min-height:0;
+  border-radius:0;
+  padding:clamp(40px,10.5svh,150px) clamp(28px,10.2vw,64px) clamp(42px,4.6svh,68px);
+  background:#f0ebf7;
+}
+.reference-header{flex:0 0 auto}
+.reference-brand{
+  gap:8px;
+  font-family:"DM Sans",sans-serif;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.055em;
+}
+.reference-mark{
+  width:54px;
+  height:54px;
+  border-radius:10px;
+  background:#7055c8;
+  font-family:"DM Sans",sans-serif;
+  font-size:43px;
+  font-weight:800;
+  line-height:1;
+}
+.reference-hero{
+  margin-top:clamp(132px,18.8svh,250px);
+  flex:0 0 auto;
+}
+.reference-hero h1{
+  margin:0;
+  color:#302d3d;
+  font-family:"Oswald",sans-serif;
+  font-size:clamp(64px,13.2vw,82px);
+  font-weight:700;
+  line-height:1.17;
+  letter-spacing:-.025em;
+}
+.reference-hero p{
+  margin:15px 0 0 7px;
+  color:#17151d;
+  font-family:"DM Sans",sans-serif;
+  font-size:clamp(15px,3.5vw,18px);
+  font-weight:500;
+  line-height:1.45;
+}
+.reference-actions{
+  margin-top:auto;
+  padding-top:clamp(34px,5.4svh,78px);
+  flex:0 0 auto;
+}
+.reference-continue{
+  min-height:64px;
+  border-radius:12px;
+  background:#49377f;
+  font-family:"DM Sans",sans-serif;
+  font-size:18px;
+  font-weight:500;
+}
+.reference-google{
+  left:clamp(20px,7.5%,30px);
+  font-family:Arial,sans-serif;
+  font-size:27px;
+  font-weight:800;
+  color:#fff;
+  line-height:1;
+}
+.reference-continue>svg{right:clamp(18px,7.5%,30px);width:31px;height:31px}
+.reference-fingerprint{
+  width:42px;
+  height:40px;
+  margin:12px auto 28px;
+  color:#96919e;
+}
+.reference-fingerprint svg{width:30px;height:30px;stroke-width:1.45}
+.reference-options{
+  color:#514d5c;
+  font-family:"DM Sans",sans-serif;
+  font-size:12px;
+  font-weight:500;
+}
+.reference-options button{font-size:12px}
+.reference-options label{font-size:12px;gap:5px}
+.reference-options input{
+  width:15px;
+  height:15px;
+  accent-color:#7137ed;
+}
+.reference-shape-top{
+  width:74%;
+  height:34%;
+  top:-3%;
+  left:-10%;
+  border-radius:0 0 45% 24%;
+  transform:rotate(-14deg);
+}
+.reference-shape-side{
+  width:32%;
+  height:22%;
+  right:20%;
+  top:12%;
+  opacity:.85;
+  transform:rotate(-15deg);
+}
+.reference-shape-bottom{
+  width:52%;
+  height:25%;
+  right:-9%;
+  bottom:-8%;
+  border-radius:55% 0 0 0;
+  transform:rotate(23deg);
+}
+@media(min-width:700px){
+  .auth-reference{padding:24px 16px}
+  .reference-screen{
+    height:calc(100svh - 48px);
+    min-height:620px;
+    border-radius:30px;
+    padding:clamp(48px,8svh,110px) 58px 48px;
+  }
+  .reference-hero{margin-top:clamp(120px,17svh,190px)}
+}
+@media(max-width:480px){
+  .auth-reference{padding:0}
+  .reference-screen{
+    width:100%;
+    height:100svh;
+    min-height:0;
+    padding:clamp(40px,10.5svh,110px) 10.2% clamp(42px,4.6svh,58px);
+    border-radius:0;
+  }
+  .reference-hero{margin-top:clamp(132px,18.8svh,205px)}
+  .reference-hero h1{font-size:clamp(64px,13.2vw,78px);line-height:1.17}
+  .reference-hero p{font-size:clamp(15px,3.5vw,17px)}
+  .reference-actions{padding-top:clamp(34px,5.4svh,65px)}
+  .reference-continue{min-height:64px}
+  .reference-fingerprint{margin:12px auto 28px}
+  .reference-options{font-size:12px}
+}
