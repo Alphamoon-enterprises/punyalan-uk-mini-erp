@@ -14,8 +14,7 @@ function App() {
 
   return <main className="app-shell auth-reference">
     <section className="reference-screen" aria-label="Punyalan welcome and sign in">
-      <div className="reference-shape reference-shape-top" aria-hidden="true" />
-      <div className="reference-shape reference-shape-bottom" aria-hidden="true" />
+      <div className="reference-watermark" aria-hidden="true"><AppIcon name="shapes" size="xl" /></div>
 
       <div className="reference-content">
         <header className="reference-header"><BrandMark /></header>
