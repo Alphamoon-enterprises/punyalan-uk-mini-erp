@@ -100,3 +100,16 @@ button:focus-visible{outline:3px solid rgba(121,105,233,.38);outline-offset:3px}
 .login-minimal .toast{font-size:11px}
 @media(min-width:760px){.login-frame{width:min(100%,620px)}}
 @media(max-width:480px){.login-frame{padding:27px 25px 18px}.login-content{padding:48px 0 62px}.login-minimal .form-heading{margin-bottom:32px}.login-minimal .form-heading h1{font-size:34px}.login-minimal .google-button{min-height:56px}.login-options{margin-top:25px}.login-footer{font-size:8px}}
+
+
+/* Login alignment and quieter passkey affordance */
+.login-content{min-height:min(610px,calc(100svh - 170px));margin-top:auto;margin-bottom:clamp(30px,7vh,76px);display:flex;flex-direction:column}
+.login-minimal .form-heading{margin-bottom:0}
+.login-actions{margin-top:auto;padding-top:42px;gap:12px}
+.fingerprint-button{width:38px;height:34px;color:#aaa6b7}
+.fingerprint-button:hover{background:#f0eef5;color:#8c879b}
+.login-options{margin-top:20px}
+@media(max-width:480px){
+.login-content{min-height:calc(100svh - 190px);margin-bottom:clamp(22px,5vh,48px);padding:34px 0 30px}
+.login-actions{padding-top:30px}
+}
