@@ -109,7 +109,7 @@ function App() {
 
         <div className="page-content">
           <section className="welcome-row">
-            <div><p className="eyebrow">THURSDAY, 8 JANUARY 2027</p><h1>Good morning, Sumin <span>✳</span></h1><p className="subheading">Here's what's happening with your business today.</p></div>
+            <div><p className="eyebrow">FRIDAY, 8 JANUARY 2027</p><h1>Good morning, Sumin <span>✳</span></h1><p className="subheading">Here's what's happening with your business today.</p></div>
             <button className="primary-button" onClick={() => setActivePage("sales")}><Plus size={17}/> Create sales order</button>
           </section>
 
