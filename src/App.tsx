@@ -36,7 +36,7 @@ function App() {
             <span>Continue with Google</span>
           </button>
           <button className="fingerprint-button" type="button" aria-label="Sign in with a passkey" title="Use a passkey" onClick={() => showNotice('passkey')}>
-            <AppIcon name="fingerprint" size="md" />
+            <AppIcon name="fingerprint" size="lg" />
           </button>
         </div>
 
