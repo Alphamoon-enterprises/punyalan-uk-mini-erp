@@ -1,0 +1,16 @@
+{
+  "id": "/punyalan-uk-mini-erp/",
+  "name": "Punyalan UK Mini ERP",
+  "short_name": "Punyalan ERP",
+  "description": "A simple mobile business workspace for Punyalan UK.",
+  "start_url": "/punyalan-uk-mini-erp/",
+  "scope": "/punyalan-uk-mini-erp/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8f7fc",
+  "theme_color": "#8172ee",
+  "icons": [
+    { "src": "/punyalan-uk-mini-erp/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/punyalan-uk-mini-erp/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
