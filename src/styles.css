@@ -308,3 +308,48 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}
   .reference-actions{padding-top:clamp(54px,10vh,92px)}
   .reference-continue{min-height:62px}
 }
+
+
+/* Reference-led auth positioning and typography refinement */
+:root{
+  --font-display:"Oswald",sans-serif;
+  --font-body:"DM Sans",sans-serif;
+}
+.auth-reference{
+  --ref-bg:#f0ebf7;
+  --ref-ink:#302d3d;
+  --ref-violet:#49377f;
+  --ref-lavender:#ded4f2;
+  background:#111116;
+}
+.reference-screen{
+  background:var(--ref-bg);
+}
+.reference-hero{
+  margin-top:clamp(132px,18vh,230px);
+}
+.reference-hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(62px,13vw,82px);
+  font-weight:700;
+  line-height:1.04;
+  letter-spacing:-.035em;
+}
+.reference-hero p{
+  font-family:var(--font-body);
+  font-size:clamp(15px,3.5vw,18px);
+  font-weight:500;
+}
+.reference-continue{
+  background:var(--ref-violet);
+  font-family:var(--font-body);
+  font-weight:500;
+}
+.reference-options{
+  font-family:var(--font-body);
+}
+@media(max-width:480px){
+  .reference-hero{margin-top:clamp(132px,18vh,220px)}
+  .reference-hero h1{font-size:clamp(60px,14vw,74px)}
+  .reference-actions{padding-top:clamp(48px,9vh,84px)}
+}
