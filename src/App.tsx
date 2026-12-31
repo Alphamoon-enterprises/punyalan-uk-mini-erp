@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, type FormEvent } from "react";
 import {
   Bell, Bot, ChevronDown, ChevronRight, CircleHelp, Command, LayoutDashboard,
   Menu, Moon, Plus, Search, Send, Settings2, Sun, X,
@@ -90,8 +90,8 @@ function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <div className="help-card"><CircleHelp size={18}/><div><strong>Need a hand?</strong><span>Ask Keshu AI anytime.</span></div></div>
-          <div className="profile-row"><div className="profile-avatar">S</div><div><strong>Sumin</strong><span>Business Admin · Preview</span></div><MoreHorizontal size={18}/></div>
+          <button className="help-card" onClick={() => setAssistantOpen(true)}><CircleHelp size={18}/><div><strong>Need a hand?</strong><span>Ask Keshu AI anytime.</span></div></button>
+          <button className="profile-row" onClick={() => setActivePage("team")}><div className="profile-avatar">S</div><div><strong>Sumin</strong><span>Business Admin · Preview</span></div><MoreHorizontal size={18}/></button>
         </div>
       </aside>
 
@@ -107,7 +107,7 @@ function App() {
             <button className="search-trigger" onClick={() => setActivePage("search")}><Search size={16}/><span>Search anything...</span><kbd><Command size={11}/> K</kbd></button>
             <button className="icon-button theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle theme">{darkMode ? <Sun size={18}/> : <Moon size={18}/>}</button>
             <button className="icon-button notification-button" onClick={() => setActivePage("notifications")} aria-label="Notifications"><Bell size={18}/><i/></button>
-            <div className="topbar-avatar">S</div>
+            <button className="topbar-avatar" onClick={() => setActivePage("team")} aria-label="Open profile">S</button>
           </div>
         </header>
 
@@ -189,6 +189,7 @@ const moduleContent: Record<string, { kicker: string; description: string; stats
     {cells:["Sumin","sumin@punyalan.co.uk","Business Admin","Just now","02 Jan 2027","Active"],status:"Active"},{cells:["Alphamon Super Admin","admin@alphamoon.in","Super Admin","Today","01 Jan 2027","Active"],status:"Active"},{cells:["Meera Nair","meera@punyalan.co.uk","Sales Manager","Yesterday","03 Jan 2027","Active"],status:"Active"},{cells:["Arun Thomas","arun@punyalan.co.uk","Inventory","—","Invite sent","Invited"],status:"Invited"}]},
   settings: { kicker:"WORKSPACE SETTINGS", description:"Business profile, preferences, numbering and operational defaults.", primary:"Save changes", stats:[["Workspace","Punyalan UK"],["Currency","GBP (£)"],["Timezone","Europe/London"],["Financial year","April – March"]], columns:["SETTING","CURRENT VALUE","DESCRIPTION"], rows:[
     {cells:["Business name","Punyalan UK","Shown across documents and workspace"]},{cells:["Base currency","GBP (£)","Default currency for transactions"]},{cells:["Timezone","Europe/London","Used for dates and activity timestamps"]},{cells:["Order numbering","SO-YYYY-####","Automatic sales order reference format"]},{cells:["Low stock alerts","Enabled","Notify when stock reaches reorder level"]}]},
+  notifications: { kicker:"ACTIVITY CENTRE", description:"Review workspace alerts, approvals, stock warnings and payment reminders.", primary:"View sales orders", stats:[["Unread","3"],["Orders to review","8"],["Stock alerts","3"],["Payment reminders","2"]], columns:["NOTIFICATION","DETAIL","DATE","STATUS"], rows:[{cells:["Orders awaiting approval","8 orders need review","08 Jan 2027","Unread"],status:"Unread"},{cells:["Low stock alert","3 products below reorder level","08 Jan 2027","Unread"],status:"Unread"},{cells:["Overdue customer balances","2 accounts need follow-up","07 Jan 2027","Unread"],status:"Unread"}]},
   search: { kicker:"WORKSPACE SEARCH", description:"Search across orders, customers, products and documents.", primary:"Search", stats:[["Search scope","All modules"],["Recent searches","3"],["Indexed records","1,284"],["Demo mode","On"]], columns:["RESULT","TYPE","REFERENCE","UPDATED","STATUS"], rows:[{cells:["ABC Stores","Customer","CUS-001","08 Jan 2027","Active"]},{cells:["SO-2027-0018","Sales order","SO-2027-0018","08 Jan 2027","Processing"]},{cells:["Premium Basmati Rice 5kg","Product","PUN-001","07 Jan 2027","Active"]}]}
 };
 
@@ -230,7 +231,7 @@ function AuthPage({page,onNavigate}:{page:string;onNavigate:(page:string)=>void}
   const [password,setPassword]=useState("");
   const [name,setName]=useState("");
   const heading=page==="signup"?"Create your workspace account":page==="forgot-password"?"Reset your password":"Welcome back";
-  const submit=(event:React.FormEvent)=>{event.preventDefault();onNavigate("dashboard");};
+  const submit=(event:FormEvent)=>{event.preventDefault();onNavigate("dashboard");};
   return <main className="auth-screen"><section className="auth-card"><div className="auth-brand"><span className="brand-mark">P</span><div><strong>Punyalan UK</strong><small>MINI ERP</small></div></div><p className="eyebrow">BUSINESS WORKSPACE</p><h1>{heading}</h1><p className="subheading">{page==="login"?"Sign in to continue to your business workspace.":page==="signup"?"Set up your account to get started.":"Enter your email and we'll prepare a reset link."}</p><form onSubmit={submit} className="auth-form">{page==="signup"&&<label className="demo-field"><span>Your name</span><input required value={name} onChange={e=>setName(e.target.value)} placeholder="Full name"/></label>}<label className="demo-field"><span>Email address</span><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com"/></label>{page!=="forgot-password"&&<label className="demo-field"><span>Password</span><input required type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter password"/></label>}<button className="primary-button auth-submit" type="submit">{page==="signup"?"Create account":page==="forgot-password"?"Send reset link":"Sign in"}</button></form>{page==="login"?<><button className="auth-link" onClick={()=>onNavigate("forgot-password")}>Forgot password?</button><p className="auth-switch">New to Punyalan UK? <button onClick={()=>onNavigate("signup")}>Create an account</button></p></>:<p className="auth-switch"><button onClick={()=>onNavigate("login")}>Back to sign in</button></p>}<p className="auth-demo-note">Preview mode · Authentication is not connected yet. Submitting opens the demo workspace.</p></section></main>;
 }
 
