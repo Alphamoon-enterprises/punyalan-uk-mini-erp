@@ -69,11 +69,21 @@ Use the following palette as the initial design-token baseline. Keep colour valu
 - Never communicate order, payment or stock status by colour alone.
 
 ### Typography
-- **Preferred typeface:** Plus Jakarta Sans.
+- **Display and headings:** Plus Jakarta Sans.
+- **Body and interface text:** Inter.
+- Use the shared typography tokens in `src/styles.css`; avoid one-off font declarations.
 - Use a clear type scale with distinct page titles, section headings, body text, labels and supporting metadata.
 - Keep body text comfortably readable on mobile.
 - Use tabular numerals for monetary values, quantities, identifiers and dates where supported.
 - Use consistent UK formatting: dates as **DD/MM/YYYY**, currency displayed in **GBP (£)** by default.
+
+### Iconography
+- **Icon library:** Lucide React (`lucide-react`).
+- Render application icons through the shared `AppIcon` component at `src/components/ui/AppIcon.tsx`.
+- Standard stroke width is **1.5px** with outline-only rendering.
+- Use the shared size scale: 14px, 16px, 20px, 24px and 28px.
+- Use semantic names and accessible labels for icon-only controls; decorative icons should be hidden from assistive technology.
+- Do not mix icon families or use emoji as interface icons.
 
 ### Themes
 - Support **Light**, **Dark** and **System** appearance preferences.
