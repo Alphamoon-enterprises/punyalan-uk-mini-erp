@@ -100,3 +100,34 @@
   .metric-card{padding:10px}
   .metric-value,.sales-card .metric-value{font-size:21px}
 }
+
+
+/* Minimal mobile records and preview forms */
+.mobile-record-list{display:none}
+.clickable-row{cursor:pointer}
+.clickable-row:hover{background:var(--app-bg)}
+.module-form-panel,.module-detail-panel{padding:18px}
+.form-note{font-size:10px;color:var(--muted);margin:0 0 16px}
+.demo-field{display:flex;flex-direction:column;gap:6px;margin:0 0 14px;color:var(--muted);font-size:10px}
+.demo-field input,.demo-field textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:9px;padding:12px;background:var(--app-bg);color:var(--text);font:inherit;font-size:12px}
+.demo-field textarea{min-height:82px;resize:vertical}
+.module-detail-panel h2{font-size:14px;margin:0 0 10px}
+.detail-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:11px}
+.detail-row span{color:var(--muted)}
+.detail-row strong{text-align:right}
+.detail-actions{display:flex;gap:8px;margin-top:18px}
+@media(max-width:700px){
+ .desktop-record-table{display:none}
+ .mobile-record-list{display:block}
+ .mobile-record{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left;font:inherit}
+ .mobile-record-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+ .mobile-record-main strong{font-size:11px;font-weight:650}
+ .mobile-record-main small{font-size:9px;color:var(--muted);white-space:normal}
+ .mobile-record-end{display:flex;align-items:center;gap:6px;flex-shrink:0}
+ .mobile-record-end .status-pill{font-size:8px}
+ .module-stat-grid{display:none}
+ .module-toolbar{margin-bottom:4px}
+ .module-table-panel{padding:13px}
+ .module-table-footer{margin-top:8px}
+ .module-form-panel,.module-detail-panel{padding:15px}
+}
