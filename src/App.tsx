@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Check, Fingerprint, HelpCircle, LockKeyhole, Mail, Moon, ShieldCheck, Sparkles, Sun, X } from 'lucide-react';
+import { AppIcon } from './components/ui/AppIcon';
 
 type Notice = 'google' | 'passkey' | null;
 
@@ -24,9 +24,9 @@ function App() {
     <header className="topbar">
       <BrandMark />
       <div className="topbar-actions">
-        <span className="secure-label"><ShieldCheck size={15} /> Secure workspace</span>
+        <span className="secure-label"><AppIcon name="shield-check" size="sm" /> Secure workspace</span>
         <button className="icon-button theme-toggle" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setDark(v => !v)}>
-          {dark ? <Sun size={18} /> : <Moon size={18} />}
+          {dark ? <AppIcon name="sun" size="md" /> : <AppIcon name="moon" size="md" />}
         </button>
       </div>
     </header>
@@ -38,7 +38,7 @@ function App() {
           <h1>Make room for<br /><em>better work.</em></h1>
           <p className="welcome-description">One thoughtful workspace for the people, products and everyday decisions that keep your business moving.</p>
           <div className="trust-note">
-            <div className="trust-icon"><LockKeyhole size={18} /></div>
+            <div className="trust-icon"><AppIcon name="lock-keyhole" size="md" /></div>
             <div><strong>Your work stays yours.</strong><span>Private access, built around your role.</span></div>
           </div>
         </div>
@@ -50,7 +50,7 @@ function App() {
             <div className="art-lines"><b /><b /><b /></div>
             <div className="art-card-bottom"><div /><div /><div /></div>
           </div>
-          <div className="art-sparkle sparkle-one"><Sparkles size={19} /></div><div className="art-sparkle sparkle-two"><span /></div>
+          <div className="art-sparkle sparkle-one"><AppIcon name="sparkles" size="lg" /></div><div className="art-sparkle sparkle-two"><span /></div>
         </div>
         <div className="welcome-footer"><span>BUILT FOR THE WAY YOU WORK</span><span>01 — SIMPLE BY DESIGN</span></div>
       </div>
@@ -65,36 +65,36 @@ function App() {
           </div>
           <div className="sign-in-actions">
             <button className="google-button" type="button" onClick={() => showNotice('google')}>
-              <span className="google-g" aria-hidden="true">G</span><span>Continue with Google</span><ArrowRight className="button-arrow" size={18} />
+              <span className="google-g" aria-hidden="true">G</span><span>Continue with Google</span><AppIcon name="arrow-right" size="md" className="button-arrow" />
             </button>
             <div className="separator"><span /><small>OR</small><span /></div>
             <button className="passkey-button" type="button" onClick={() => showNotice('passkey')}>
-              <span className="passkey-icon"><Fingerprint size={21} /></span>
+              <span className="passkey-icon"><AppIcon name="fingerprint" size="lg" /></span>
               <span className="passkey-copy"><strong>Use a passkey</strong><small>Fingerprint, face or device screen lock</small></span>
               <ArrowRight className="passkey-arrow" size={18} />
             </button>
           </div>
-          <div className="privacy-note"><ShieldCheck size={16} /><span>Your sign-in is protected. We never see your device biometrics.</span></div>
-          <button className="help-link" type="button" onClick={() => setHelpOpen(true)}><HelpCircle size={16} /> Having trouble signing in?</button>
+          <div className="privacy-note"><AppIcon name="shield-check" size="sm" /><span>Your sign-in is protected. We never see your device biometrics.</span></div>
+          <button className="help-link" type="button" onClick={() => setHelpOpen(true)}><AppIcon name="circle-help" size="sm" /> Having trouble signing in?</button>
         </div>
         <footer className="form-footer"><span>© 2027 Punyalan Ltd.</span><span className="footer-status"><i /> AUTHENTICATION PREVIEW</span></footer>
       </div>
     </section>
 
     {notice && <div className="toast" role="status">
-      <div className="toast-icon"><Check size={16} /></div>
+      <div className="toast-icon"><AppIcon name="check" size="sm" /></div>
       <div><strong>{notice === 'google' ? 'Google sign-in preview' : 'Passkey preview'}</strong>
         <span>{notice === 'google' ? 'Google authentication will be connected in a later phase.' : 'Passkey registration and verification are not connected yet.'}</span></div>
-      <button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><X size={16} /></button>
+      <button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><AppIcon name="x" size="sm" /></button>
     </div>}
 
     {helpOpen && <div className="modal-backdrop" role="presentation" onClick={() => setHelpOpen(false)}>
       <section className="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" onClick={event => event.stopPropagation()}>
-        <button className="modal-close icon-button" type="button" aria-label="Close help" onClick={() => setHelpOpen(false)}><X size={18} /></button>
-        <div className="modal-icon"><Mail size={21} /></div>
+        <button className="modal-close icon-button" type="button" aria-label="Close help" onClick={() => setHelpOpen(false)}><AppIcon name="x" size="md" /></button>
+        <div className="modal-icon"><AppIcon name="mail" size="lg" /></div>
         <div className="form-kicker">SIGN-IN SUPPORT</div><h3 id="help-title">A little help?</h3>
         <p>This is an interface preview. Google sign-in, passkeys and account recovery will become available after the authentication service is integrated.</p>
-        <button className="modal-done" type="button" onClick={() => setHelpOpen(false)}>Got it <ArrowRight size={16} /></button>
+        <button className="modal-done" type="button" onClick={() => setHelpOpen(false)}>Got it <AppIcon name="arrow-right" size="sm" /></button>
       </section>
     </div>}
   </main>;
