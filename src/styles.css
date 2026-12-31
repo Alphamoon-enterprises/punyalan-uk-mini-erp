@@ -14,6 +14,11 @@
   --text-caption: .75rem;
   --text-button: .875rem;
   --text-kpi: 1.875rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
   --leading-display: 1.08;
   --leading-heading: 1.2;
   --leading-body: 1.65;
