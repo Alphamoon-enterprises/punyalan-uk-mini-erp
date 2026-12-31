@@ -148,3 +148,37 @@ button:focus-visible{outline:3px solid rgba(121,105,233,.38);outline-offset:3px}
 .login-minimal::before{width:115vw;height:80vw;right:-65%;top:16%}
 .login-minimal::after{width:100vw;height:68vw;left:-65%;bottom:12%}
 }
+
+
+/* Final spacing pass: deliberate hero-to-action rhythm */
+.login-frame{width:min(100%,620px);padding-top:clamp(24px,4vh,42px);padding-bottom:clamp(18px,3vh,28px)}
+.login-content{flex:1;min-height:0;margin:0;padding:clamp(76px,11vh,118px) 0 clamp(28px,5vh,52px);display:flex;flex-direction:column;justify-content:space-between}
+.login-minimal .form-heading{max-width:500px}
+.login-eyebrow{font-size:9px;letter-spacing:.17em;margin-bottom:17px;color:#9b95a9}
+.login-minimal .form-heading h1{font-size:clamp(36px,6.5vw,52px);line-height:1.08;letter-spacing:-.06em;margin-bottom:13px}
+.login-minimal .form-heading h1 em{color:#8980b7}
+.login-minimal .form-heading p{font-size:13px;color:#918c9e}
+.login-actions{margin:0;padding:0;gap:9px}
+.login-minimal .google-button{min-height:54px;border-radius:12px;font-size:12px;box-shadow:0 7px 18px rgba(48,43,64,.08)}
+.fingerprint-button{width:36px;height:32px;color:#b1adba}
+.login-options{margin-top:13px}
+.login-minimal .help-link{font-size:10px;color:#9691a2}
+.remember-option{font-size:9px;color:#a19cab}
+.remember-option input{width:12px;height:12px;opacity:.72}
+.login-footer{font-size:8px;color:#b8b4c0}
+.login-footer b{color:#9993a8;font-weight:600}
+.login-minimal::before{z-index:0;top:17%;right:-18%;width:min(70vw,700px);height:min(49vw,470px);border-color:rgba(139,124,246,.16);box-shadow:0 0 0 30px rgba(139,124,246,.025),0 0 0 62px rgba(139,124,246,.018)}
+.login-minimal::after{z-index:0;left:-28%;bottom:12%;width:min(58vw,560px);height:min(39vw,380px);border-color:rgba(233,164,206,.17);box-shadow:0 0 0 32px rgba(233,164,206,.025)}
+@media(max-width:480px){
+.login-frame{padding:25px 25px 17px}
+.login-content{padding:clamp(78px,12vh,112px) 0 clamp(28px,5vh,44px);min-height:0;margin:0}
+.login-eyebrow{margin-bottom:16px;font-size:8px}
+.login-minimal .form-heading h1{font-size:clamp(35px,8.8vw,44px);line-height:1.09}
+.login-minimal .form-heading p{font-size:12px}
+.login-minimal .google-button{min-height:53px}
+.login-actions{gap:8px}
+.login-options{margin-top:12px}
+.login-footer{font-size:7px}
+.login-minimal::before{width:125vw;height:86vw;right:-70%;top:21%}
+.login-minimal::after{width:108vw;height:74vw;left:-72%;bottom:17%}
+}
