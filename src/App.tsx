@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { LayoutDashboard, ShoppingCart, Package, Users, UserRound, Search, Plus, Bell, ChevronDown, ArrowUpRight, ArrowDownRight, MoreHorizontal, SlidersHorizontal, CalendarDays, Upload, X, Menu, Sparkles, Check, Clock3, Boxes, CircleAlert } from 'lucide-react';
+import { LayoutDashboard, ShoppingCart, Package, Users, UserRound, Search, Plus, Bell, ChevronDown, ArrowUpRight, MoreHorizontal, SlidersHorizontal, CalendarDays, Upload, X, Menu, Sparkles, Check, Clock3, Boxes } from 'lucide-react';
 
 type Section = 'Overview' | 'Purchases' | 'Products' | 'Customers' | 'Team';
 const nav: {label:Section; icon: typeof LayoutDashboard}[] = [
