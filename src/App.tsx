@@ -136,10 +136,7 @@ function App() {
                 </article>
               </section>
 
-              <section className="bottom-grid">
-                <article className="insight-card"><div className="insight-icon"><Sparkles size={18}/></div><div><span className="eyebrow">A LITTLE INSIGHT</span><h3>Keep your orders moving</h3><p>You have {dashboard?.pendingApprovals ?? 0} orders waiting for approval. Reviewing them helps keep fulfilment on track.</p><button className="text-button" onClick={() => setActivePage("sales")}>Review pending orders <ArrowUpRight size={14}/></button></div></article>
-                <article className="quick-actions panel"><div className="panel-heading"><div><h2>Quick actions</h2><p>Get things done faster</p></div></div><div className="quick-action-grid"><QuickAction icon={<Plus size={17}/>} label="New order" onClick={() => setActivePage("sales")}/><QuickAction icon={<Users size={17}/>} label="Add customer" onClick={() => setActivePage("customers")}/><QuickAction icon={<Package size={17}/>} label="Add product" onClick={() => setActivePage("products")}/><QuickAction icon={<Truck size={17}/>} label="Add vendor" onClick={() => setActivePage("vendors")}/></div></article>
-              </section>
+              <section className="quick-actions panel dashboard-actions"><div className="panel-heading"><div><h2>Shortcuts</h2><p>Common tasks</p></div></div><div className="quick-action-grid"><QuickAction icon={<Plus size={17}/>} label="New order" onClick={() => setActivePage("sales")}/><QuickAction icon={<Users size={17}/>} label="Add customer" onClick={() => setActivePage("customers")}/><QuickAction icon={<Package size={17}/>} label="Add product" onClick={() => setActivePage("products")}/></div></section>
             </>
           ) : (
             <ModulePage page={activePage} title={pageTitle} onNavigate={setActivePage}/>
@@ -147,6 +144,13 @@ function App() {
         </div>
       </main>
 
+      <nav className="mobile-bottom-nav" aria-label="Main navigation">
+        <button className={activePage==="dashboard"?"selected":""} onClick={()=>setActivePage("dashboard")}><LayoutDashboard size={19}/><span>Home</span></button>
+        <button className={activePage==="sales"?"selected":""} onClick={()=>setActivePage("sales")}><ShoppingCart size={19}/><span>Sales</span></button>
+        <button className={activePage==="products"?"selected":""} onClick={()=>setActivePage("products")}><Package size={19}/><span>Products</span></button>
+        <button className={activePage==="customers"?"selected":""} onClick={()=>setActivePage("customers")}><Users size={19}/><span>Customers</span></button>
+        <button onClick={()=>setMobileNavOpen(true)}><Menu size={19}/><span>More</span></button>
+      </nav>
       <button className={`assistant-fab ${assistantOpen ? "assistant-fab-open" : ""}`} onClick={() => setAssistantOpen(!assistantOpen)} aria-label="Open Keshu AI">{assistantOpen ? <X size={22}/> : <Bot size={23}/>}<span className="assistant-pulse"/></button>
       {assistantOpen && <section className="assistant-panel"><header><div className="assistant-brand"><div><Bot size={19}/></div><span><strong>Keshu AI</strong><small>Your business companion</small></span></div><button className="icon-button" onClick={() => setAssistantOpen(false)} aria-label="Close assistant"><X size={17}/></button></header><div className="assistant-body"><div className="assistant-message"><span className="assistant-mini-avatar"><Bot size={16}/></span><div><strong>Hello Sumin! 👋</strong><p>I'm here to help you manage Punyalan UK. What would you like to work on today?</p></div></div><div className="suggestion-chips"><button onClick={() => setActivePage("sales")}>Create an order</button><button onClick={() => setActivePage("products")}>Manage catalogue</button><button onClick={() => setActivePage("customers")}>Find a customer</button></div></div><form className="assistant-input" onSubmit={(event) => { event.preventDefault(); setAssistantMessage(""); }}><input value={assistantMessage} onChange={(event) => setAssistantMessage(event.target.value)} placeholder="Ask Keshu anything..."/><button type="submit" aria-label="Send message"><Send size={17}/></button></form></section>}
     </div>
