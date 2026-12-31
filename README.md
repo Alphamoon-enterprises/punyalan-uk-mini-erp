@@ -502,3 +502,20 @@ Before considering a change ready:
 - [ ] Documentation is updated where necessary.
 
 **Tooling note:** exact formatter, linter, test runner, framework-specific file conventions and CI commands will be recorded here after the technology stack is finalised. Do not introduce a second tool or competing convention without an explicit project decision.
+
+
+---
+
+## 15. Confirmed frontend stack and UI-first workflow
+
+The initial frontend stack is confirmed as **React, Vite, TypeScript, Tailwind CSS, shadcn/ui and Lucide React**.
+
+The project will follow a UI-first implementation workflow:
+- Build and review the complete interface before integrating authentication.
+- Do not add authentication redirects, login guards or session-based route blocking during the UI phase.
+- Use synthetic JSON fixtures through a replaceable data-provider interface.
+- Keep UI components independent of the mock JSON files so the data provider can later be replaced by a live API implementation.
+- Keep sample identity and role labels strictly in development presentation; they are not security controls.
+- Build responsive navigation, dashboard tiles, notifications, forms, record views, and the Keshu AI assistant experience before production authentication integration.
+
+See [docs/ui-foundation.md](docs/ui-foundation.md) for the initial frontend setup and mock-data contract.
