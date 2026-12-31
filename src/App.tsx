@@ -4,7 +4,7 @@ import { AppIcon } from './components/ui/AppIcon';
 function BrandMark() {
   return <div className="reference-brand" aria-label="Punyalan">
     <div className="reference-mark" aria-hidden="true">P<span>.</span></div>
-    <span>punyalan.</span>
+    <span className="reference-brand-name">Punyalan.</span>
   </div>;
 }
 
@@ -15,15 +15,16 @@ function App() {
   return <main className="app-shell auth-reference">
     <section className="reference-screen" aria-label="Punyalan welcome and sign in">
       <div className="reference-shape reference-shape-top" aria-hidden="true" />
-      <div className="reference-shape reference-shape-side" aria-hidden="true" />
       <div className="reference-shape reference-shape-bottom" aria-hidden="true" />
 
-      <header className="reference-header"><BrandMark /></header>
+      <div className="reference-content">
+        <header className="reference-header"><BrandMark /></header>
 
-      <section className="reference-hero">
-        <h1>Smart.<br />Simple.<br />Seamless.</h1>
-        <p>Made by a mallu<br />for a Laddu <span aria-label="cookie">🍪</span>!</p>
-      </section>
+        <section className="reference-hero">
+          <h1>Smart.<br />Simple.<br />Seamless.</h1>
+          <p>Made by a mallu<br />for a Laddu<span className="reference-laddu-dot" aria-hidden="true" />!</p>
+        </section>
+      </div>
 
       <section className="reference-actions" aria-label="Sign in options">
         <button className="reference-continue" type="button" onClick={() => setNotice(true)}>
@@ -31,7 +32,7 @@ function App() {
           <span>Continue</span>
           <AppIcon name="arrow-right" size="lg" />
         </button>
-        <button className="reference-fingerprint" type="button" aria-label="Continue with passkey" onClick={() => setNotice(true)}>
+        <button className="reference-fingerprint" type="button" aria-label="Biometric sign in" onClick={() => setNotice(true)}>
           <AppIcon name="fingerprint" size="xl" />
         </button>
         <div className="reference-options">
