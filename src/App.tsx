@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import {
   Bell, Bot, ChevronDown, ChevronRight, CircleHelp, Command, LayoutDashboard,
-  Menu, Moon, Plus, Search, Send, Settings2, Sparkles, Sun, X,
+  Menu, Moon, Plus, Search, Send, Settings2, Sun, X,
   ShoppingCart, Users, Package, Truck, Warehouse, ReceiptText, Wallet,
   ChartNoAxesCombined, Files, ShieldCheck, ArrowUpRight, AlertTriangle,
   CheckCircle2, Clock3, MoreHorizontal
@@ -141,7 +141,7 @@ function App() {
               <section className="quick-actions panel dashboard-actions"><div className="panel-heading"><div><h2>Shortcuts</h2><p>Common tasks</p></div></div><div className="quick-action-grid"><QuickAction icon={<Plus size={17}/>} label="New order" onClick={() => setActivePage("sales")}/><QuickAction icon={<Users size={17}/>} label="Add customer" onClick={() => setActivePage("customers")}/><QuickAction icon={<Package size={17}/>} label="Add product" onClick={() => setActivePage("products")}/></div></section>
             </>
           ) : (
-            <ModulePage page={activePage} title={pageTitle} onNavigate={setActivePage}/>
+            <ModulePage page={activePage} title={pageTitle}/>
           )}
         </div>
       </main>
@@ -188,7 +188,7 @@ const moduleContent: Record<string, { kicker: string; description: string; stats
   search: { kicker:"WORKSPACE SEARCH", description:"Search across orders, customers, products and documents.", primary:"Search", stats:[["Search scope","All modules"],["Recent searches","3"],["Indexed records","1,284"],["Demo mode","On"]], columns:["RESULT","TYPE","REFERENCE","UPDATED","STATUS"], rows:[{cells:["ABC Stores","Customer","CUS-001","08 Jan 2027","Active"]},{cells:["SO-2027-0018","Sales order","SO-2027-0018","08 Jan 2027","Processing"]},{cells:["Premium Basmati Rice 5kg","Product","PUN-001","07 Jan 2027","Active"]}]}
 };
 
-function ModulePage({page,title,onNavigate}:{page:string;title:string;onNavigate:(page:string)=>void}) {
+function ModulePage({page,title}:{page:string;title:string}) {
   const data = moduleContent[page] ?? moduleContent.search;
   const [query,setQuery] = useState("");
   const [selected,setSelected] = useState<ModuleRow|null>(null);
