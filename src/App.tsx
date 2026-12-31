@@ -1,8 +1,6 @@
 import { useState } from 'react';
 import { AppIcon } from './components/ui/AppIcon';
 
-type Notice = 'google' | 'passkey' | null;
-
 function BrandMark() {
   return <div className="brand-lockup brand-lockup-stacked" aria-label="Punyalan">
     <div className="brand-mark" aria-hidden="true"><span>P</span><i /></div>
@@ -11,7 +9,6 @@ function BrandMark() {
 }
 
 function App() {
-  const [started, setStarted] = useState(false);
   const [notice, setNotice] = useState(false);
 
   return <main className="app-shell login-minimal get-started-page">
@@ -26,7 +23,7 @@ function App() {
         </div>
 
         <div className="get-started-actions">
-          <button className="google-button get-started-button" type="button" onClick={() => { setStarted(true); setNotice(true); }}>
+          <button className="google-button get-started-button" type="button" onClick={() => setNotice(true)}>
             <span>Get started</span><AppIcon name="arrow-right" size="md" />
           </button>
         </div>
@@ -40,7 +37,7 @@ function App() {
     {notice && <div className="toast" role="status">
       <div className="toast-icon"><AppIcon name="check" size="sm" /></div>
       <div><strong>Welcome to Punyalan</strong><span>Sign-in will be available on the next screen once authentication is connected.</span></div>
-      <button type="button" aria-label="Dismiss message" onClick={() => {setNotice(false);setStarted(false);}}><AppIcon name="x" size="sm" /></button>
+      <button type="button" aria-label="Dismiss message" onClick={() => setNotice(false)}><AppIcon name="x" size="sm" /></button>
     </div>}
   </main>;
 }
