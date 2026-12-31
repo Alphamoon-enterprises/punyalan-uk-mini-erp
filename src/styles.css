@@ -218,3 +218,13 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}
   .login-minimal::before{width:105vw;height:72vw;right:-58%;top:20%}
   .login-minimal::after{width:92vw;height:62vw;left:-62%;bottom:14%}
 }
+
+
+/* Keep the sign-in group anchored at the bottom of the available screen */
+.login-content{justify-content:flex-start}
+.login-actions{margin-top:auto;padding-top:36px}
+.login-options{margin-top:14px}
+@media(max-width:480px){
+  .login-actions{margin-top:auto;padding-top:28px}
+  .login-options{margin-top:13px}
+}
