@@ -4,7 +4,7 @@ import { AppIcon } from './components/ui/AppIcon';
 type Notice = 'google' | 'passkey' | null;
 
 function BrandMark() {
-  return <div className="brand-lockup" aria-label="Punyalan">
+  return <div className="brand-lockup brand-lockup-stacked" aria-label="Punyalan">
     <div className="brand-mark" aria-hidden="true"><span>P</span><i /></div>
     <span className="brand-name">punyalan<span>.</span></span>
   </div>;
