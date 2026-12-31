@@ -64,7 +64,7 @@ function App() {
           <div><strong>{businessName}</strong><span>MINI ERP</span></div>
           <button className="icon-button sidebar-close" onClick={() => setMobileNavOpen(false)} aria-label="Close navigation"><X size={18}/></button>
         </div>
-        <button className="workspace-switcher">
+        <button className="workspace-switcher" onClick={() => { setActivePage("settings"); setMobileNavOpen(false); }}>
           <div className="workspace-avatar">PU</div>
           <div><strong>Punyalan UK</strong><span>Business workspace</span></div>
           <ChevronDown size={16}/>
@@ -102,7 +102,7 @@ function App() {
           <div className="topbar-actions">
             <button className="search-trigger" onClick={() => setActivePage("search")}><Search size={16}/><span>Search anything...</span><kbd><Command size={11}/> K</kbd></button>
             <button className="icon-button theme-toggle" onClick={() => setDarkMode(!darkMode)} aria-label="Toggle theme">{darkMode ? <Sun size={18}/> : <Moon size={18}/>}</button>
-            <button className="icon-button notification-button" aria-label="Notifications"><Bell size={18}/><i/></button>
+            <button className="icon-button notification-button" onClick={() => setActivePage("notifications")} aria-label="Notifications"><Bell size={18}/><i/></button>
             <div className="topbar-avatar">S</div>
           </div>
         </header>
@@ -127,7 +127,7 @@ function App() {
               <section className="dashboard-grid">
                 <article className="panel orders-panel">
                   <div className="panel-heading"><div><h2>Recent sales orders</h2><p>Your latest order activity</p></div><button className="text-button" onClick={() => setActivePage("sales")}>View all <ArrowUpRight size={15}/></button></div>
-                  <div className="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th><th/></tr></thead><tbody>{orders.map((order) => <tr key={order.id}><td className="order-id">{order.id}</td><td>{order.customer}</td><td>{new Date(order.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}</td><td className="amount">{currency(order.totalPence)}</td><td><StatusPill status={order.status}/></td><td><button className="row-more" aria-label={`More options for ${order.id}`}><MoreHorizontal size={17}/></button></td></tr>)}</tbody></table></div>
+                  <div className="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th><th/></tr></thead><tbody>{orders.map((order) => <tr key={order.id}><td className="order-id">{order.id}</td><td>{order.customer}</td><td>{new Date(order.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}</td><td className="amount">{currency(order.totalPence)}</td><td><StatusPill status={order.status}/></td><td><button className="row-more" onClick={() => setActivePage("sales")} aria-label={`Open ${order.id}`}><MoreHorizontal size={17}/></button></td></tr>)}</tbody></table></div>
                   <div className="panel-footer"><span>Showing {orders.length} recent orders</span><button className="text-button" onClick={() => setActivePage("sales")}>Open sales <ChevronRight size={14}/></button></div>
                 </article>
 
