@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Bell, Bot, ChevronDown, ChevronRight, CircleHelp, Command, LayoutDashboard,
   Menu, Moon, Plus, Search, Send, Settings2, Sparkles, Sun, X,
@@ -153,7 +153,7 @@ function App() {
   );
 }
 
-function MetricCard({ title, value, note, icon, accent }: { title: string; value: string | number; note: string; icon: React.ReactNode; accent: string }) {
+function MetricCard({ title, value, note, icon, accent }: { title: string; value: string | number; note: string; icon: ReactNode; accent: string }) {
   return <article className="metric-card"><div className="metric-top"><span>{title}</span><span className={`metric-icon ${accent}`}>{icon}</span></div><strong className="metric-value">{value}</strong><div className="metric-foot"><span>{note}</span></div></article>;
 }
 
@@ -162,7 +162,7 @@ function StatusPill({ status }: { status: string }) {
   return <span className={`status-pill ${tone}`}>{status === "Delivered" && <CheckCircle2 size={12}/>} {status}</span>;
 }
 
-function QuickAction({ icon, label, onClick }: { icon: React.ReactNode; label: string; onClick: () => void }) {
+function QuickAction({ icon, label, onClick }: { icon: ReactNode; label: string; onClick: () => void }) {
   return <button className="quick-action" onClick={onClick}><span>{icon}</span>{label}<ChevronRight size={14}/></button>;
 }
 
