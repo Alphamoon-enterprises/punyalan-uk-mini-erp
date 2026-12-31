@@ -2,41 +2,47 @@ import { useState } from 'react';
 import { AppIcon } from './components/ui/AppIcon';
 
 function BrandMark() {
-  return <div className="brand-lockup brand-lockup-stacked" aria-label="Punyalan">
-    <div className="brand-mark" aria-hidden="true"><span>P</span><i /></div>
-    <span className="brand-name">punyalan<span>.</span></span>
+  return <div className="reference-brand" aria-label="Punyalan">
+    <div className="reference-mark" aria-hidden="true">P<span>.</span></div>
+    <span>punyalan.</span>
   </div>;
 }
 
 function App() {
   const [notice, setNotice] = useState(false);
+  const [remember, setRemember] = useState(false);
 
-  return <main className="app-shell login-minimal get-started-page">
-    <section className="login-frame get-started-frame" aria-label="Welcome to Punyalan">
-      <header className="login-brand"><BrandMark /></header>
+  return <main className="app-shell auth-reference">
+    <section className="reference-screen" aria-label="Punyalan welcome and sign in">
+      <div className="reference-shape reference-shape-top" aria-hidden="true" />
+      <div className="reference-shape reference-shape-side" aria-hidden="true" />
+      <div className="reference-shape reference-shape-bottom" aria-hidden="true" />
 
-      <div className="login-content get-started-content">
-        <div className="form-heading">
-          <div className="login-eyebrow">A BETTER WAY TO WORK</div>
-          <h1>Business, made<br /><em>a little simpler.</em></h1>
-          <p>A calmer way to manage the work that keeps your business moving.</p>
+      <header className="reference-header"><BrandMark /></header>
+
+      <section className="reference-hero">
+        <h1>Smart.<br />Simple.<br />Seamless.</h1>
+        <p>Made by a mallu<br />for a Laddu <span aria-label="cookie">🍪</span>!</p>
+      </section>
+
+      <section className="reference-actions" aria-label="Sign in options">
+        <button className="reference-continue" type="button" onClick={() => setNotice(true)}>
+          <span className="reference-google" aria-hidden="true">G</span>
+          <span>Continue</span>
+          <AppIcon name="arrow-right" size="lg" />
+        </button>
+        <button className="reference-fingerprint" type="button" aria-label="Continue with passkey" onClick={() => setNotice(true)}>
+          <AppIcon name="fingerprint" size="xl" />
+        </button>
+        <div className="reference-options">
+          <button type="button" onClick={() => setNotice(true)}>Trouble signing in?</button>
+          <label><input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} /> Remember me</label>
         </div>
-
-        <div className="get-started-actions">
-          <button className="google-button get-started-button" type="button" onClick={() => setNotice(true)}>
-            <span>Get started</span><AppIcon name="arrow-right" size="md" />
-          </button>
-        </div>
-      </div>
-
-      <footer className="login-footer">
-        <span>Made by a mallu, for a Laddu!</span>
-        <span>Powered by <b>Keshu BI</b></span>
-      </footer>
+      </section>
     </section>
     {notice && <div className="toast" role="status">
       <div className="toast-icon"><AppIcon name="check" size="sm" /></div>
-      <div><strong>Welcome to Punyalan</strong><span>Sign-in will be available on the next screen once authentication is connected.</span></div>
+      <div><strong>Authentication preview</strong><span>Sign-in options will be connected when authentication is implemented.</span></div>
       <button type="button" aria-label="Dismiss message" onClick={() => setNotice(false)}><AppIcon name="x" size="sm" /></button>
     </div>}
   </main>;
