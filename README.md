@@ -26,7 +26,7 @@ Build a secure, responsive Progressive Web App (PWA) that gives each person the 
 4. **Role-aware by default:** users only see and perform actions permitted by their role and assigned access.
 5. **Traceable decisions:** preserve status changes, approvals, price changes, allocations and financial adjustments in an audit trail.
 6. **Progressive complexity:** keep everyday screens simple; reveal advanced controls when the role or task requires them.
-7. **PWA first:** deliver a reliable mobile-first web experience, with native Android considered as a later extension.
+7. **PWA-only distribution:** deliver a reliable mobile-first web experience; do not create a separate native Android or iOS application.
 
 ---
 
@@ -300,7 +300,7 @@ The implementation stack is to be confirmed before development is locked in. The
 - Reliable relational or otherwise transaction-safe data modelling for orders, stock, payments and audit history.
 - File storage for uploaded documents and generated PDFs.
 - Modular architecture so purchasing, sales, inventory, CRM and finance workflows can evolve independently.
-- Future option for a native Android companion, without making it a dependency for the first release.
+- PWA is the sole planned distribution target; no native Android or iOS companion is in scope.
 
 Do not treat a technology preference as final until the architecture, security, cost and operational requirements have been reviewed.
 
@@ -502,3 +502,30 @@ Before considering a change ready:
 - [ ] Documentation is updated where necessary.
 
 **Tooling note:** exact formatter, linter, test runner, framework-specific file conventions and CI commands will be recorded here after the technology stack is finalised. Do not introduce a second tool or competing convention without an explicit project decision.
+
+
+---
+
+## 16. Authentication UI preview
+
+The dedicated `ui` branch contains the first mobile-first Punyalan authentication UI prototype.
+
+- Primary action: Continue with Google (preview only).
+- Secondary action: Use a passkey (preview only).
+- Includes responsive mobile, tablet and desktop layouts, light/dark preview, sign-in help dialog and PWA manifest/service worker.
+- No OAuth, WebAuthn, sessions, API calls or real account recovery are implemented in this phase.
+
+See [Authentication UI Blueprint](docs/auth-ui-blueprint.md) for the UX, visual system, interaction contract, accessibility requirements and acceptance checks.
+
+### GitHub Pages
+
+The `ui` branch is the source for the GitHub Pages deployment workflow at `.github/workflows/deploy-pages.yml`. Every push to `ui` builds the Vite application and deploys the generated `dist` output to GitHub Pages. Configure the repository's Pages build source as **GitHub Actions** (not a branch-folder Jekyll build).
+
+Local preview:
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
