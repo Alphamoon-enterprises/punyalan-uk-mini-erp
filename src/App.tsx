@@ -1,103 +1,66 @@
 import { useState } from 'react';
-import { AppIcon } from './components/ui/AppIcon';
+import { LayoutDashboard, ShoppingCart, Package, Users, UserRound, Search, Plus, Bell, ChevronDown, ArrowUpRight, ArrowDownRight, MoreHorizontal, SlidersHorizontal, CalendarDays, Upload, X, Menu, Sparkles, Check, Clock3, Boxes, CircleAlert } from 'lucide-react';
 
-type Notice = 'google' | 'passkey' | null;
-
-function BrandMark() {
-  return <div className="brand-lockup" aria-label="Punyalan">
-    <div className="brand-mark" aria-hidden="true"><span>P</span><i /></div>
-    <span className="brand-name">punyalan<span>.</span></span>
-  </div>;
+type Section = 'Overview' | 'Purchases' | 'Products' | 'Customers' | 'Team';
+const nav: {label:Section; icon: typeof LayoutDashboard}[] = [
+  {label:'Overview',icon:LayoutDashboard},{label:'Purchases',icon:ShoppingCart},{label:'Products',icon:Package},{label:'Customers',icon:Users},{label:'Team',icon:UserRound}
+];
+const purchases = [
+  {ref:'PUR-2027-0048',vendor:'VICIB Homely Foods',date:'01 Jan 2027',amount:'£1,248.00',status:'Partially received',tone:'amber'},
+  {ref:'PUR-2027-0047',vendor:'Malabar Wholesale',date:'31 Dec 2026',amount:'£864.50',status:'In transit',tone:'blue'},
+  {ref:'PUR-2027-0046',vendor:'Greenfield Supplies',date:'29 Dec 2026',amount:'£2,190.00',status:'Received',tone:'green'},
+];
+const products = [
+  {name:'Premium Basmati Rice',sku:'RICE-BAS-05',category:'Grains',price:'£18.50',stock:'42 bags',reserved:'8',incoming:'60',tone:'green'},
+  {name:'Coconut Oil · 1 L',sku:'OIL-COC-01',category:'Oils',price:'£6.80',stock:'12 bottles',reserved:'4',incoming:'24',tone:'amber'},
+  {name:'Kerala Matta Rice',sku:'RICE-MAT-25',category:'Grains',price:'£24.00',stock:'8 bags',reserved:'2',incoming:'0',tone:'red'},
+];
+function App(){
+ const [section,setSection]=useState<Section>('Overview');
+ const [dark,setDark]=useState(false); const [modal,setModal]=useState('');
+ const [mobileNav,setMobileNav]=useState(false); const [query,setQuery]=useState('');
+ const [notice,setNotice]=useState('');
+ const [draft,setDraft]=useState('');
+ const title=section==='Overview'?'Good morning, team.':' '+section;
+ const open=(name:string)=>{setModal(name);setDraft('')};
+ const save=()=>{setNotice(modal+' saved in this preview');setModal('');window.setTimeout(()=>setNotice(''),3000)};
+ return <main className={dark?'erp theme-dark':'erp'}>
+  <aside className={mobileNav?'sidebar sidebar-open':'sidebar'}>
+   <div className="erp-brand"><div className="erp-logo">P<span>.</span></div><div><b>punyalan</b><small>BUSINESS WORKSPACE</small></div><button className="mobile-close" onClick={()=>setMobileNav(false)}><X size={18}/></button></div>
+   <div className="workspace-switch"><div className="workspace-avatar">PL</div><div><b>Punyalan Ltd.</b><small>UK workspace</small></div><ChevronDown size={15}/></div>
+   <div className="nav-caption">WORKSPACE</div>
+   <nav>{nav.map(item=><button key={item.label} className={section===item.label?'nav-item active':'nav-item'} onClick={()=>{setSection(item.label);setMobileNav(false)}}><item.icon size={18}/><span>{item.label}</span>{item.label==='Purchases'&&<i className="nav-count">3</i>}</button>)}</nav>
+   <div className="sidebar-bottom"><div className="help-card"><div className="help-spark"><Sparkles size={16}/></div><b>Need a hand?</b><p>Your assistant can help manage purchases and stock.</p><button onClick={()=>open('Ask the assistant')}>Ask assistant <ArrowUpRight size={14}/></button></div><button className="profile-row"><div className="profile-avatar">H</div><div><b>Hareesh</b><small>Workspace owner</small></div><MoreHorizontal size={18}/></button></div>
+  </aside>
+  {mobileNav&&<button className="nav-scrim" onClick={()=>setMobileNav(false)} aria-label="Close navigation"/>}
+  <section className="main-area">
+   <header className="erp-topbar"><button className="mobile-menu" onClick={()=>setMobileNav(true)}><Menu size={20}/></button><div className="crumb">Workspace <span>/</span> <b>{section}</b></div><div className="top-actions"><button className="top-icon" onClick={()=>setDark(!dark)} title="Toggle theme">{dark?'☀':'◐'}</button><button className="top-icon notification"><Bell size={18}/><i/></button><div className="top-user">H</div></div></header>
+   <div className="page-wrap">
+    <div className="page-heading"><div><div className="date-line"><CalendarDays size={14}/> THURSDAY, 01 JANUARY 2027</div><h1>{title}</h1><p>{section==='Overview'?'Here’s what’s happening across your business today.':section==='Purchases'?'Track supplier purchases, deliveries and incoming stock.':section==='Products'?'Manage your catalogue, variations and stock at a glance.':section==='Customers'?'Keep customer details and relationships in one place.':'Manage the people in your workspace.'}</p></div><button className="primary-btn" onClick={()=>open(section==='Overview'?'New purchase':section==='Purchases'?'New purchase':section==='Products'?'New product':section==='Customers'?'New customer':'Invite team member')}><Plus size={17}/>{section==='Overview'||section==='Purchases'?'New purchase':section==='Products'?'Add product':section==='Customers'?'Add customer':'Add team member'}</button></div>
+    {section==='Overview'&&<>
+     <div className="metric-grid">
+      <Metric label="Inventory value" value="£28,640" delta="+8.2%" positive icon={Boxes} note="vs. last month"/>
+      <Metric label="Available stock" value="1,284" delta="units" icon={Package} note="across 86 products"/>
+      <Metric label="Open purchases" value="08" delta="3 incoming" icon={ShoppingCart} note="awaiting delivery"/>
+      <Metric label="Customer balance" value="£6,420" delta="12 accounts" icon={Users} note="outstanding"/>
+     </div>
+     <div className="overview-grid">
+      <section className="panel purchase-panel"><div className="panel-head"><div><h2>Recent purchases</h2><p>Latest supplier activity</p></div><button className="text-btn" onClick={()=>setSection('Purchases')}>View all <ArrowUpRight size={14}/></button></div><div className="table-scroll"><table><thead><tr><th>REFERENCE</th><th>VENDOR</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>{purchases.map(p=><tr key={p.ref}><td className="ref-cell">{p.ref}</td><td>{p.vendor}</td><td>{p.date}</td><td className="amount">{p.amount}</td><td><span className={'status '+p.tone}>{p.status}</span></td></tr>)}</tbody></table></div><div className="mobile-purchases">{purchases.map(p=><div className="mobile-purchase" key={p.ref}><div><b>{p.vendor}</b><small>{p.ref} · {p.date}</small></div><div className="mobile-purchase-right"><b>{p.amount}</b><span className={'status '+p.tone}>{p.status}</span></div></div>)}</div></section>
+      <section className="panel incoming-panel"><div className="panel-head"><div><h2>Incoming stock</h2><p>Expected deliveries</p></div><span className="soft-icon"><Boxes size={17}/></span></div><div className="incoming-total"><strong>84</strong><span>items expected</span></div><div className="delivery-line"><div><b>VICIB Homely Foods</b><small>Purchase · PUR-0048</small></div><span>Today</span></div><div className="progress"><i style={{width:'60%'}}/></div><div className="progress-meta"><span>60 of 100 cartons received</span><b>60%</b></div><div className="delivery-line second"><div><b>Malabar Wholesale</b><small>Purchase · PUR-0047</small></div><span>03 Jan</span></div><div className="incoming-foot"><Clock3 size={14}/> Incoming quantities are not available stock.</div></section>
+     </div>
+     <section className="panel stock-panel"><div className="panel-head"><div><h2>Stock watch</h2><p>Products that may need attention</p></div><button className="text-btn" onClick={()=>setSection('Products')}>All products <ArrowUpRight size={14}/></button></div><ProductTable/></section>
+    </>}
+    {section==='Purchases'&&<><div className="filterbar"><div className="searchbox"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search purchase or vendor"/></div><button className="filter-btn"><SlidersHorizontal size={16}/> Filters</button><button className="filter-btn"><CalendarDays size={16}/> Date range</button></div><section className="panel"><div className="panel-head"><div><h2>Purchase register</h2><p>One invoice per purchase record</p></div><span className="record-count">3 records</span></div><div className="table-scroll"><table><thead><tr><th>REFERENCE</th><th>VENDOR</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>{purchases.filter(p=>(p.vendor+p.ref).toLowerCase().includes(query.toLowerCase())).map(p=><tr key={p.ref}><td className="ref-cell">{p.ref}</td><td>{p.vendor}</td><td>{p.date}</td><td className="amount">{p.amount}</td><td><span className={'status '+p.tone}>{p.status}</span></td></tr>)}</tbody></table></div></section></>}
+    {section==='Products'&&<><div className="filterbar"><div className="searchbox"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search name, SKU or barcode"/></div><button className="filter-btn"><SlidersHorizontal size={16}/> Filters</button><div className="category-pills"><button className="selected">All products</button><button>Grains</button><button>Oils</button><button>Snacks</button></div></div><div className="product-grid">{products.filter(p=>p.name.toLowerCase().includes(query.toLowerCase())||p.sku.toLowerCase().includes(query.toLowerCase())).map(p=><article className="product-card" key={p.sku}><div className="product-visual"><Package size={27}/><span>{p.category}</span><button onClick={()=>open('Edit product')}><MoreHorizontal size={18}/></button></div><div className="product-info"><div className="product-title"><div><h3>{p.name}</h3><small>{p.sku}</small></div><b>{p.price}</b></div><div className="stock-stats"><div><small>PHYSICAL</small><b>{p.stock}</b></div><div><small>RESERVED</small><b>{p.reserved}</b></div><div><small>INCOMING</small><b>{p.incoming}</b></div></div><span className={'status '+p.tone}>{p.tone==='red'?'Low stock':p.tone==='amber'?'Watch stock':'Healthy'}</span></div></article>)}</div></>}
+    {section==='Customers'&&<><div className="filterbar"><div className="searchbox"><Search size={17}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search customers"/></div><button className="filter-btn"><SlidersHorizontal size={16}/> Filters</button></div><section className="panel empty-panel"><div className="empty-icon"><Users size={24}/></div><h2>Your customer list starts here</h2><p>Add a business or retail customer to keep their details, orders and ledger together.</p><button className="primary-btn" onClick={()=>open('New customer')}><Plus size={16}/> Add customer</button></section></>}
+    {section==='Team'&&<section className="panel empty-panel"><div className="empty-icon"><UserRound size={24}/></div><h2>Your team workspace</h2><p>Add a team member to start building your workspace.</p><button className="primary-btn" onClick={()=>open('Invite team member')}><Plus size={16}/> Add team member</button></section>}
+    <footer className="page-footer"><span>© 2027 Punyalan Ltd.</span><span><i/> All systems operational</span></footer>
+   </div>
+  </section>
+  {modal&&<div className="modal-layer" onClick={()=>setModal('')}><section className="entry-modal" onClick={e=>e.stopPropagation()}><div className="modal-head"><div><span>WORKSPACE</span><h2>{modal}</h2></div><button onClick={()=>setModal('')}><X size={19}/></button></div>{modal==='New purchase'?<><div className="upload-zone"><Upload size={23}/><b>Drop invoice here or browse</b><span>PDF, JPG or PNG · one invoice per purchase</span></div><label className="field-label">Or describe the purchase<input placeholder="Tell the assistant what to record…" value={draft} onChange={e=>setDraft(e.target.value)}/></label><div className="assistant-hint"><Sparkles size={16}/><span>The assistant will identify the vendor, products, variations and invoice details, then guide you through each step.</span></div></>:<><label className="field-label">Name<input placeholder={'Enter '+modal.toLowerCase()+' name'} value={draft} onChange={e=>setDraft(e.target.value)}/></label><label className="field-label">Additional details<input placeholder="Optional details"/></label></>}<div className="modal-actions"><button className="cancel-btn" onClick={()=>setModal('')}>Cancel</button><button className="primary-btn" onClick={save}><Check size={16}/> Continue</button></div></section></div>}
+  {notice&&<div className="preview-toast"><Check size={16}/>{notice}<button onClick={()=>setNotice('')}><X size={15}/></button></div>}
+ </main>
 }
-
-function App() {
-  const [notice, setNotice] = useState<Notice>(null);
-  const [helpOpen, setHelpOpen] = useState(false);
-  const [dark, setDark] = useState(false);
-  const showNotice = (kind: Exclude<Notice, null>) => {
-    setNotice(kind);
-    window.setTimeout(() => setNotice(null), 4200);
-  };
-
-  return <main className={dark ? 'app-shell theme-dark' : 'app-shell'}>
-    <div className="ambient ambient-one" /><div className="ambient ambient-two" />
-    <header className="topbar">
-      <BrandMark />
-      <div className="topbar-actions">
-        <span className="secure-label"><AppIcon name="shield-check" size="sm" /> Secure workspace</span>
-        <button className="icon-button theme-toggle" type="button" aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} onClick={() => setDark(v => !v)}>
-          {dark ? <AppIcon name="sun" size="md" /> : <AppIcon name="moon" size="md" />}
-        </button>
-      </div>
-    </header>
-
-    <section className="auth-layout" aria-label="Sign in to Punyalan">
-      <div className="welcome-panel">
-        <div className="welcome-copy">
-          <div className="eyebrow"><span className="eyebrow-dot" /> BUSINESS, IN BALANCE</div>
-          <h1>Make room for<br /><em>better work.</em></h1>
-          <p className="welcome-description">One thoughtful workspace for the people, products and everyday decisions that keep your business moving.</p>
-          <div className="trust-note">
-            <div className="trust-icon"><AppIcon name="lock-keyhole" size="md" /></div>
-            <div><strong>Your work stays yours.</strong><span>Private access, built around your role.</span></div>
-          </div>
-        </div>
-        <div className="decorative-art" aria-hidden="true">
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-          <div className="art-card art-card-back"><span /><span /><span /></div>
-          <div className="art-card art-card-front">
-            <div className="art-card-top"><div className="art-mini-mark">P</div><span>WORKSPACE</span><i /></div>
-            <div className="art-lines"><b /><b /><b /></div>
-            <div className="art-card-bottom"><div /><div /><div /></div>
-          </div>
-          <div className="art-sparkle sparkle-one"><AppIcon name="sparkles" size="lg" /></div><div className="art-sparkle sparkle-two"><span /></div>
-        </div>
-        <div className="welcome-footer"><span>BUILT FOR THE WAY YOU WORK</span><span>01 — SIMPLE BY DESIGN</span></div>
-      </div>
-
-      <div className="form-panel">
-        <div className="auth-card">
-          <div className="mobile-brand"><BrandMark /></div>
-          <div className="form-heading">
-            <div className="form-kicker">YOUR WORKSPACE AWAITS</div>
-            <h2>Welcome back<span>.</span></h2>
-            <p>Sign in to continue to your Punyalan workspace.</p>
-          </div>
-          <div className="sign-in-actions">
-            <button className="google-button" type="button" onClick={() => showNotice('google')}>
-              <span className="google-g" aria-hidden="true">G</span><span>Continue with Google</span><AppIcon name="arrow-right" size="md" className="button-arrow" />
-            </button>
-            <div className="separator"><span /><small>OR</small><span /></div>
-            <button className="passkey-button" type="button" onClick={() => showNotice('passkey')}>
-              <span className="passkey-icon"><AppIcon name="fingerprint" size="lg" /></span>
-              <span className="passkey-copy"><strong>Use a passkey</strong><small>Fingerprint, face or device screen lock</small></span>
-              <ArrowRight className="passkey-arrow" size={18} />
-            </button>
-          </div>
-          <div className="privacy-note"><AppIcon name="shield-check" size="sm" /><span>Your sign-in is protected. We never see your device biometrics.</span></div>
-          <button className="help-link" type="button" onClick={() => setHelpOpen(true)}><AppIcon name="circle-help" size="sm" /> Having trouble signing in?</button>
-        </div>
-        <footer className="form-footer"><span>© 2027 Punyalan Ltd.</span><span className="footer-status"><i /> AUTHENTICATION PREVIEW</span></footer>
-      </div>
-    </section>
-
-    {notice && <div className="toast" role="status">
-      <div className="toast-icon"><AppIcon name="check" size="sm" /></div>
-      <div><strong>{notice === 'google' ? 'Google sign-in preview' : 'Passkey preview'}</strong>
-        <span>{notice === 'google' ? 'Google authentication will be connected in a later phase.' : 'Passkey registration and verification are not connected yet.'}</span></div>
-      <button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><AppIcon name="x" size="sm" /></button>
-    </div>}
-
-    {helpOpen && <div className="modal-backdrop" role="presentation" onClick={() => setHelpOpen(false)}>
-      <section className="help-modal" role="dialog" aria-modal="true" aria-labelledby="help-title" onClick={event => event.stopPropagation()}>
-        <button className="modal-close icon-button" type="button" aria-label="Close help" onClick={() => setHelpOpen(false)}><AppIcon name="x" size="md" /></button>
-        <div className="modal-icon"><AppIcon name="mail" size="lg" /></div>
-        <div className="form-kicker">SIGN-IN SUPPORT</div><h3 id="help-title">A little help?</h3>
-        <p>This is an interface preview. Google sign-in, passkeys and account recovery will become available after the authentication service is integrated.</p>
-        <button className="modal-done" type="button" onClick={() => setHelpOpen(false)}>Got it <AppIcon name="arrow-right" size="sm" /></button>
-      </section>
-    </div>}
-  </main>;
-}
-
+function Metric({label,value,delta,positive,icon:Icon,note}:{label:string;value:string;delta:string;positive?:boolean;icon:typeof Package;note:string}){return <article className="metric-card"><div className="metric-top"><span>{label}</span><i><Icon size={17}/></i></div><div className="metric-value">{value}</div><div className="metric-bottom"><span className={positive?'positive':'neutral'}>{positive?<ArrowUpRight size={13}/>:null}{delta}</span><small>{note}</small></div></article>}
+function ProductTable(){return <div className="table-scroll"><table><thead><tr><th>PRODUCT</th><th>PHYSICAL STOCK</th><th>RESERVED</th><th>INCOMING</th><th>INSIGHT</th></tr></thead><tbody>{products.map(p=><tr key={p.sku}><td><div className="table-product"><div className="mini-product"><Package size={16}/></div><div><b>{p.name}</b><small>{p.sku}</small></div></div></td><td className="amount">{p.stock}</td><td>{p.reserved}</td><td>{p.incoming}</td><td><span className={'status '+p.tone}>{p.tone==='red'?'Low stock':p.tone==='amber'?'Monitor':'Healthy'}</span></td></tr>)}</tbody></table></div>}
 export default App;
