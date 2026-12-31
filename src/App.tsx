@@ -26,8 +26,9 @@ function App() {
 
       <div className="login-content">
         <div className="form-heading">
-          <h1>Welcome back<span>.</span></h1>
-          <p>Sign in to continue.</p>
+          <div className="login-eyebrow">A BETTER WAY TO WORK</div>
+          <h1>Business, made<br /><em>a little simpler.</em></h1>
+          <p>Welcome back. Let's get things moving.</p>
         </div>
 
         <div className="login-actions">
