@@ -936,3 +936,74 @@ html,body,#root{
   .reference-fingerprint{margin:12px 0 16px}
   .reference-options{font-size:11px}
 }
+
+
+/* Fresh Punyalan visual direction — editorial, warm and confident */
+:root{
+  --font-display:"Impact","Anton","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  --font-body:"Poppins",sans-serif;
+}
+.auth-reference{
+  background:#e9e8e2;
+  color:#20272b;
+}
+.reference-screen{
+  background:#f7f5ef;
+}
+.reference-brand{color:#20272b}
+.reference-mark{background:#1f5548}
+.reference-hero h1{
+  color:#20272b;
+  font-family:"Impact","Anton","Haettenschweiler","Arial Narrow Bold",sans-serif;
+  font-size:64px;
+  font-weight:400;
+  line-height:.98;
+  letter-spacing:.015em;
+  text-transform:uppercase;
+  font-stretch:condensed;
+  margin-bottom:22px;
+}
+.reference-hero p{
+  color:#46534f;
+  font-size:15px;
+  line-height:1.5;
+  letter-spacing:.005em;
+}
+.reference-continue{
+  background:#1f5548;
+  color:#fff;
+  font-weight:500;
+  letter-spacing:.005em;
+}
+.reference-continue:hover{background:#174438}
+.reference-google{font-family:Arial,sans-serif;font-weight:700}
+.reference-fingerprint{color:#65746d;opacity:.78}
+.reference-options{color:#45534d;letter-spacing:0}
+.reference-options input{border-color:#1f5548}
+.reference-options input:checked{background:#1f5548}
+.reference-watermark{
+  position:absolute;
+  z-index:0;
+  top:26%;
+  right:-84px;
+  width:340px;
+  height:340px;
+  display:grid;
+  place-items:center;
+  color:#1f5548;
+  opacity:.13;
+  pointer-events:none;
+  transform:rotate(-14deg);
+}
+.reference-watermark svg{
+  width:100%;
+  height:100%;
+  stroke-width:.8;
+}
+@media(max-width:449px){
+  .reference-watermark{right:-112px;top:27%;width:310px;height:310px;opacity:.14}
+}
+@media(max-height:700px){
+  .reference-watermark{top:22%;width:260px;height:260px}
+  .reference-hero h1{line-height:.98;letter-spacing:.01em}
+}
