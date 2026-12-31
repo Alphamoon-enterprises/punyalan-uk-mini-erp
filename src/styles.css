@@ -233,3 +233,16 @@ html,body,#root{width:100%;max-width:100%;overflow-x:clip}
 .login-brand .brand-lockup-stacked{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px}
 .login-brand .brand-lockup-stacked .brand-mark{flex:none}
 .login-brand .brand-lockup-stacked .brand-name{display:block;line-height:1;font-size:20px}
+
+
+/* Punyalan Get Started screen */
+.get-started-page{min-height:100svh}
+.get-started-frame{min-height:100svh}
+.get-started-content{justify-content:space-between}
+.get-started-actions{margin-top:auto;padding-top:40px}
+.get-started-button{display:flex;align-items:center;justify-content:center;gap:12px;position:relative}
+.get-started-button svg{position:absolute;right:19px}
+@media(max-width:480px){
+.get-started-actions{padding-top:34px}
+.get-started-button{min-height:60px}
+}
