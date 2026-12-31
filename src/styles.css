@@ -131,3 +131,38 @@
  .module-table-footer{margin-top:8px}
  .module-form-panel,.module-detail-panel{padding:15px}
 }
+
+
+/* Card-first business lists */
+.home-order-cards{display:flex;flex-direction:column}
+.home-order-card{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:12px;width:100%;padding:13px 2px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);text-align:left}
+.home-order-card:last-child{border-bottom:0}
+.home-order-main,.home-order-end{display:flex;flex-direction:column;gap:5px;min-width:0}
+.home-order-main strong{font-size:11px}
+.home-order-main small{font-size:9px;color:var(--muted)}
+.home-order-end{align-items:flex-end}
+.home-order-end>strong{font-size:11px}
+.home-order-card>svg{color:var(--muted)}
+.mobile-record-list{display:flex;flex-direction:column;gap:8px}
+.mobile-record{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);text-align:left;box-shadow:0 2px 8px rgba(40,30,70,.025)}
+.mobile-record:active,.home-order-card:active{background:var(--surface-soft)}
+.mobile-record-main{display:flex;flex-direction:column;gap:5px;min-width:0}
+.mobile-record-main strong{font-size:12px;font-weight:700}
+.mobile-record-main small{font-size:9px;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.mobile-record-end{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.mobile-record-end>svg{color:var(--muted)}
+.desktop-record-table{display:none!important}
+.module-stat-grid{display:none!important}
+.module-table-panel{padding:0;border:0;background:transparent;box-shadow:none}
+.module-table-panel .module-toolbar{padding:0 0 12px}
+.module-table-panel .module-table-footer{border:0;padding:10px 0}
+.module-table-panel .module-tools input{width:min(100%,280px);max-width:100%;font-size:12px;padding:11px 13px}
+@media(max-width:700px){
+ .home-order-card{padding:12px 1px}
+ .home-order-end .status-pill{font-size:8px}
+ .module-intro{margin-bottom:18px}
+ .module-intro .primary-button{width:100%}
+ .module-table-panel{padding:0}
+ .mobile-record{padding:13px 12px}
+ .module-table-footer{font-size:8px}
+}
