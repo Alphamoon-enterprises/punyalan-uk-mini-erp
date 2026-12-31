@@ -35,7 +35,7 @@ function App() {
           <AppIcon name="fingerprint" size="xl" />
         </button>
         <div className="reference-options">
-          <button type="button" onClick={() => setNotice(true)}>Trouble signing in?</button>
+          <button type="button" onClick={() => setNotice(true)}>Trouble sign in ?</button>
           <label><input type="checkbox" checked={remember} onChange={event => setRemember(event.target.checked)} /> Remember me</label>
         </div>
       </section>
