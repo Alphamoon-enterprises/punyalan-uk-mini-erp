@@ -113,3 +113,38 @@ button:focus-visible{outline:3px solid rgba(121,105,233,.38);outline-offset:3px}
 .login-content{min-height:calc(100svh - 190px);margin-bottom:clamp(22px,5vh,48px);padding:34px 0 30px}
 .login-actions{padding-top:30px}
 }
+
+
+/* Brand-led sign-in composition */
+.login-minimal{position:relative;isolation:isolate;background:#f8f7fc}
+.login-minimal::before,.login-minimal::after{content:"";position:absolute;z-index:-1;pointer-events:none;inset:auto;border:1px solid rgba(139,124,246,.12);border-radius:48% 52% 61% 39%;transform:rotate(-24deg)}
+.login-minimal::before{width: min(76vw,760px);height: min(54vw,520px);right:-23%;top:9%;box-shadow:0 0 0 34px rgba(139,124,246,.025),0 0 0 70px rgba(139,124,246,.018)}
+.login-minimal::after{width:min(64vw,610px);height:min(43vw,410px);left:-32%;bottom:5%;border-color:rgba(233,164,206,.13);transform:rotate(31deg);box-shadow:0 0 0 42px rgba(233,164,206,.025)}
+.login-frame{position:relative;z-index:1}
+.login-content{min-height:min(650px,calc(100svh - 170px));padding:clamp(34px,6vh,72px) 0 28px}
+.login-minimal .form-heading{margin:0}
+.login-eyebrow{margin-bottom:22px;color:#938ba8;font-size:10px;font-weight:700;letter-spacing:.19em}
+.login-minimal .form-heading h1{font-size:clamp(38px,7vw,58px);line-height:1.06;letter-spacing:-.065em;margin:0 0 16px}
+.login-minimal .form-heading h1 em{font-style:normal;color:#8578bd}
+.login-minimal .form-heading p{font-size:13px;color:#918c9e}
+.login-actions{padding-top:42px;gap:13px}
+.login-minimal .google-button{background:#302b40;border-color:#302b40;box-shadow:0 10px 26px rgba(48,43,64,.10)}
+.login-minimal .google-button:hover{background:#3b354d}
+.fingerprint-button{color:#aaa6b5}
+.fingerprint-button:hover{background:rgba(132,120,189,.08);color:#89839b}
+.login-options{margin-top:18px}
+.login-minimal .help-link{color:#89839b}
+.remember-option{color:#9994a4}
+.login-footer{color:#b0acb8}
+.login-footer b{color:#918ba1}
+@media(max-width:480px){
+.login-frame{padding:27px 25px 18px}
+.login-content{min-height:calc(100svh - 145px);padding:clamp(42px,9vh,78px) 0 26px;margin-bottom:0}
+.login-minimal .form-heading h1{font-size:clamp(36px,9vw,46px)}
+.login-eyebrow{font-size:9px;margin-bottom:19px}
+.login-actions{padding-top:34px}
+.login-minimal .google-button{min-height:55px}
+.login-footer{font-size:8px}
+.login-minimal::before{width:115vw;height:80vw;right:-65%;top:16%}
+.login-minimal::after{width:100vw;height:68vw;left:-65%;bottom:12%}
+}
