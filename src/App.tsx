@@ -28,7 +28,7 @@ function App() {
   const [alerts, setAlerts] = useState<BusinessAlert[]>([]);
   const [navigation, setNavigation] = useState<NavigationItem[]>([]);
   const [businessName, setBusinessName] = useState("Punyalan UK");
-  const [activePage, setActivePage] = useState("dashboard");
+  const [activePage, setActivePage] = useState("login");
   const [assistantOpen, setAssistantOpen] = useState(false);
   const [assistantMessage, setAssistantMessage] = useState("");
   const [darkMode, setDarkMode] = useState(false);
@@ -50,7 +50,11 @@ function App() {
     });
   }, []);
 
-  const pageTitle = navigation.find((item) => item.path === activePage)?.label ?? "Dashboard";
+  const pageTitle = navigation.find((item) => item.path === activePage)?.label ?? (activePage === "notifications" ? "Notifications" : "Dashboard");
+
+  if (["login", "signup", "forgot-password"].includes(activePage)) {
+    return <AuthPage page={activePage} onNavigate={setActivePage}/>;
+  }
   const groupedNavigation = navigation.reduce<Record<string, NavigationItem[]>>((groups, item) => {
     (groups[item.group] ??= []).push(item);
     return groups;
@@ -118,10 +122,10 @@ function App() {
           {activePage === "dashboard" ? (
             <>
               <section className="metric-grid">
-                <article className="metric-card sales-card"><div className="metric-top"><span>Total sales <small>THIS MONTH</small></span><span className="metric-icon"><ChartNoAxesCombined size={18}/></span></div><strong className="metric-value">{dashboard ? currency(dashboard.monthlySalesPence) : "—"}</strong><div className="metric-foot"><span className="trend"><ArrowUpRight size={14}/> {dashboard?.salesChangePercent ?? 0}%</span><span>compared to last month</span></div><div className="sales-sparkline"><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/></div></article>
-                <MetricCard title="Open sales orders" value={dashboard?.openOrders ?? "—"} note="Across all customers" icon={<ShoppingCart size={18}/>} accent="lavender"/>
-                <MetricCard title="Outstanding balance" value={dashboard ? currency(dashboard.outstandingPence) : "—"} note="Customer receivables" icon={<Wallet size={18}/>} accent="peach"/>
-                <MetricCard title="Products in catalogue" value={dashboard?.productCount ?? "—"} note="Across all categories" icon={<Package size={18}/>} accent="mint"/>
+                <article className="metric-card sales-card clickable-card" role="button" tabIndex={0} onClick={() => setActivePage("reports")} onKeyDown={(e) => e.key === "Enter" && setActivePage("reports")}><div className="metric-top"><span>Total sales <small>THIS MONTH</small></span><span className="metric-icon"><ChartNoAxesCombined size={18}/></span></div><strong className="metric-value">{dashboard ? currency(dashboard.monthlySalesPence) : "—"}</strong><div className="metric-foot"><span className="trend"><ArrowUpRight size={14}/> {dashboard?.salesChangePercent ?? 0}%</span><span>compared to last month</span></div><div className="sales-sparkline"><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/><span/></div></article>
+                <MetricCard title="Open sales orders" value={dashboard?.openOrders ?? "—"} note="Across all customers" icon={<ShoppingCart size={18}/>} accent="lavender" onClick={() => setActivePage("sales")}/>
+                <MetricCard title="Outstanding balance" value={dashboard ? currency(dashboard.outstandingPence) : "—"} note="Customer receivables" icon={<Wallet size={18}/>} accent="peach" onClick={() => setActivePage("finance")}/>
+                <MetricCard title="Products in catalogue" value={dashboard?.productCount ?? "—"} note="Across all categories" icon={<Package size={18}/>} accent="mint" onClick={() => setActivePage("products")}/>
               </section>
 
               <section className="dashboard-grid">
@@ -204,7 +208,7 @@ function ModulePage({page,title}:{page:string;title:string}) {
   </section>;
   if (selected) return <section className="module-page">
     <div className="module-intro"><div><p className="eyebrow">{title.toUpperCase()} · DEMO RECORD</p><h1>{selected.cells[0]}</h1><p className="subheading">{selected.cells.slice(1,3).join(" · ")}</p></div><button className="filter-button" onClick={()=>setSelected(null)}><ChevronRight size={15}/> Back to list</button></div>
-    <article className="panel module-detail-panel"><h2>Record details</h2>{data.columns.map((column,i)=><div className="detail-row" key={column+i}><span>{column||"Status"}</span><strong>{selected.cells[i]??"—"}</strong></div>)}<div className="detail-actions"><button className="primary-button" onClick={()=>setNotice("Editing is a preview action. No changes are saved.")}>Edit record</button><button className="filter-button" onClick={()=>setNotice("More record actions will be connected later.")}>More actions</button></div></article>
+    <article className="panel module-detail-panel"><h2>Record details</h2>{data.columns.map((column,i)=><div className="detail-row" key={column+i}><span>{column||"Status"}</span><strong>{selected.cells[i]??"—"}</strong></div>)}<div className="detail-actions"><button className="primary-button" onClick={()=>{setSelected(null);setCreating(true);}}>Edit record</button><button className="filter-button" onClick={()=>setSelected(null)}>Back to records</button></div></article>
     {notice&&<div className="demo-notice">{notice}<button onClick={()=>setNotice("")}>×</button></div>}
   </section>;
   return <section className="module-page">
@@ -220,8 +224,18 @@ function ModulePage({page,title}:{page:string;title:string}) {
   </section>;
 }
 
-function MetricCard({ title, value, note, icon, accent }: { title: string; value: string | number; note: string; icon: ReactNode; accent: string }) {
-  return <article className="metric-card"><div className="metric-top"><span>{title}</span><span className={`metric-icon ${accent}`}>{icon}</span></div><strong className="metric-value">{value}</strong><div className="metric-foot"><span>{note}</span></div></article>;
+
+function AuthPage({page,onNavigate}:{page:string;onNavigate:(page:string)=>void}) {
+  const [email,setEmail]=useState("");
+  const [password,setPassword]=useState("");
+  const [name,setName]=useState("");
+  const heading=page==="signup"?"Create your workspace account":page==="forgot-password"?"Reset your password":"Welcome back";
+  const submit=(event:React.FormEvent)=>{event.preventDefault();onNavigate("dashboard");};
+  return <main className="auth-screen"><section className="auth-card"><div className="auth-brand"><span className="brand-mark">P</span><div><strong>Punyalan UK</strong><small>MINI ERP</small></div></div><p className="eyebrow">BUSINESS WORKSPACE</p><h1>{heading}</h1><p className="subheading">{page==="login"?"Sign in to continue to your business workspace.":page==="signup"?"Set up your account to get started.":"Enter your email and we'll prepare a reset link."}</p><form onSubmit={submit} className="auth-form">{page==="signup"&&<label className="demo-field"><span>Your name</span><input required value={name} onChange={e=>setName(e.target.value)} placeholder="Full name"/></label>}<label className="demo-field"><span>Email address</span><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@company.com"/></label>{page!=="forgot-password"&&<label className="demo-field"><span>Password</span><input required type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter password"/></label>}<button className="primary-button auth-submit" type="submit">{page==="signup"?"Create account":page==="forgot-password"?"Send reset link":"Sign in"}</button></form>{page==="login"?<><button className="auth-link" onClick={()=>onNavigate("forgot-password")}>Forgot password?</button><p className="auth-switch">New to Punyalan UK? <button onClick={()=>onNavigate("signup")}>Create an account</button></p></>:<p className="auth-switch"><button onClick={()=>onNavigate("login")}>Back to sign in</button></p>}<p className="auth-demo-note">Preview mode · Authentication is not connected yet. Submitting opens the demo workspace.</p></section></main>;
+}
+
+function MetricCard({ title, value, note, icon, accent, onClick }: { title: string; value: string | number; note: string; icon: ReactNode; accent: string; onClick: () => void }) {
+  return <button type="button" className="metric-card clickable-card" onClick={onClick}><div className="metric-top"><span>{title}</span><span className={`metric-icon ${accent}`}>{icon}</span></div><strong className="metric-value">{value}</strong><div className="metric-foot"><span>{note}</span></div></button>;
 }
 
 function StatusPill({ status }: { status: string }) {
