@@ -1,1 +1,155 @@
-:root{background:var(--paper);color:var(--ink)}body{background:var(--paper);color:var(--ink)}a{color:inherit;text-decoration:none}
+/* src/styles/theme.css */
+/* Default Light Theme: Snow & White surfaces, Charcoal ink, Dark Purple accents */
+:root,
+[data-theme='light'] {
+  --color-scheme: light;
+
+  --bg-canvas: var(--color-snow-50);
+  --bg-surface: var(--color-white);
+  --bg-subtle: var(--color-snow-100);
+  --bg-hover: var(--color-snow-200);
+  --bg-contrast: var(--color-purple-900);
+  --bg-charcoal: var(--color-charcoal-800);
+  --bg-inverse: var(--color-charcoal-900);
+
+  --fg-primary: var(--color-charcoal-900);
+  --fg-secondary: var(--color-charcoal-600);
+  --fg-muted: var(--color-charcoal-500);
+  --fg-inverse: var(--color-white);
+  --fg-on-contrast: var(--color-white);
+  --fg-on-contrast-muted: var(--color-purple-200);
+
+  --border-subtle: var(--color-snow-200);
+  --border-strong: var(--color-charcoal-200);
+  --border-contrast: var(--color-purple-700);
+
+  --accent: var(--color-purple-800);
+  --accent-hover: var(--color-purple-900);
+  --accent-strong: var(--color-purple-900);
+  --accent-text: var(--color-purple-700);
+  --accent-soft: var(--color-purple-100);
+  --accent-fg: var(--color-white);
+
+  --focus-ring: rgba(70, 40, 105, 0.36);
+  --selection-bg: var(--color-purple-100);
+  --selection-fg: var(--color-purple-950);
+
+  --status-success: var(--color-success-light);
+  --status-success-bg: var(--color-success-light-bg);
+  --status-warning: var(--color-warning-light);
+  --status-warning-bg: var(--color-warning-light-bg);
+  --status-danger: var(--color-danger-light);
+  --status-danger-bg: var(--color-danger-light-bg);
+
+  --logo-filter: var(--logo-filter-dark);
+}
+
+/* Dark Theme: Charcoal canvas, Dark Purple contrast & accents, Snow ink */
+[data-theme='dark'] {
+  --color-scheme: dark;
+
+  --bg-canvas: var(--color-charcoal-950);
+  --bg-surface: var(--color-charcoal-900);
+  --bg-subtle: var(--color-charcoal-800);
+  --bg-hover: var(--color-charcoal-700);
+  --bg-contrast: var(--color-purple-900);
+  --bg-charcoal: var(--color-charcoal-800);
+  --bg-inverse: var(--color-snow-50);
+
+  --fg-primary: var(--color-snow-50);
+  --fg-secondary: var(--color-charcoal-300);
+  --fg-muted: var(--color-charcoal-400);
+  --fg-inverse: var(--color-charcoal-900);
+  --fg-on-contrast: var(--color-white);
+  --fg-on-contrast-muted: var(--color-purple-200);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-contrast: rgba(203, 182, 232, 0.24);
+
+  --accent: var(--color-purple-600);
+  --accent-hover: var(--color-purple-500);
+  --accent-strong: var(--color-purple-300);
+  --accent-text: var(--color-purple-300);
+  --accent-soft: rgba(91, 54, 133, 0.28);
+  --accent-fg: var(--color-white);
+
+  --focus-ring: rgba(203, 182, 232, 0.45);
+  --selection-bg: var(--color-purple-700);
+  --selection-fg: var(--color-white);
+
+  --status-success: var(--color-success-dark);
+  --status-success-bg: var(--color-success-dark-bg);
+  --status-warning: var(--color-warning-dark);
+  --status-warning-bg: var(--color-warning-dark-bg);
+  --status-danger: var(--color-danger-dark);
+  --status-danger-bg: var(--color-danger-dark-bg);
+
+  --logo-filter: var(--logo-filter-white);
+}
+
+html {
+  color-scheme: var(--color-scheme);
+  background-color: var(--bg-canvas);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--fg-primary);
+  background-color: var(--bg-canvas);
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--selection-fg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Scoped Surface Helpers (auto-swap text, borders & logo polarity) */
+.surface-contrast {
+  background-color: var(--bg-contrast);
+  color: var(--fg-on-contrast);
+  border-color: var(--border-contrast);
+  --fg-primary: var(--fg-on-contrast);
+  --fg-secondary: var(--fg-on-contrast-muted);
+  --fg-muted: var(--fg-on-contrast-muted);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --logo-filter: var(--logo-filter-white);
+}
+
+.surface-charcoal {
+  background-color: var(--bg-charcoal);
+  color: var(--color-white);
+  border-color: rgba(255, 255, 255, 0.12);
+  --fg-primary: var(--color-white);
+  --fg-secondary: var(--color-charcoal-300);
+  --fg-muted: var(--color-charcoal-400);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --logo-filter: var(--logo-filter-white);
+}
+
+.surface-snow {
+  background-color: var(--color-snow-100);
+  color: var(--color-charcoal-900);
+  border-color: var(--color-snow-200);
+  --fg-primary: var(--color-charcoal-900);
+  --fg-secondary: var(--color-charcoal-600);
+  --fg-muted: var(--color-charcoal-500);
+  --logo-filter: var(--logo-filter-dark);
+}
+
+.surface-white {
+  background-color: var(--color-white);
+  color: var(--color-charcoal-900);
+  border-color: var(--color-snow-200);
+  --fg-primary: var(--color-charcoal-900);
+  --fg-secondary: var(--color-charcoal-600);
+  --fg-muted: var(--color-charcoal-500);
+  --logo-filter: var(--logo-filter-dark);
+}
