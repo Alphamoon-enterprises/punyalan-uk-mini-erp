@@ -1,0 +1,1 @@
+export function KpiBentoCard({label,value,note}:{label:string;value:string;note?:string}){return <article className="card"><p className="eyebrow">{label}</p><h2>{value}</h2>{note&&<p>{note}</p>}</article>}
