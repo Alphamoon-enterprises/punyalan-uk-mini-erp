@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '../components/SiteChrome';
 import placeholders from '../data/placeholders.json';
 import './PublicPages.css';
@@ -10,95 +10,88 @@ export interface LandingPageProps {
 
 export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
   const { media, landingPage } = placeholders;
-  const [active, setActive] = useState(0);
-  const [imgFailed, setImgFailed] = useState(false);
+  const [heroImgOk, setHeroImgOk] = useState(true);
 
-  const slides = landingPage.slides;
-  const prev = () => setActive((i) => (i - 1 + slides.length) % slides.length);
-  const next = () => setActive((i) => (i + 1) % slides.length);
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!onNavigate) return;
+    e.preventDefault();
+    onNavigate(path);
+  };
 
   return (
-    <div className="pnl-site-shell">
-      <SiteHeader onNavigate={onNavigate} onInstallClick={next} />
+    <div id="top" className="pnl-page">
+      <SiteHeader
+        onNavigate={onNavigate}
+        onInstallClick={() => onNavigate?.('/login')}
+      />
 
-      <main className="pnl-site-main pnl-site-wrap">
-        <section className="pnl-frame">
-          <div className="pnl-split">
-            <div>
-              <h1 className="pnl-display-title">
-                {landingPage.titleLine1}
-                <br />
-                {landingPage.titleLine2}
-              </h1>
-              <p className="pnl-lead">{landingPage.subtitle}</p>
-              <button
-                type="button"
-                className="pnl-cta-pill"
-                onClick={() => onNavigate?.('/login')}
-              >
-                <span>{landingPage.cta}</span>
-                <span className="pnl-cta-circle">
-                  <ChevronRight size={16} />
-                </span>
-              </button>
-            </div>
-
-            <div className="pnl-media-box">
-              {!imgFailed && media.heroImageUrl && (
-                <img
-                  src={media.heroImageUrl}
-                  alt="Workspace preview"
-                  loading="eager"
-                  onError={() => setImgFailed(true)}
-                />
-              )}
-            </div>
-          </div>
-
-          <div className="pnl-carousel-wrap">
+      <section className="pnl-hero">
+        {heroImgOk && media.heroImageUrl && (
+          <img
+            src={media.heroImageUrl}
+            alt=""
+            className="pnl-hero-img"
+            onError={() => setHeroImgOk(false)}
+          />
+        )}
+        <div className="pnl-hero-scrim">
+          <div className="pnl-wrap">
+            <h1 className="pnl-hero-title">
+              {landingPage.titleLine1}
+              <br />
+              {landingPage.titleLine2}
+            </h1>
+            <p className="pnl-hero-sub">{landingPage.subtitle}</p>
             <button
               type="button"
-              className="pnl-carousel-arrow"
-              aria-label="Previous item"
-              onClick={prev}
+              className="pnl-pill-btn"
+              onClick={() => onNavigate?.('/login')}
             >
-              <ChevronLeft size={16} />
-            </button>
-
-            <div className="pnl-carousel-grid">
-              {slides.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={`pnl-slide-card ${idx === active ? 'is-active' : ''}`}
-                  onClick={() => setActive(idx)}
-                >
-                  {!imgFailed && media.heroImageUrl && (
-                    <img
-                      src={media.heroImageUrl}
-                      alt=""
-                      className="pnl-slide-thumb"
-                      onError={() => setImgFailed(true)}
-                    />
-                  )}
-                  <div>
-                    <strong>{item.title}</strong>
-                    <span>{item.meta}</span>
-                  </div>
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              className="pnl-carousel-arrow"
-              aria-label="Next item"
-              onClick={next}
-            >
-              <ChevronRight size={16} />
+              <span>{landingPage.cta}</span>
+              <ArrowUpRight size={15} />
             </button>
           </div>
-        </section>
+        </div>
+      </section>
+
+      <main id="modules" className="pnl-wrap pnl-body">
+        <div className="pnl-bento-top">
+          <div className="pnl-card">
+            <span className="pnl-pill">Bento Workspace</span>
+            <h2 style={{ margin: '12px 0 6px', fontSize: 22 }}>
+              One shell for daily dispatch.
+            </h2>
+            <p style={{ margin: 0, color: 'var(--pnl-muted)', fontSize: 14.5 }}>
+              Mobile-first cards for orders, stock movement, and balances.
+            </p>
+          </div>
+
+          <div className="pnl-card-dark">
+            <span className="pnl-pill is-dark">Invite Flow</span>
+            <div style={{ fontSize: 19, fontWeight: 700 }}>
+              New recruit onboarding
+            </div>
+            <a
+              href="/welcome"
+              className="pnl-pill-btn"
+              style={{ width: 'fit-content', textDecoration: 'none' }}
+              onClick={(e) => go(e, '/welcome')}
+            >
+              <span>Open Welcome</span>
+              <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </div>
+
+        <div className="pnl-bento-tiles">
+          {landingPage.tiles.map((tile) => (
+            <div key={tile.id} className="pnl-tile">
+              <div className="pnl-tile-thumb" />
+              <strong>{tile.label}</strong>
+              <span>{tile.tag}</span>
+            </div>
+          ))}
+        </div>
       </main>
 
       <SiteFooter onNavigate={onNavigate} />
