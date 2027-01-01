@@ -1,0 +1,233 @@
+.pnl-page {
+  min-height: 100dvh;
+  background: var(--pnl-bg-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.pnl-topbar {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pnl-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pnl-topbar-cta {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 12.5px;
+  border-radius: var(--pnl-radius-sm);
+  box-shadow: none;
+}
+
+.pnl-container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.pnl-center-state {
+  align-items: center;
+  text-align: center;
+  margin-top: 32px;
+}
+
+.pnl-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--pnl-radius-pill);
+  background: var(--pnl-accent-soft);
+  color: var(--pnl-accent);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.pnl-display-title {
+  margin: 0 0 14px;
+  font-family: var(--pnl-font-display);
+  font-size: clamp(42px, 6vw, 68px);
+  line-height: 1.02;
+  font-weight: 400;
+  color: var(--pnl-ink);
+}
+
+.pnl-display-sm {
+  font-size: clamp(34px, 4.8vw, 50px);
+}
+
+.pnl-lead {
+  margin: 0 0 24px;
+  max-width: 560px;
+  font-family: var(--pnl-font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--pnl-muted);
+}
+
+.pnl-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pnl-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pnl-card,
+.pnl-welcome-banner {
+  background: var(--pnl-surface);
+  border: 1px solid var(--pnl-border);
+  border-radius: var(--pnl-radius-lg);
+  padding: 24px;
+  box-shadow: var(--pnl-shadow-card);
+}
+
+.pnl-card h2 {
+  margin: 14px 0 6px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pnl-card p {
+  margin: 0;
+  font-family: var(--pnl-font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--pnl-muted);
+}
+
+.pnl-status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pnl-accent);
+  margin-bottom: 12px;
+}
+
+/* Editorial 404 */
+.pnl-404-pillnav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--pnl-radius-pill);
+  border: 1px solid var(--pnl-border);
+  background: var(--pnl-surface);
+}
+
+.pnl-404-pillnav button {
+  border: none;
+  background: transparent;
+  color: var(--pnl-muted);
+  font-family: var(--pnl-font-ui);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: var(--pnl-radius-pill);
+  cursor: pointer;
+}
+
+.pnl-404-pillnav button:hover {
+  background: var(--pnl-accent-soft);
+  color: var(--pnl-accent);
+}
+
+.pnl-404-meta {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pnl-muted);
+}
+
+.pnl-404-stage {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  align-items: end;
+  gap: 32px;
+  padding-bottom: 24px;
+}
+
+.pnl-404-kicker {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--pnl-muted);
+  margin-bottom: 12px;
+}
+
+.pnl-404-headline {
+  margin: 0 0 14px;
+  font-family: var(--pnl-font-ui);
+  font-size: clamp(42px, 5.6vw, 72px);
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--pnl-ink);
+}
+
+.pnl-404-dot {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-left: 6px;
+  border-radius: var(--pnl-radius-pill);
+  background: var(--pnl-accent-strong);
+  vertical-align: baseline;
+}
+
+.pnl-404-creature-wrap {
+  margin: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--pnl-border);
+}
+
+.pnl-404-creature {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .pnl-grid-3 {
+    grid-template-columns: 1fr;
+  }
+
+  .pnl-404-pillnav,
+  .pnl-404-meta {
+    display: none;
+  }
+
+  .pnl-404-stage {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 28px;
+  }
+}
