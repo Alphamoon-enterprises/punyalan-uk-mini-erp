@@ -1,1 +1,131 @@
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light;--ink:#202923;--muted:#707970;--paper:#f5f2eb;--surface:#fffdf8;--line:#e5e1d8;--accent:#b78a43;--green:#263d32;--radius-card:24px;--radius-control:12px;--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px}
+/* src/styles/tokens.css */
+:root {
+  /* Dark Purple Primitives */
+  --color-purple-50: #F6F4FA;
+  --color-purple-100: #EFEBF5;
+  --color-purple-200: #D9CEE8;
+  --color-purple-300: #CBB6E8;
+  --color-purple-500: #7950AB;
+  --color-purple-600: #5B3685;
+  --color-purple-700: #462869;
+  --color-purple-800: #331D4D;
+  --color-purple-900: #241436;
+  --color-purple-950: #160D21;
+
+  /* Charcoal Primitives */
+  --color-charcoal-200: #D4D6DC;
+  --color-charcoal-300: #C7C9D1;
+  --color-charcoal-400: #9296A0;
+  --color-charcoal-500: #62656D;
+  --color-charcoal-600: #464950;
+  --color-charcoal-700: #2B2D31;
+  --color-charcoal-800: #1E1F21;
+  --color-charcoal-900: #16171A;
+  --color-charcoal-950: #0E1113;
+
+  /* White & Snow Primitives */
+  --color-white: #FFFFFF;
+  --color-snow-50: #F9F9FC;
+  --color-snow-100: #F2F2F7;
+  --color-snow-200: #E7E7EE;
+
+  /* Semantic Status Primitives */
+  --color-success-light: #166534;
+  --color-success-light-bg: #ECFDF5;
+  --color-success-dark: #4ADE80;
+  --color-success-dark-bg: rgba(74, 222, 128, 0.12);
+
+  --color-warning-light: #92400E;
+  --color-warning-light-bg: #FFFBEB;
+  --color-warning-dark: #FBBF24;
+  --color-warning-dark-bg: rgba(251, 191, 36, 0.12);
+
+  --color-danger-light: #991B1B;
+  --color-danger-light-bg: #FEF2F2;
+  --color-danger-dark: #F87171;
+  --color-danger-dark-bg: rgba(248, 113, 113, 0.12);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text',
+    'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 0.9375rem;  /* 15px */
+  --text-md: 1.0625rem;    /* 17px */
+  --text-lg: 1.25rem;      /* 20px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-2xl: 2rem;        /* 32px */
+  --text-3xl: clamp(2rem, 3.8vw, 3rem);
+  --text-manifesto: clamp(1.6rem, 3.2vw, 2.85rem);
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.28;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.04em;
+
+  /* Spacing (4px base grid) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Layout Rails */
+  --container-max: 1160px;
+  --container-prose: 64ch;
+  --header-height: 76px;
+  --bento-gap: 14px;
+  --bento-pad: 22px;
+  --bento-pad-lg: 32px;
+
+  /* Elevation */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(14, 17, 19, 0.05);
+  --shadow-drawer: -12px 0 36px rgba(14, 17, 19, 0.16);
+
+  /* Z-Index */
+  --z-base: 0;
+  --z-header: 20;
+  --z-nav: 30;
+  --z-drawer: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* CSS Filter Presets for Transparent White WebP Logos */
+  --logo-filter-dark: brightness(0) invert(0.09); /* ~#171717 charcoal */
+  --logo-filter-black: brightness(0);
+  --logo-filter-invert: invert(1);
+  --logo-filter-white: none;
+}
