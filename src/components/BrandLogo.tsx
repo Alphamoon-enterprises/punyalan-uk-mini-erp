@@ -39,11 +39,11 @@ function toCssLength(value: number | string | undefined): string | undefined {
 }
 
 export function BrandLogo({
-  src = '/assets/brand/punyalan-mark.svg',
+  src = '/assets/brand/logo-white.svg',
   alt = 'Punyalan UK Mini ERP',
   height = 28,
   width,
-  tone = 'auto',
+  tone = 'none',
   mode = 'img',
   maskColor = 'var(--accent-strong)',
   href,
