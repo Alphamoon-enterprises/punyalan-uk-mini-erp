@@ -53,7 +53,7 @@ export function LandingPage() {
               <div className="hero-cutout__media">
                 <img
                   className="hero-cutout__img"
-                  src="/assets/punyalan-cargo-hero.webp"
+                  src="/assets/punyalan-cargo-hero.png"
                   alt="Punyalan UK Mini ERP cargo operations"
                 />
                 <div className="hero-cutout__scrim" aria-hidden="true" />
