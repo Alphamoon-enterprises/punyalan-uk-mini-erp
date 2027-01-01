@@ -24,7 +24,7 @@ const DEFAULT_GROUPS: FooterLinkGroup[] = [
     title: 'Workspace',
     items: [
       { label: 'Sign In', href: '#/auth' },
-      { label: 'UI Guidelines', href: '#/design-system' },
+      { label: 'Design System', href: '#/design-system' },
     ],
   },
   {
