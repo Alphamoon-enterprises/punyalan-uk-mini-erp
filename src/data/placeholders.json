@@ -1,13 +1,21 @@
 {
   "media": {
     "logoWhiteUrl": "https://www.punyalan.uk/images/logo-white.svg",
-    "heroImageUrl": "https://images.pexels.com/photos/41151069/pexels-photo-41151069.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    "heroImageUrl": "https://images.pexels.com/photos/41151069/pexels-photo-41151069.jpeg"
   },
   "landingPage": {
     "titleLine1": "Calm UK",
     "titleLine2": "Operations",
     "subtitle": "Orders, stock, and VAT in one Bento workspace.",
     "cta": "Install PWA",
+    "indexItems": [
+      "Sales Orders",
+      "Dispatch Queue",
+      "Stock & SKU",
+      "VAT Ledger",
+      "Customers",
+      "Suppliers"
+    ],
     "tiles": [
       { "id": "orders", "label": "Sales Orders", "tag": "GBP" },
       { "id": "stock", "label": "Stock & SKU", "tag": "Live" },
@@ -23,7 +31,7 @@
     "invite": {
       "member": "Arjun Nair",
       "workspace": "Punyalan",
-      "role": "Operations (Sample)"
+      "role": "Operations"
     }
   }
 }
