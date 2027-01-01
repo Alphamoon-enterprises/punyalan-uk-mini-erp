@@ -1,0 +1,32 @@
+:root {
+  --pnl-bg-dark: #1b1822;
+  --pnl-bg-light: #ffffff;
+  --pnl-snow: #faf9fc;
+  --pnl-charcoal: #1b1822;
+  --pnl-muted: #5c5768;
+  --pnl-accent: #4a3580;
+  --pnl-accent-strong: #372564;
+  --pnl-border: rgba(27, 24, 34, 0.09);
+  --pnl-border-dark: rgba(255, 255, 255, 0.1);
+  --pnl-radius-card: 22px;
+  --pnl-radius-tile: 18px;
+  --pnl-radius-pill: 999px;
+  --pnl-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --pnl-font-ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--pnl-bg-dark);
+  color: var(--pnl-charcoal);
+  font-family: var(--pnl-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
