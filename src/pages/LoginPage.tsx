@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, ChevronDown, Fingerprint } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Fingerprint } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import './LoginPage.css';
 
@@ -31,23 +31,26 @@ const SLIDES: ShowcaseSlide[] = [
 ];
 
 export interface LoginPageProps {
-  locale: 'EN' | 'ML';
-  onToggleLocale: () => void;
   onNavigate: (route: '/' | '/login' | '/welcome' | '/app') => void;
-  onGoogleContinue: (rememberMe: boolean) => void;
+  onGoogleContinue: () => void;
   onBiometricSignIn: () => void;
 }
 
+const GoogleMark: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+    <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z" />
+    <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.83.86-3.04.86-2.34 0-4.32-1.58-5.03-3.71H.96v2.33A9 9 0 0 0 9 18Z" />
+    <path fill="#FBBC05" d="M3.97 10.71A5.41 5.41 0 0 1 3.69 9c0-.6.1-1.18.28-1.71V4.96H.96A9 9 0 0 0 0 9c0 1.45.35 2.82.96 4.04l3.01-2.33Z" />
+    <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3.01 2.33c.71-2.13 2.69-3.71 5.03-3.71Z" />
+  </svg>
+);
+
 export const LoginPage: React.FC<LoginPageProps> = ({
-  locale,
-  onToggleLocale,
   onNavigate,
   onGoogleContinue,
   onBiometricSignIn,
 }) => {
   const [slideIndex, setSlideIndex] = useState(0);
-  const [rememberMe, setRememberMe] = useState(false);
-
   const slide = SLIDES[slideIndex];
 
   const handlePrev = () =>
@@ -101,18 +104,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           >
             <BrandLogo variant="header" />
           </button>
-
-          <button
-            type="button"
-            className="pnl-locale-pill"
-            onClick={onToggleLocale}
-          >
-            <span>{locale}</span>
-            <ChevronDown size={13} strokeWidth={2} />
-          </button>
         </header>
 
-        <section className="pnl-auth-center">
+        <section className="pnl-auth-hero">
           <h1 className="pnl-heading">
             Smart.
             <br />
@@ -121,60 +115,30 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             Seamless.
           </h1>
           <p className="pnl-subheading">
-            {locale === 'EN' ? (
-              <>
-                Made by a mallu for a Laddu
-                <span className="pnl-laddu" aria-hidden="true" />!
-              </>
-            ) : (
-              <>
-                ലഡ്ഡുവിനായി ഒരു മല്ലു നിർമ്മിച്ചത്
-                <span className="pnl-laddu" aria-hidden="true" />!
-              </>
-            )}
+            Made by a mallu for a Laddu
+            <span className="pnl-laddu" aria-hidden="true" />!
           </p>
-
-          <button
-            type="button"
-            className="pnl-btn-primary pnl-google-btn"
-            onClick={() => onGoogleContinue(rememberMe)}
-          >
-            <span className="pnl-g" aria-hidden="true">
-              G
-            </span>
-            <span className="pnl-google-label">
-              <span>Continue with Google</span>
-              <ArrowRight size={18} strokeWidth={1.8} />
-            </span>
-          </button>
-
-          <button
-            type="button"
-            className="pnl-btn-secondary pnl-bio-btn"
-            onClick={onBiometricSignIn}
-          >
-            <Fingerprint size={18} strokeWidth={1.6} />
-            <span>Continue with biometrics</span>
-          </button>
         </section>
 
-        <footer className="pnl-auth-footer">
+        <footer className="pnl-auth-bottom">
           <button
             type="button"
-            className="pnl-link"
-            onClick={() => onNavigate('/welcome')}
+            className="pnl-google-btn"
+            onClick={onGoogleContinue}
           >
-            Trouble sign in ?
+            <GoogleMark />
+            <span>Continue with Google</span>
           </button>
 
-          <label className="pnl-remember">
-            <input
-              type="checkbox"
-              checked={rememberMe}
-              onChange={(e) => setRememberMe(e.target.checked)}
-            />
-            <span>Remember me</span>
-          </label>
+          <button
+            type="button"
+            className="pnl-bio-icon-btn"
+            onClick={onBiometricSignIn}
+            aria-label="Continue with biometrics"
+            title="Continue with biometrics"
+          >
+            <Fingerprint size={20} strokeWidth={1.75} />
+          </button>
         </footer>
       </main>
     </div>
