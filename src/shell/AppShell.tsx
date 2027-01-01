@@ -1,0 +1,2 @@
+import type {ReactNode} from 'react';import {MobileNav} from './MobileNav';import {PageHeader} from './PageHeader';import './AppShell.css';
+export function AppShell({children,onNavigate}:{children:ReactNode;onNavigate:(path:string)=>void}){return <div className="app-shell"><aside className="app-sidebar"><strong>PUNYALAN</strong><nav><a href="/app">Overview</a><a href="/app/sales">Sales</a></nav></aside><main className="app-main"><PageHeader title="Workspace" onAsk={()=>onNavigate('/app/keshu')}/>{children}</main><MobileNav/></div>}
