@@ -1,79 +1,98 @@
 import React, { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
-import { BrandLogo } from './BrandLogo';
+import placeholders from '../data/placeholders.json';
 
-const NAV_ITEMS = [
-  { label: 'Overview', href: '#hero' },
-  { label: 'Capabilities', href: '#capabilities' },
+const NAV_LINKS = [
+  { label: 'Overview', href: '#top' },
   { label: 'Modules', href: '#modules' },
-  { label: 'Design System', href: '/design-system' },
+  { label: 'Welcome', href: '/welcome' },
+  { label: 'System', href: '/design-system' },
 ];
 
 const FOOTER_LINKS = [
-  { label: 'Landing', href: '/' },
-  { label: 'Welcome Invite', href: '/welcome' },
+  { label: 'Home', href: '/' },
+  { label: 'Welcome', href: '/welcome' },
   { label: 'Sign In', href: '/login' },
-  { label: 'Design System', href: '/design-system' },
+  { label: 'System', href: '/design-system' },
 ];
 
-export interface SiteHeaderProps {
+export interface SiteChromeProps {
   onNavigate?: (path: string) => void;
   onInstallClick?: () => void;
   showInstall?: boolean;
 }
 
-export const SiteHeader: React.FC<SiteHeaderProps> = ({
+export const SiteHeader: React.FC<SiteChromeProps> = ({
   onNavigate,
   onInstallClick,
   showInstall = true,
 }) => {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const logoUrl = placeholders.media.logoWhiteUrl;
 
-  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
-    if (!onNavigate || path.startsWith('#')) return;
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (!onNavigate || href.startsWith('#')) return;
     e.preventDefault();
-    setMenuOpen(false);
-    onNavigate(path);
+    setOpen(false);
+    onNavigate(href);
   };
 
   return (
-    <header className="pnl-site-header">
-      <div className="pnl-site-wrap pnl-site-header-inner">
-        <a href="/" onClick={(e) => go(e, '/')} style={{ textDecoration: 'none' }}>
-          <BrandLogo variant="header" subtitle="UK Mini ERP" />
+    <header className="pnl-hdr">
+      <div className="pnl-wrap pnl-hdr-inner">
+        <a href="/" className="pnl-brand" onClick={(e) => go(e, '/')}>
+          <img src={logoUrl} alt="Punyalan" className="pnl-brand-img" />
         </a>
-        <nav className="pnl-site-nav" aria-label="Primary">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.label} href={item.href} onClick={(e) => go(e, item.href)}>{item.label}</a>
+
+        <nav className="pnl-nav" aria-label="Primary">
+          {NAV_LINKS.map((item) => (
+            <a key={item.label} href={item.href} onClick={(e) => go(e, item.href)}>
+              {item.label}
+            </a>
           ))}
         </nav>
-        <div className="pnl-site-header-actions">
-          <a href="/login" className="pnl-btn-ghost" onClick={(e) => go(e, '/login')}>Sign In</a>
+
+        <div className="pnl-hdr-actions">
+          <a href="/login" className="pnl-nav-ghost" onClick={(e) => go(e, '/login')}>
+            Sign In
+          </a>
           {showInstall && (
-            <button type="button" className="pnl-btn-primary" onClick={onInstallClick}>
-              <Download size={15} /><span>Install App</span>
+            <button type="button" className="pnl-pill-btn" onClick={onInstallClick}>
+              <Download size={14} />
+              <span>Install PWA</span>
             </button>
           )}
         </div>
+
         <button
           type="button"
-          className="pnl-btn-secondary pnl-site-menu-btn"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-          onClick={() => setMenuOpen((prev) => !prev)}
+          className="pnl-burger"
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
         >
-          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          {open ? <X size={18} /> : <Menu size={18} />}
         </button>
       </div>
-      {menuOpen && (
-        <div className="pnl-site-wrap pnl-site-mobile-menu">
-          {NAV_ITEMS.map((item) => (
-            <a key={item.label} href={item.href} className="pnl-btn-ghost" onClick={(e) => go(e, item.href)}>{item.label}</a>
+
+      {open && (
+        <div className="pnl-wrap pnl-drawer">
+          {NAV_LINKS.map((item) => (
+            <a key={item.label} href={item.href} onClick={(e) => go(e, item.href)}>
+              {item.label}
+            </a>
           ))}
-          <a href="/login" className="pnl-btn-secondary" onClick={(e) => go(e, '/login')}>Sign In</a>
           {showInstall && (
-            <button type="button" className="pnl-btn-primary" onClick={() => { setMenuOpen(false); onInstallClick?.(); }}>
-              <Download size={15} /><span>Install App</span>
+            <button
+              type="button"
+              className="pnl-pill-btn"
+              onClick={() => {
+                setOpen(false);
+                onInstallClick?.();
+              }}
+            >
+              <Download size={14} />
+              <span>Install PWA</span>
             </button>
           )}
         </div>
@@ -82,37 +101,33 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   );
 };
 
-export interface SiteFooterProps {
-  onNavigate?: (path: string) => void;
-}
+export const SiteFooter: React.FC<{ onNavigate?: (path: string) => void }> = ({
+  onNavigate,
+}) => {
+  const logoUrl = placeholders.media.logoWhiteUrl;
 
-export const SiteFooter: React.FC<SiteFooterProps> = ({ onNavigate }) => {
-  const go = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+  const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (!onNavigate) return;
     e.preventDefault();
-    onNavigate(path);
+    onNavigate(href);
   };
 
   return (
-    <footer className="pnl-site-footer">
-      <div className="pnl-site-wrap">
-        <div className="pnl-site-footer-top">
-          <div style={{ maxWidth: 420 }}>
-            <BrandLogo variant="dark" subtitle="UK Mini ERP" />
-            <p className="pnl-site-footer-note">
-              Punyalan UK Mini ERP UI prototype using synthetic data only. No
-              live database, Google SSO, or AI execution is active in this build.
-            </p>
-          </div>
-          <div className="pnl-site-footer-links">
-            {FOOTER_LINKS.map((link) => (
-              <a key={link.label} href={link.href} onClick={(e) => go(e, link.href)}>{link.label}</a>
+    <footer className="pnl-ftr">
+      <div className="pnl-wrap">
+        <div className="pnl-ftr-top">
+          <img src={logoUrl} alt="Punyalan" className="pnl-brand-img" />
+          <div className="pnl-ftr-links">
+            {FOOTER_LINKS.map((item) => (
+              <a key={item.label} href={item.href} onClick={(e) => go(e, item.href)}>
+                {item.label}
+              </a>
             ))}
           </div>
         </div>
-        <div className="pnl-site-footer-bottom">
-          <span>© 2027 Punyalan UK Mini ERP · UI Prototype</span>
-          <span>Dark Purple · Charcoal · White · Snow</span>
+        <div className="pnl-ftr-base">
+          <span>UI Prototype · Synthetic data</span>
+          <span>© 2027 Punyalan</span>
         </div>
       </div>
     </footer>
