@@ -28,6 +28,7 @@ export const SiteHeader: React.FC<SiteChromeProps> = ({
   showInstall = true,
 }) => {
   const [open, setOpen] = useState(false);
+  const [logoOk, setLogoOk] = useState(true);
   const logoUrl = placeholders.media.logoWhiteUrl;
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -41,7 +42,20 @@ export const SiteHeader: React.FC<SiteChromeProps> = ({
     <header className="pnl-hdr">
       <div className="pnl-wrap pnl-hdr-inner">
         <a href="/" className="pnl-brand" onClick={(e) => go(e, '/')}>
-          <img src={logoUrl} alt="Punyalan" className="pnl-brand-img" />
+          {logoOk && logoUrl ? (
+            <img
+              src={logoUrl}
+              alt="Punyalan"
+              className="pnl-brand-img"
+              width={112}
+              height={28}
+              onError={() => setLogoOk(false)}
+            />
+          ) : (
+            <span style={{ color: '#ffffff', fontWeight: 700, fontSize: 15 }}>
+              Punyalan
+            </span>
+          )}
         </a>
 
         <nav className="pnl-nav" aria-label="Primary">
@@ -104,6 +118,7 @@ export const SiteHeader: React.FC<SiteChromeProps> = ({
 export const SiteFooter: React.FC<{ onNavigate?: (path: string) => void }> = ({
   onNavigate,
 }) => {
+  const [logoOk, setLogoOk] = useState(true);
   const logoUrl = placeholders.media.logoWhiteUrl;
 
   const go = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -116,7 +131,20 @@ export const SiteFooter: React.FC<{ onNavigate?: (path: string) => void }> = ({
     <footer className="pnl-ftr">
       <div className="pnl-wrap">
         <div className="pnl-ftr-top">
-          <img src={logoUrl} alt="Punyalan" className="pnl-brand-img" />
+          {logoOk && logoUrl ? (
+            <img
+              src={logoUrl}
+              alt="Punyalan"
+              className="pnl-brand-img"
+              width={112}
+              height={28}
+              onError={() => setLogoOk(false)}
+            />
+          ) : (
+            <span style={{ color: '#ffffff', fontWeight: 700, fontSize: 15 }}>
+              Punyalan
+            </span>
+          )}
           <div className="pnl-ftr-links">
             {FOOTER_LINKS.map((item) => (
               <a key={item.label} href={item.href} onClick={(e) => go(e, item.href)}>
@@ -126,7 +154,7 @@ export const SiteFooter: React.FC<{ onNavigate?: (path: string) => void }> = ({
           </div>
         </div>
         <div className="pnl-ftr-base">
-          <span>UI Prototype · Synthetic data</span>
+          <span>Prototype · Synthetic data</span>
           <span>© 2027 Punyalan</span>
         </div>
       </div>
