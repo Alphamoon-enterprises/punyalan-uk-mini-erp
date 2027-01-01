@@ -1,0 +1,1 @@
+export function PageHeader({title,onAsk}:{title:string;onAsk:()=>void}){return <header style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:28}}><h1>{title}</h1><button className="button button--quiet" onClick={onAsk}>Ask Keshu</button></header>}
