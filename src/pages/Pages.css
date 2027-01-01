@@ -231,3 +231,14 @@
     gap: 28px;
   }
 }
+
+
+@media (max-width: 900px) {
+  .pnl-404-stage .pnl-hero-actions {
+    flex-direction: column;
+  }
+
+  .pnl-404-stage .pnl-hero-actions > button {
+    width: 100%;
+  }
+}
