@@ -61,7 +61,7 @@ function AppContent() {
     return <WelcomePage onNavigate={navigate} />;
   }
 
-  const active = route.replace(/^#\\//, '') as ErpRouteKey;
+  const active = route.replace(/^#\//, '') as ErpRouteKey;
 
   const pages: Record<ErpRouteKey, React.ReactNode> = {
     home: <HomePage onNavigate={navigate} />,
