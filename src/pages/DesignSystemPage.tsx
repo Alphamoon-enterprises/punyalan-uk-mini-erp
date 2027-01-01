@@ -276,10 +276,10 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
                 type="button"
                 className="ds-swatch"
                 onClick={() => handleCopy(swatch.hex)}
-                aria-label={\`Copy \${swatch.name} hex \${swatch.hex}\`}
+                aria-label={'Copy ' + swatch.name + ' hex ' + swatch.hex}
               >
                 <span
-                  className={\`ds-swatch__chip\${swatch.lightSurface ? ' ds-swatch__chip--bordered' : ''}\`}
+                  className={'ds-swatch__chip' + (swatch.lightSurface ? ' ds-swatch__chip--bordered' : '')}
                   style={{ backgroundColor: swatch.hex }}
                 />
                 <span className="ds-swatch__meta">
@@ -459,7 +459,7 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
             <div className="ds-radius-grid">
               {RADII.map((item) => (
                 <div key={item.label} className="ds-radius-card">
-                  <div className={\`ds-radius-box \${item.className}\`} aria-hidden="true" />
+                  <div className={'ds-radius-box ' + item.className} aria-hidden="true" />
                   <span className="ds-radius-card__label">{item.label}</span>
                   <span className="ds-radius-card__val ds-num">{item.value}</span>
                 </div>
@@ -668,7 +668,7 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
                       type="button"
                       role="tab"
                       aria-selected={active}
-                      className={\`ds-chip\${active ? ' ds-chip--active' : ''}\`}
+                      className={'ds-chip' + (active ? ' ds-chip--active' : '')}
                       onClick={() => setStatusFilter(stage)}
                     >
                       {stage}
@@ -709,7 +709,7 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
                             {row.value}
                           </td>
                           <td data-label="Stage">
-                            <span className={\`ds-pill \${STATUS_CLASS[row.status]}\`}>
+                            <span className={'ds-pill ' + STATUS_CLASS[row.status]}>
                               {row.status}
                             </span>
                           </td>
@@ -752,7 +752,7 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
                 <div className="ds-chip-row">
                   <button
                     type="button"
-                    className={\`ds-chip\${aiMode === 'update' ? ' ds-chip--active' : ''}\`}
+                    className={'ds-chip' + (aiMode === 'update' ? ' ds-chip--active' : '')}
                     onClick={() => {
                       setAiMode('update');
                       setAiState('pending');
@@ -762,7 +762,7 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
                   </button>
                   <button
                     type="button"
-                    className={\`ds-chip\${aiMode === 'delete' ? ' ds-chip--active' : ''}\`}
+                    className={'ds-chip' + (aiMode === 'delete' ? ' ds-chip--active' : '')}
                     onClick={() => {
                       setAiMode('delete');
                       setAiState('pending');
@@ -779,15 +779,13 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
               >
                 <div className="ds-action-card__top">
                   <span
-                    className={\`ds-pill \${
-                      aiState === 'approved'
-                        ? 'ds-pill--sage'
-                        : aiState === 'rejected'
+                    className={'ds-pill ' + (aiState === 'approved'
+                      ? 'ds-pill--sage'
+                      : aiState === 'rejected'
+                        ? 'ds-pill--rose'
+                        : aiMode === 'delete'
                           ? 'ds-pill--rose'
-                          : aiMode === 'delete'
-                            ? 'ds-pill--rose'
-                            : 'ds-pill--butter'
-                    }\`}
+                          : 'ds-pill--butter')}
                   >
                     {aiState === 'approved'
                       ? 'Approved'
@@ -834,9 +832,7 @@ export function DesignSystemPage(_props: DesignSystemPageProps) {
                     <>
                       <button
                         type="button"
-                        className={\`ds-btn \${
-                          aiMode === 'delete' ? 'ds-btn--danger' : 'ds-btn--primary'
-                        }\`}
+                        className={'ds-btn ' + (aiMode === 'delete' ? 'ds-btn--danger' : 'ds-btn--primary')}
                         onClick={() => setAiState('approved')}
                       >
                         {aiMode === 'delete' ? 'Approve Delete' : 'Approve Update'}
