@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '../components/SiteChrome';
 import placeholders from '../data/placeholders.json';
-import './PublicPages.css';
 
 export interface WelcomePageProps {
   onNavigate?: (path: string) => void;
@@ -35,7 +34,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onNavigate }) => {
             <p className="pnl-hero-sub">{welcomePage.subtitle}</p>
             <button
               type="button"
-              className="pnl-pill-btn"
+              className="pnl-pill-btn is-light"
               onClick={() => onNavigate?.('/login')}
             >
               <span>{welcomePage.cta}</span>
@@ -45,32 +44,49 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <main className="pnl-wrap pnl-body">
-        <div className="pnl-bento-top">
-          <div className="pnl-card">
-            <span className="pnl-pill">Invited Member</span>
-            <h2 style={{ margin: '12px 0 6px', fontSize: 22 }}>
-              {welcomePage.invite.member}
-            </h2>
-            <p style={{ margin: 0, color: 'var(--pnl-muted, #5c5768)', fontSize: 14.5 }}>
-              {welcomePage.invite.workspace}
-            </p>
-          </div>
+      <main className="pnl-surface">
+        <div className="pnl-wrap pnl-surface-stack">
+          <div className="pnl-bento-3">
+            <ul className="pnl-index-list">
+              <li className="is-active">{welcomePage.invite.workspace}</li>
+              <li>{welcomePage.invite.role}</li>
+              <li>UK VAT</li>
+            </ul>
 
-          <div className="pnl-card-dark">
-            <span className="pnl-pill is-dark">Assigned Role</span>
-            <div style={{ fontSize: 19, fontWeight: 700 }}>
-              {welcomePage.invite.role}
+            <div className="pnl-mid-col">
+              <h2 className="pnl-mid-title">{welcomePage.invite.member}</h2>
+              <p className="pnl-mid-copy">{welcomePage.invite.workspace}</p>
+              <button
+                type="button"
+                className="pnl-pill-btn"
+                onClick={() => onNavigate?.('/login')}
+              >
+                <span>{welcomePage.cta}</span>
+                <ArrowUpRight size={14} />
+              </button>
             </div>
-            <button
-              type="button"
-              className="pnl-pill-btn"
-              style={{ width: 'fit-content' }}
-              onClick={() => onNavigate?.('/login')}
-            >
-              <span>{welcomePage.cta}</span>
-              <ArrowUpRight size={15} />
-            </button>
+
+            <div className="pnl-feature-dark">
+              {heroImgOk && media.heroImageUrl && (
+                <img
+                  src={media.heroImageUrl}
+                  alt=""
+                  onError={() => setHeroImgOk(false)}
+                />
+              )}
+              <div className="pnl-feature-content">
+                <h3 className="pnl-feature-title">{welcomePage.invite.role}</h3>
+                <p className="pnl-feature-copy">Ready for sign-in.</p>
+                <button
+                  type="button"
+                  className="pnl-pill-btn is-light"
+                  onClick={() => onNavigate?.('/login')}
+                >
+                  <span>{welcomePage.cta}</span>
+                  <ArrowUpRight size={14} />
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </main>
