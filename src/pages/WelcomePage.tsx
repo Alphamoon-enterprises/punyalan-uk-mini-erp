@@ -52,7 +52,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({ onNavigate }) => {
             <h2 style={{ margin: '12px 0 6px', fontSize: 22 }}>
               {welcomePage.invite.member}
             </h2>
-            <p style={{ margin: 0, color: 'var(--pnl-muted)', fontSize: 14.5 }}>
+            <p style={{ margin: 0, color: 'var(--pnl-muted, #5c5768)', fontSize: 14.5 }}>
               {welcomePage.invite.workspace}
             </p>
           </div>
