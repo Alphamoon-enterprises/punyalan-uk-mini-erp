@@ -1,0 +1,2 @@
+import {SiteChrome} from '../../components/SiteChrome';
+export function AuthPage({onNavigate}:{onNavigate:(path:string)=>void}){return <SiteChrome><main className="page page-section"><div className="card" style={{maxWidth:480,margin:'auto'}}><p className="eyebrow">Workspace access</p><h1>Sign in</h1><p>Authentication is a mock scaffold at this stage.</p><button className="button" onClick={()=>onNavigate('/welcome')}>Continue with demo account</button></div></main></SiteChrome>}
