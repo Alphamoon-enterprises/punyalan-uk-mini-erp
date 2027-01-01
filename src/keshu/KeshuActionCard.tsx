@@ -1,0 +1,1 @@
+export function KeshuActionCard({title,detail}:{title:string;detail:string}){return <article className="card"><h3>{title}</h3><p>{detail}</p><div><button className="button button--quiet" disabled>Confirm</button> <button className="button button--quiet" disabled>Edit</button> <button className="button button--quiet" disabled>Cancel</button></div></article>}
