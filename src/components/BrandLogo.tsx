@@ -1,10 +1,10 @@
 // src/components/BrandLogo.tsx
 import type { CSSProperties } from 'react';
 
-export type BrandLogoTone = 'auto' | 'dark' | 'light' | 'black' | 'invert';
+export type BrandLogoTone = 'auto' | 'dark' | 'light' | 'black' | 'invert' | 'none';
 
 export interface BrandLogoProps {
-  /** Transparent white WebP (or SVG) located in /public */
+  /** Logo asset path inside /public */
   src?: string;
   alt?: string;
   height?: number | string;
@@ -12,9 +12,10 @@ export interface BrandLogoProps {
   width?: number | string;
   /**
    * 'auto' follows --logo-filter (charcoal on white/snow, white on purple/charcoal/dark).
+   * Use 'none' if the SVG already carries its own colors.
    */
   tone?: BrandLogoTone;
-  /** Use 'mask' to tint a transparent monochrome WebP to an exact hex or CSS variable */
+  /** Use 'mask' to tint a transparent monochrome mark to an exact color */
   mode?: 'img' | 'mask';
   maskColor?: string;
   href?: string;
@@ -29,6 +30,7 @@ const TONE_FILTER: Record<BrandLogoTone, string> = {
   black: 'var(--logo-filter-black)',
   invert: 'var(--logo-filter-invert)',
   light: 'var(--logo-filter-white)',
+  none: 'none',
 };
 
 function toCssLength(value: number | string | undefined): string | undefined {
@@ -37,7 +39,7 @@ function toCssLength(value: number | string | undefined): string | undefined {
 }
 
 export function BrandLogo({
-  src = '/assets/brand/logo-white.webp',
+  src = '/assets/brand/punyalan-mark.svg',
   alt = 'Punyalan UK Mini ERP',
   height = 28,
   width,
@@ -55,8 +57,9 @@ export function BrandLogo({
   const mark =
     mode === 'mask' ? (
       <span
-        role="img"
-        aria-label={ariaLabel ?? alt}
+        role={href ? undefined : 'img'}
+        aria-hidden={href ? true : undefined}
+        aria-label={href ? undefined : ariaLabel ?? alt}
         className={`brand-logo brand-logo--mask ${className}`.trim()}
         style={
           {
@@ -79,7 +82,7 @@ export function BrandLogo({
     ) : (
       <img
         src={src}
-        alt={alt}
+        alt={href ? '' : alt}
         decoding="async"
         draggable={false}
         className={`brand-logo ${className}`.trim()}
