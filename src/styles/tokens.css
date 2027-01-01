@@ -1,0 +1,10 @@
+:root {
+  --color-primary: #4a3580;
+  --color-charcoal: #1b1822;
+  --color-white: #ffffff;
+  --color-snow: #faf9fc;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+  --font-body: Inter, sans-serif;
+  --radius-card: 1.25rem;
+  --radius-control: 0.75rem;
+}
