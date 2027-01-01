@@ -19,11 +19,10 @@
 .pnl-site-header { position: sticky; top: 0; z-index: 30; background: rgba(250,249,252,.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--pnl-border); }
 .pnl-site-header-inner { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .pnl-brand-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--pnl-charcoal); }
-.pnl-brand-logo img { display: block; object-fit: contain; }
-.pnl-brand-logo-copy { display: grid; gap: 2px; font-family: var(--pnl-font-ui); line-height: 1.15; }
-.pnl-brand-logo-copy strong { font-size: 13px; letter-spacing: .09em; }
-.pnl-brand-logo-copy small { color: var(--pnl-muted); font-size: 11px; }
-.pnl-brand-logo--dark, .pnl-brand-logo--dark .pnl-brand-logo-copy small { color: rgba(255,255,255,.82); }
+.pnl-brand-logo-image { display: block; width: 138px; height: auto; object-fit: contain; }
+.pnl-brand-logo--header { padding: 7px 10px; border-radius: 10px; background: var(--pnl-bg-dark); }
+.pnl-brand-logo-subtitle { color: rgba(255,255,255,.78); font: 600 10px var(--pnl-font-ui); white-space: nowrap; }
+.pnl-brand-logo--dark { color: rgba(255,255,255,.82); }
 .pnl-site-nav { display: flex; align-items: center; gap: 20px; font-family: var(--pnl-font-ui); font-size: 13.5px; font-weight: 600; }
 .pnl-site-nav a { text-decoration: none; color: var(--pnl-muted); }
 .pnl-site-nav a:hover { color: var(--pnl-accent); }
