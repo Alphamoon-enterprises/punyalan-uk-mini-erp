@@ -1,25 +1,39 @@
 // src/components/SiteChrome.tsx
 import type { ReactNode } from 'react';
+import { MinimalFooter, type MinimalFooterProps } from './MinimalFooter';
 import { BrandLogo } from './BrandLogo';
-import { MinimalFooter } from './MinimalFooter';
 
 export interface SiteChromeProps {
   children: ReactNode;
+  className?: string;
+  showFooter?: boolean;
+  footerProps?: MinimalFooterProps;
 }
 
-export function SiteChrome({ children }: SiteChromeProps) {
+export function SiteChrome({
+  children,
+  className = '',
+  showFooter = true,
+  footerProps,
+}: SiteChromeProps) {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100dvh' }}>
-      {/* Intentionally logo-only on the left */}
+    <div className={`site-chrome ${className}`.trim()}>
       <header className="site-header">
         <div className="container site-header__inner">
-          <BrandLogo href="#/" height={28} />
+          <div className="site-header__brand">
+            <BrandLogo
+              href="#/"
+              height="clamp(34px, 4.5vw, 42px)"
+              alt="Punyalan Ltd"
+              className="site-header__logo"
+            />
+          </div>
         </div>
       </header>
 
-      <main style={{ flex: 1 }}>{children}</main>
+      <main className="site-main">{children}</main>
 
-      <MinimalFooter />
+      {showFooter ? <MinimalFooter {...footerProps} /> : null}
     </div>
   );
 }
