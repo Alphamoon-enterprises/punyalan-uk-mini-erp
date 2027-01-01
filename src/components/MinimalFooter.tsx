@@ -23,7 +23,7 @@ const DEFAULT_GROUPS: FooterLinkGroup[] = [
   {
     title: 'Product',
     items: [
-      { label: 'Workspace Sign In', href: '#/auth' },
+      { label: 'Sign In', href: '#/auth' },
       { label: 'UI Guidelines', href: '#/design-system' },
     ],
   },
@@ -39,7 +39,7 @@ const DEFAULT_GROUPS: FooterLinkGroup[] = [
 
 export function MinimalFooter({
   brandName = 'Punyalan UK Mini ERP',
-  bio = 'A calm, mobile-first ERP built for daily UK operations—bringing invoicing, stock, orders, and role-scoped workflows under one roof.',
+  bio = 'Minimal ERP built for daily UK operations.',
   groups = DEFAULT_GROUPS,
   regionTag = 'UK · GBP',
   year = new Date().getFullYear(),
