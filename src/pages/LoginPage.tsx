@@ -13,20 +13,18 @@ interface ShowcaseSlide {
 
 const SLIDES: ShowcaseSlide[] = [
   {
-    id: 'quiet-craft',
-    tag: 'Selected Works',
-    caption: 'Calm operations at edge speed',
+    id: 'dispatch-bay',
+    tag: 'Dispatch',
+    caption: 'Same-day UK warehouse handoff',
     meta: 'Punyalan ERP · erp-mini.pages.dev',
-    imageUrl:
-      'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80',
+    imageUrl: '/assets/slides/dispatch-bay.webp',
   },
   {
-    id: 'clarity',
-    tag: 'Zero Noise',
-    caption: 'Identity first, friction last',
-    meta: 'Google & Passkey / Biometrics',
-    imageUrl:
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80',
+    id: 'freight-route',
+    tag: 'Shipping',
+    caption: 'Tracked routes from shelf to doorstep',
+    meta: 'Shared Storefront & Order Queue',
+    imageUrl: '/assets/slides/freight-route.webp',
   },
 ];
 
