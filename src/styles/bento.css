@@ -8,7 +8,13 @@
 /* 12-Column Asymmetric Hero Bento */
 .bento-hero {
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-auto-rows: minmax(170px, auto);
+  grid-auto-rows: minmax(192px, auto);
+}
+
+/* 12-Column Minimal Features Bento */
+.bento-features {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(144px, auto);
 }
 
 /* 4-Column ERP KPI Grid */
@@ -41,7 +47,7 @@
   grid-row: span 2;
 }
 
-/* Tiles */
+/* Base Bento Tile */
 .bento-tile {
   position: relative;
   display: flex;
@@ -53,24 +59,40 @@
   background-color: var(--bg-surface);
   color: var(--fg-primary);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: 20px;
   transition:
     border-color var(--duration-base) var(--ease-out),
     background-color var(--duration-base) var(--ease-out);
 }
 
-.bento-tile--anchor {
-  padding: var(--bento-pad-lg);
-  gap: var(--space-6);
-}
-
 .bento-tile--compact {
-  padding: var(--space-4);
+  padding: var(--space-5);
   gap: var(--space-2);
 }
 
+/* Stepped Shade Variants */
 .bento-tile--snow {
   background-color: var(--bg-subtle);
+}
+
+.bento-tile--purple-soft {
+  background-color: var(--accent-soft);
+  border-color: var(--color-purple-200);
+  --fg-muted: var(--accent-text);
+}
+
+[data-theme='dark'] .bento-tile--purple-soft {
+  border-color: rgba(203, 182, 232, 0.2);
+}
+
+.bento-tile--purple-deep {
+  background-color: var(--color-purple-800);
+  color: var(--color-white);
+  border-color: var(--color-purple-700);
+  --fg-primary: var(--color-white);
+  --fg-secondary: var(--color-purple-200);
+  --fg-muted: var(--color-purple-200);
+  --logo-filter: var(--logo-filter-white);
 }
 
 .bento-tile--contrast {
@@ -103,7 +125,8 @@
   border-color: var(--border-strong);
 }
 
-.bento-tile--contrast.bento-tile--interactive:hover {
+.bento-tile--contrast.bento-tile--interactive:hover,
+.bento-tile--purple-deep.bento-tile--interactive:hover {
   border-color: var(--color-purple-300);
 }
 
@@ -141,17 +164,20 @@
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .bento-hero {
+  .bento-hero,
+  .bento-features {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: auto;
   }
 
-  .bento-span-8,
+  .bento-hero > .bento-span-8,
+  .bento-features > .bento-span-8,
   .bento-tablet-full {
     grid-column: 1 / -1;
   }
 
-  .bento-span-4,
+  .bento-hero > .bento-span-4,
+  .bento-features > .bento-span-4,
   .bento-span-6 {
     grid-column: span 3;
   }
@@ -165,30 +191,37 @@
   }
 }
 
-/* Mobile */
+/* Mobile (keep .bento-mobile-full last so it wins cleanly) */
 @media (max-width: 640px) {
   .bento-grid {
     gap: var(--space-3);
   }
 
-  .bento-hero {
+  .bento-hero,
+  .bento-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  .bento-hero > .bento-span-4,
+  .bento-hero > .bento-span-3,
+  .bento-features > .bento-span-4,
+  .bento-features > .bento-span-3 {
+    grid-column: span 1;
   }
 
   .bento-hero > .bento-span-8,
   .bento-hero > .bento-span-6,
-  .bento-hero > .bento-mobile-full {
+  .bento-hero > .bento-mobile-full,
+  .bento-features > .bento-span-8,
+  .bento-features > .bento-span-6,
+  .bento-features > .bento-mobile-full {
     grid-column: 1 / -1;
   }
 
-  .bento-hero > .bento-span-4,
-  .bento-hero > .bento-span-3 {
-    grid-column: span 1;
-  }
-
-  .bento-tile,
-  .bento-tile--anchor {
+  .bento-tile {
     padding: var(--space-5);
+    border-radius: 18px;
   }
 
   .bento-kpi {
