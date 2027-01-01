@@ -1,38 +1,40 @@
+// src/App.tsx
 import { useEffect, useState } from 'react';
 import { LandingPage } from './pages/public/LandingPage';
-import { AuthPage } from './pages/public/AuthPage';
-import { WelcomePage } from './pages/public/WelcomePage';
-import { HomePage } from './pages/erp/HomePage';
-import { AppShell } from './shell/AppShell';
-import { SessionProvider } from './core/session';
-import { getRoute } from './routes';
+import { DesignSystemPage } from './pages/DesignSystemPage';
 
-export default function App() {
-  const [path, setPath] = useState(window.location.pathname);
+type ThemeMode = 'light' | 'dark';
+
+function readHashRoute(): string {
+  const raw = window.location.hash.replace(/^#/, '');
+  return raw || '/';
+}
+
+export function App() {
+  const [route, setRoute] = useState<string>(() => readHashRoute());
+  const [theme, setTheme] = useState<ThemeMode>('light');
 
   useEffect(() => {
-    const handlePopState = () => setPath(window.location.pathname);
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    const onHashChange = () => {
+      setRoute(readHashRoute());
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  const navigate = (next: string) => {
-    window.history.pushState({}, '', next);
-    setPath(next);
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  const route = getRoute(path);
+  if (route === '/design-system') {
+    return <DesignSystemPage theme={theme} onToggleTheme={toggleTheme} />;
+  }
 
-  return (
-    <SessionProvider>
-      {route === 'landing' && <LandingPage onNavigate={navigate} />}
-      {route === 'auth' && <AuthPage onNavigate={navigate} />}
-      {route === 'welcome' && <WelcomePage onNavigate={navigate} />}
-      {route === 'erp' && (
-        <AppShell onNavigate={navigate}>
-          <HomePage />
-        </AppShell>
-      )}
-    </SessionProvider>
-  );
+  return <LandingPage />;
 }
