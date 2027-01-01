@@ -1,0 +1,175 @@
+/* src/pages/public/AuthPage.css */
+/* Dedicated styles so PublicPages.css stays locked and untouched. */
+
+.auth-page {
+  --a-purple: #241436;
+  --a-charcoal: #1e1f21;
+  --a-muted: #555861;
+  --a-subtle: #6b6f7a;
+  --a-white: #ffffff;
+  --a-snow: #f7f6f9;
+  --a-hairline: rgba(30, 31, 33, 0.08);
+  --a-hairline-strong: rgba(30, 31, 33, 0.16);
+  --a-rose: #f4d6d6;
+  --a-rose-ink: #5b2222;
+  --a-butter: #f6dd8b;
+  --a-lavender: #e4d9f0;
+  --a-slate: #cfe0ec;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 0 72px;
+  min-height: calc(100dvh - 280px);
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  padding: 32px 28px 28px;
+  border-radius: 24px;
+  background-color: var(--a-white);
+  border: 1px solid var(--a-hairline);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+}
+
+.auth-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--a-purple);
+  color: var(--a-white);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.auth-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.auth-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.auth-title {
+  font-size: 1.55rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--a-charcoal);
+}
+
+.auth-sub {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--a-muted);
+  max-width: 32ch;
+}
+
+.auth-banner {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background-color: var(--a-rose);
+  color: var(--a-rose-ink);
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+  text-align: left;
+}
+
+.auth-google-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background-color: var(--a-white);
+  border: 1px solid var(--a-hairline-strong);
+  color: var(--a-charcoal);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: background-color 140ms ease, transform 120ms ease;
+}
+
+.auth-google-btn:hover:not(:disabled) {
+  background-color: var(--a-snow);
+  transform: translateY(-1px);
+}
+
+.auth-google-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.auth-google-btn:focus-visible {
+  outline: 2px solid var(--a-purple);
+  outline-offset: 2px;
+}
+
+.auth-note {
+  font-size: 0.76rem;
+  color: var(--a-subtle);
+}
+
+.auth-preview-bar {
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--a-hairline);
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.auth-preview-btn {
+  border: 1px solid var(--a-hairline);
+  background-color: var(--a-snow);
+  color: var(--a-subtle);
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.auth-preview-btn--active {
+  background-color: var(--a-lavender);
+  border-color: transparent;
+  color: var(--a-purple);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .auth-page {
+    padding: 32px 0 48px;
+    min-height: calc(100dvh - 240px);
+  }
+
+  .auth-card {
+    padding: 26px 20px 22px;
+    border-radius: 22px;
+  }
+}

@@ -1,0 +1,225 @@
+/* src/pages/public/WelcomePage.css */
+/* Dedicated styles so PublicPages.css stays locked and untouched. */
+
+.welcome-page {
+  --w-purple: #241436;
+  --w-purple-hover: #341d4f;
+  --w-charcoal: #1e1f21;
+  --w-muted: #555861;
+  --w-white: #ffffff;
+  --w-snow: #f7f6f9;
+  --w-hairline: rgba(30, 31, 33, 0.08);
+  --w-butter: #f6dd8b;
+  --w-lavender: #e4d9f0;
+  --w-slate: #cfe0ec;
+  --w-sage: #cbe4d5;
+  --w-sage-ink: #162b20;
+
+  padding: 40px 0 64px;
+}
+
+.welcome-shell {
+  width: min(860px, 100%);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.welcome-hero {
+  padding: 32px;
+  border-radius: 26px;
+  background-color: var(--w-purple);
+  color: var(--w-white);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.welcome-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.welcome-pill {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #f3edf9;
+}
+
+.welcome-pill--sage {
+  background-color: var(--w-sage);
+  color: var(--w-sage-ink);
+}
+
+.welcome-title {
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+}
+
+.welcome-lead {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: rgba(235, 228, 244, 0.86);
+  max-width: 52ch;
+}
+
+.welcome-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.welcome-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 14px;
+  background-color: var(--w-white);
+  color: var(--w-purple);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.welcome-btn-primary:hover {
+  background-color: #f2eef7;
+}
+
+.welcome-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 14px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--w-white);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.welcome-btn-ghost:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.welcome-tile {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--w-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcome-tile--butter {
+  background-color: var(--w-butter);
+  color: var(--w-charcoal);
+}
+
+.welcome-tile--lavender {
+  background-color: var(--w-lavender);
+  color: var(--w-charcoal);
+}
+
+.welcome-tile--slate {
+  background-color: var(--w-slate);
+  color: var(--w-charcoal);
+}
+
+.welcome-tile--sage {
+  background-color: var(--w-sage);
+  color: var(--w-sage-ink);
+}
+
+.welcome-tile__label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.welcome-tile__title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.welcome-tile__desc {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  opacity: 0.82;
+}
+
+.welcome-install-card {
+  padding: 18px 22px;
+  border-radius: 20px;
+  background-color: var(--w-white);
+  border: 1px solid var(--w-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.welcome-install-card__title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--w-charcoal);
+}
+
+.welcome-install-card__desc {
+  font-size: 0.8rem;
+  color: var(--w-muted);
+}
+
+@media (max-width: 760px) {
+  .welcome-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .welcome-page {
+    padding: 24px 0 40px;
+  }
+
+  .welcome-hero {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+
+  .welcome-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-actions > a,
+  .welcome-actions > button {
+    flex: 1;
+    min-width: 140px;
+  }
+}

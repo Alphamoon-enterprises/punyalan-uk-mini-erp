@@ -1,0 +1,315 @@
+{
+  "kpis": {
+    "activeSkus": {
+      "value": 148,
+      "note": "12 updated this week"
+    },
+    "openOrders": {
+      "value": 19,
+      "note": "6 awaiting dispatch"
+    },
+    "lowStockLines": {
+      "value": 5
+    },
+    "stockMix": {
+      "onHandPct": 58,
+      "reservedPct": 28,
+      "lowPct": 14
+    }
+  },
+  "products": [
+    {
+      "sku": "SKU-402",
+      "name": "Trade Case · Standard Pack",
+      "variant": "Outer case · Standard",
+      "price": "£52.00",
+      "unitPrice": 52.0,
+      "category": "Trade Cases",
+      "onHand": 96,
+      "reserved": 32,
+      "reorderLevel": 25,
+      "available": "64 free",
+      "stockTone": "in",
+      "stockLabel": "In stock",
+      "tint": "butter"
+    },
+    {
+      "sku": "SKU-118",
+      "name": "Bulk Carton · 12-Unit",
+      "variant": "12 units · Carton",
+      "price": "£84.00",
+      "unitPrice": 84.0,
+      "category": "Bulk Cartons",
+      "onHand": 18,
+      "reserved": 12,
+      "reorderLevel": 20,
+      "available": "6 free",
+      "stockTone": "low",
+      "stockLabel": "Low stock",
+      "tint": "slate"
+    },
+    {
+      "sku": "SKU-209",
+      "name": "Retail Sleeve · Mixed Variant",
+      "variant": "Mixed pack · Sleeve",
+      "price": "£57.00",
+      "unitPrice": 57.0,
+      "category": "Retail Sleeves",
+      "onHand": 16,
+      "reserved": 16,
+      "reorderLevel": 18,
+      "available": "0 free",
+      "stockTone": "out",
+      "stockLabel": "Out of stock",
+      "tint": "lavender"
+    },
+    {
+      "sku": "SKU-306",
+      "name": "Trade Case · Compact 6-Pack",
+      "variant": "Outer case · 6 units",
+      "price": "£34.00",
+      "unitPrice": 34.0,
+      "category": "Trade Cases",
+      "onHand": 74,
+      "reserved": 14,
+      "reorderLevel": 20,
+      "available": "60 free",
+      "stockTone": "in",
+      "stockLabel": "In stock",
+      "tint": "slate"
+    },
+    {
+      "sku": "SKU-514",
+      "name": "Pallet Bundle · Mixed Trade",
+      "variant": "24 cases · Pallet",
+      "price": "£195.00",
+      "unitPrice": 195.0,
+      "category": "Bulk Cartons",
+      "onHand": 11,
+      "reserved": 6,
+      "reorderLevel": 10,
+      "available": "5 free",
+      "stockTone": "low",
+      "stockLabel": "Low stock",
+      "tint": "lavender"
+    },
+    {
+      "sku": "SKU-721",
+      "name": "Retail Sleeve · Single Origin",
+      "variant": "10 sleeves · Shelf-ready",
+      "price": "£48.00",
+      "unitPrice": 48.0,
+      "category": "Retail Sleeves",
+      "onHand": 62,
+      "reserved": 10,
+      "reorderLevel": 15,
+      "available": "52 free",
+      "stockTone": "in",
+      "stockLabel": "In stock",
+      "tint": "butter"
+    }
+  ],
+  "users": [
+    {
+      "id": "USR-01",
+      "initials": "HR",
+      "name": "Hannah Reid",
+      "role": "Operations Lead",
+      "scope": "All modules",
+      "aiAccess": "Approve CRUD",
+      "meta": "Active 2m ago",
+      "status": "active",
+      "tint": "lavender"
+    },
+    {
+      "id": "USR-02",
+      "initials": "DB",
+      "name": "Daniel Brooks",
+      "role": "Sales Coordinator",
+      "scope": "Catalogues & Orders",
+      "aiAccess": "Draft CRUD",
+      "meta": "Awaiting sign-in",
+      "status": "invited",
+      "tint": "slate"
+    },
+    {
+      "id": "USR-03",
+      "initials": "PN",
+      "name": "Priya Nair",
+      "role": "Warehouse Lead",
+      "scope": "Live Inventory",
+      "aiAccess": "Read only",
+      "meta": "Paused 3d ago",
+      "status": "paused",
+      "tint": "butter"
+    }
+  ],
+  "profile": {
+    "userId": "USR-01",
+    "orgLabel": "Punyalan Ltd · UK · GBP",
+    "modules": [
+      {
+        "label": "Catalogues",
+        "tone": "butter"
+      },
+      {
+        "label": "Sales Orders",
+        "tone": "lavender"
+      },
+      {
+        "label": "Inventory",
+        "tone": "slate"
+      }
+    ]
+  },
+  "orders": [
+    {
+      "id": "SO-1042",
+      "sku": "SKU-402",
+      "product": "Trade Case · Standard Pack",
+      "cases": 24,
+      "value": "£1,248.00",
+      "status": "Confirmed",
+      "updatedAt": "Today, 10:15",
+      "owner": "Hannah Reid",
+      "note": "Priority dispatch window."
+    },
+    {
+      "id": "SO-1043",
+      "sku": "SKU-118",
+      "product": "Bulk Carton · 12-Unit",
+      "cases": 8,
+      "value": "£672.00",
+      "status": "Draft",
+      "updatedAt": "Today, 09:42",
+      "owner": "Daniel Brooks",
+      "note": "Awaiting case count sign-off."
+    },
+    {
+      "id": "SO-1044",
+      "sku": "SKU-209",
+      "product": "Retail Sleeve · Mixed Variant",
+      "cases": 16,
+      "value": "£912.00",
+      "status": "Picked",
+      "updatedAt": "Yesterday, 16:30",
+      "owner": "Priya Nair",
+      "note": "Staged in Bay 3."
+    },
+    {
+      "id": "SO-1045",
+      "sku": "SKU-402",
+      "product": "Trade Case · Standard Pack",
+      "cases": 30,
+      "value": "£1,560.00",
+      "status": "Dispatched",
+      "updatedAt": "Yesterday, 14:10",
+      "owner": "Hannah Reid",
+      "note": "Handed over to courier."
+    },
+    {
+      "id": "SO-1046",
+      "sku": "SKU-306",
+      "product": "Trade Case · Compact 6-Pack",
+      "cases": 14,
+      "value": "£476.00",
+      "status": "Confirmed",
+      "updatedAt": "2 days ago",
+      "owner": "Hannah Reid",
+      "note": "Standard pallet wrap."
+    },
+    {
+      "id": "SO-1047",
+      "sku": "SKU-721",
+      "product": "Retail Sleeve · Single Origin",
+      "cases": 10,
+      "value": "£480.00",
+      "status": "Draft",
+      "updatedAt": "2 days ago",
+      "owner": "Daniel Brooks",
+      "note": "Confirm shelf-ready labels."
+    }
+  ],
+  "keshu": {
+    "readPrompt": "How many unreserved cases of SKU-402 are left?",
+    "readHighlight": "64 cases free",
+    "readDetail": "(96 on hand · 32 reserved on open orders)",
+    "actions": {
+      "update": {
+        "title": "Update case count on SO-1042",
+        "target": "SO-1042 · SKU-402",
+        "detailLabel": "Before → After",
+        "detail": "20 cases → 24 cases",
+        "impact": "+4 reserved"
+      },
+      "delete": {
+        "title": "Remove draft order SO-1043",
+        "target": "SO-1043 · SKU-118",
+        "detailLabel": "Action",
+        "detail": "Permanent delete (Draft only)",
+        "impact": "No reservation change"
+      }
+    }
+  },
+  "keshuQueue": [
+    {
+      "id": "KA-201",
+      "kind": "update",
+      "entity": "order",
+      "title": "Increase SO-1042 to 28 cases",
+      "target": "SO-1042 · SKU-402",
+      "detailLabel": "Before → After",
+      "detail": "24 cases → 28 cases",
+      "impact": "+4 reserved on SKU-402",
+      "requestedBy": "Hannah Reid",
+      "createdAt": "10 min ago",
+      "status": "pending",
+      "payload": {
+        "orderId": "SO-1042",
+        "cases": 28
+      }
+    },
+    {
+      "id": "KA-202",
+      "kind": "delete",
+      "entity": "order",
+      "title": "Delete draft order SO-1043",
+      "target": "SO-1043 · SKU-118",
+      "detailLabel": "Action",
+      "detail": "Permanent delete (Draft only)",
+      "impact": "No reservation change",
+      "requestedBy": "Daniel Brooks",
+      "createdAt": "34 min ago",
+      "status": "pending",
+      "payload": {
+        "orderId": "SO-1043"
+      }
+    }
+  ],
+  "stockMovements": [
+    {
+      "id": "MV-301",
+      "sku": "SKU-402",
+      "delta": "+40",
+      "reason": "Warehouse intake",
+      "actor": "Hannah Reid",
+      "at": "Today, 08:20"
+    },
+    {
+      "id": "MV-302",
+      "sku": "SKU-209",
+      "delta": "-6",
+      "reason": "Reserved for SO-1044",
+      "actor": "Priya Nair",
+      "at": "Yesterday, 16:28"
+    },
+    {
+      "id": "MV-303",
+      "sku": "SKU-118",
+      "delta": "+12",
+      "reason": "Supplier delivery check-in",
+      "actor": "Priya Nair",
+      "at": "2 days ago"
+    }
+  ]
+}
