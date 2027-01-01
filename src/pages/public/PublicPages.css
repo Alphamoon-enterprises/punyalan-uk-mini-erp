@@ -1,10 +1,18 @@
 /* src/pages/public/PublicPages.css */
 
 .site-chrome {
-  --p-violet-600: #6d28d9;
-  --p-indigo-600: #4f46e5;
-  --p-orchid-300: #c4b5fd;
-  --p-emerald-400: #34d399;
+  /* Aesthetic Brand & Matte Pastel Palette */
+  --p-purple: #241436;
+  --p-purple-hover: #341d4f;
+  --p-charcoal: #1e1f21;
+  --p-ink-muted: rgba(30, 31, 33, 0.72);
+  --p-butter: #f6dd8b;
+  --p-lavender: #e4d9f0;
+  --p-slate-blue: #cfe0ec;
+  --p-sage-pill: #cbe4d5;
+  --p-sage-ink: #162b20;
+  --p-hairline: rgba(30, 31, 33, 0.07);
+
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
@@ -17,12 +25,8 @@
 /* Header & Footer Logo Spacing */
 .site-header {
   padding: 22px 0 18px;
-  border-bottom: 1px solid rgba(36, 20, 54, 0.06);
+  border-bottom: 1px solid var(--p-hairline);
   background-color: var(--bg-canvas);
-}
-
-[data-theme='dark'] .site-header {
-  border-bottom-color: rgba(255, 255, 255, 0.08);
 }
 
 .site-header__inner {
@@ -81,7 +85,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 360px;
+  min-height: 368px;
   background-color: var(--bg-canvas);
 }
 
@@ -90,8 +94,7 @@
   inset: 0;
   border-radius: 26px;
   overflow: hidden;
-  background-color: #1c0f30;
-  box-shadow: 0 20px 46px -24px rgba(36, 20, 54, 0.42);
+  background-color: var(--p-purple);
 }
 
 .hero-cutout__img {
@@ -105,14 +108,12 @@
 .hero-cutout__scrim {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(124, 58, 237, 0.42) 0%, transparent 48%),
-    linear-gradient(
-      125deg,
-      rgba(13, 10, 26, 0.9) 0%,
-      rgba(38, 17, 72, 0.7) 48%,
-      rgba(19, 14, 34, 0.25) 100%
-    );
+  background: linear-gradient(
+    120deg,
+    rgba(18, 13, 27, 0.86) 0%,
+    rgba(36, 20, 54, 0.56) 48%,
+    rgba(18, 13, 27, 0.14) 100%
+  );
 }
 
 .hero-cutout__content {
@@ -130,24 +131,23 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.11);
+  background-color: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(8px);
   font-size: 0.7rem;
   font-weight: var(--weight-medium);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: #f3eeff;
+  color: #f4f1f8;
 }
 
 .hero-live-dot {
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background-color: var(--p-emerald-400);
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.25);
+  background-color: var(--p-butter);
   flex-shrink: 0;
 }
 
@@ -160,17 +160,14 @@
 }
 
 .hero-cutout__title-accent {
-  background: linear-gradient(95deg, #e9d5ff 0%, #c4b5fd 55%, #a5b4fc 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #e9dff4;
 }
 
 .hero-cutout__lead {
   max-width: 390px;
   font-size: 0.96rem;
   line-height: 1.5;
-  color: rgba(243, 238, 255, 0.88);
+  color: rgba(244, 241, 248, 0.88);
 }
 
 /* Scooped Inverted Corner Notch */
@@ -216,51 +213,46 @@
   min-height: 48px;
   padding: 0 24px;
   border-radius: 17px;
-  background: linear-gradient(135deg, var(--p-violet-600) 0%, var(--p-indigo-600) 100%);
+  background-color: var(--p-purple);
   color: var(--color-white);
   font-size: 0.9rem;
   font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
-  box-shadow: 0 12px 24px -10px rgba(91, 33, 182, 0.6);
   transition:
     transform var(--duration-fast) var(--ease-out),
-    box-shadow var(--duration-fast) var(--ease-out),
-    filter var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out);
 }
 
 .hero-cutout__cta:hover {
   transform: translateY(-1px);
-  filter: brightness(1.06);
-  box-shadow: 0 16px 28px -10px rgba(109, 40, 217, 0.7);
+  background-color: var(--p-purple-hover);
 }
 
-/* Hero Side Tiles */
+/* Hero Side Tiles (Matte Dark Purple & Charcoal) */
 .hero-side {
   position: relative;
   overflow: hidden;
   border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
 }
 
 .hero-side--violet {
-  background: linear-gradient(145deg, #2d1259 0%, #5b21b6 62%, #4338ca 100%);
-  border-color: rgba(196, 181, 253, 0.25);
+  background-color: var(--p-purple);
   color: var(--color-white);
   --fg-primary: #ffffff;
-  --fg-secondary: rgba(237, 233, 254, 0.86);
-  --fg-muted: #ddd6fe;
-  box-shadow: 0 18px 36px -24px rgba(91, 33, 182, 0.55);
+  --fg-secondary: #dfd4ea;
+  --fg-muted: #c9b7dc;
 }
 
 .hero-side--obsidian {
-  background: linear-gradient(155deg, #111319 0%, #1d1630 100%);
-  border-color: rgba(167, 139, 250, 0.22);
+  background-color: var(--p-charcoal);
   color: var(--color-white);
   --fg-primary: #ffffff;
-  --fg-secondary: rgba(226, 232, 240, 0.82);
-  --fg-muted: #c4b5fd;
-  box-shadow: 0 18px 36px -26px rgba(17, 19, 25, 0.62);
+  --fg-secondary: #d4d4dc;
+  --fg-muted: #a8a8b4;
 }
 
 .hero-side__art {
@@ -270,7 +262,15 @@
   width: 140px;
   height: 140px;
   pointer-events: none;
-  opacity: 0.26;
+  opacity: 0.42;
+}
+
+.hero-side--violet .hero-side__art circle {
+  stroke: rgba(228, 217, 240, 0.24);
+}
+
+.hero-side--obsidian .hero-side__art rect {
+  stroke: rgba(255, 255, 255, 0.16);
 }
 
 .hero-side__body {
@@ -290,7 +290,7 @@
 }
 
 /* =========================================================
-   Single Section Below Hero: Asymmetric 4 + 8 / 8 + 4 Bento
+   Single Section Below Hero: Matte Pastel + Dark Purple Bento
    ========================================================= */
 .landing-features {
   padding-top: 8px;
@@ -309,11 +309,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
-  color: var(--p-violet-600);
-}
-
-[data-theme='dark'] .landing-section-eyebrow {
-  color: var(--p-orchid-300);
+  color: #5b3b7d;
 }
 
 .landing-section-title {
@@ -321,7 +317,7 @@
   font-weight: var(--weight-semibold);
   letter-spacing: -0.025em;
   line-height: 1.12;
-  color: var(--fg-primary);
+  color: var(--p-charcoal);
 }
 
 .features-bento {
@@ -338,17 +334,19 @@
   grid-column: span 8;
 }
 
-/* Showcase Cards */
+/* Shared Showcase Card Anatomy */
 .showcase-card {
   position: relative;
   overflow: hidden;
-  min-height: 200px;
+  min-height: 206px;
   padding: 26px;
   border-radius: 24px;
+  border: 1px solid rgba(30, 31, 33, 0.06);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 18px;
+  box-shadow: none;
   transition: transform var(--duration-base) var(--ease-out);
 }
 
@@ -399,7 +397,7 @@
   max-width: 44ch;
 }
 
-/* Subtle Decorative SVGs */
+/* Subtle Geometric Line Art */
 .showcase-art {
   position: absolute;
   pointer-events: none;
@@ -435,56 +433,49 @@
   height: 160px;
 }
 
-/* Card 1: Catalogues */
+/* Card 1: Product Catalogues — Matte Butter Yellow */
 .showcase-card--catalogues {
-  background: linear-gradient(160deg, #ffffff 0%, #f5f2ff 72%, #ede9fe 100%);
-  border: 1px solid #dfd7fb;
-  color: #14151b;
-  box-shadow: 0 14px 30px -24px rgba(91, 33, 182, 0.32);
+  background-color: var(--p-butter);
+  color: var(--p-charcoal);
 }
 
 .showcase-card--catalogues .showcase-card__badge {
-  background-color: rgba(79, 70, 229, 0.1);
-  color: #4338ca;
+  background-color: rgba(255, 255, 255, 0.86);
+  color: var(--p-charcoal);
 }
 
 .showcase-card--catalogues .showcase-card__desc {
-  color: #474a5a;
+  color: var(--p-ink-muted);
 }
 
-[data-theme='dark'] .showcase-card--catalogues {
-  background: linear-gradient(160deg, #1b1829 0%, #241d3c 100%);
-  border-color: rgba(165, 180, 252, 0.22);
-  color: #ffffff;
+.showcase-art--catalogues rect:first-child {
+  stroke: rgba(30, 31, 33, 0.16);
 }
 
-[data-theme='dark'] .showcase-card--catalogues .showcase-card__badge {
-  background-color: rgba(129, 140, 248, 0.18);
-  color: #c7d2fe;
+.showcase-art--catalogues rect:nth-child(2) {
+  fill: rgba(255, 255, 255, 0.36);
+  stroke: rgba(30, 31, 33, 0.14);
 }
 
-[data-theme='dark'] .showcase-card--catalogues .showcase-card__desc {
-  color: rgba(226, 232, 240, 0.8);
-}
-
-/* Card 2: Keshu AI */
+/* Card 2: Keshu AI — Matte Dark Purple Brand Anchor */
 .showcase-card--ai {
-  background:
-    radial-gradient(circle at 84% 18%, rgba(168, 85, 247, 0.38) 0%, transparent 45%),
-    linear-gradient(132deg, #160c28 0%, #3a176e 56%, #151728 100%);
-  border: 1px solid rgba(196, 181, 253, 0.28);
+  background-color: var(--p-purple);
+  border-color: rgba(255, 255, 255, 0.08);
   color: var(--color-white);
-  box-shadow: 0 20px 44px -24px rgba(91, 33, 182, 0.62);
 }
 
 .showcase-card--ai .showcase-card__badge {
-  background-color: rgba(196, 181, 253, 0.18);
-  border: 1px solid rgba(196, 181, 253, 0.26);
-  color: #f3e8ff;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f0e8fa;
 }
 
 .showcase-card--ai .showcase-card__desc {
-  color: rgba(237, 233, 254, 0.88);
+  color: rgba(235, 228, 244, 0.82);
+}
+
+.showcase-art--ai rect {
+  stroke: rgba(228, 217, 240, 0.2);
 }
 
 .ai-cap-pills {
@@ -498,49 +489,37 @@
   align-items: center;
   padding: 5px 11px;
   border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 0.72rem;
   font-weight: var(--weight-medium);
-  color: #f5f3ff;
+  color: #f3edf9;
 }
 
 .ai-cap-pill--gate {
-  background-color: rgba(52, 211, 153, 0.16);
-  border-color: rgba(52, 211, 153, 0.34);
-  color: #a7f3d0;
+  background-color: var(--p-sage-pill);
+  border-color: transparent;
+  color: var(--p-sage-ink);
+  font-weight: var(--weight-semibold);
 }
 
-/* Card 3: Sales Orders */
+/* Card 3: Sales Orders — Matte Dusty Lavender */
 .showcase-card--orders {
-  background: linear-gradient(135deg, #f4efff 0%, #ebe1ff 54%, #e0e7ff 100%);
-  border: 1px solid #d4c4ff;
-  color: #161326;
-  box-shadow: 0 14px 32px -24px rgba(109, 40, 217, 0.34);
+  background-color: var(--p-lavender);
+  color: var(--p-charcoal);
 }
 
 .showcase-card--orders .showcase-card__badge {
-  background-color: rgba(109, 40, 217, 0.12);
-  color: #5b21b6;
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--p-purple);
 }
 
 .showcase-card--orders .showcase-card__desc {
-  color: #3f3858;
+  color: var(--p-ink-muted);
 }
 
-[data-theme='dark'] .showcase-card--orders {
-  background: linear-gradient(135deg, #271a42 0%, #1d2140 100%);
-  border-color: rgba(196, 181, 253, 0.25);
-  color: #ffffff;
-}
-
-[data-theme='dark'] .showcase-card--orders .showcase-card__badge {
-  background-color: rgba(196, 181, 253, 0.18);
-  color: #ddd6fe;
-}
-
-[data-theme='dark'] .showcase-card--orders .showcase-card__desc {
-  color: rgba(233, 213, 255, 0.84);
+.showcase-art--orders circle {
+  stroke: rgba(36, 20, 54, 0.09);
 }
 
 .order-flow {
@@ -553,51 +532,42 @@
 .order-step {
   padding: 5px 11px;
   border-radius: 9px;
-  background-color: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(109, 40, 217, 0.18);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(36, 20, 54, 0.08);
   font-size: 0.74rem;
   font-weight: var(--weight-semibold);
-  color: #3b176e;
+  color: var(--p-purple);
   white-space: nowrap;
 }
 
 .order-step--active {
-  background: linear-gradient(135deg, var(--p-violet-600) 0%, var(--p-indigo-600) 100%);
+  background-color: var(--p-purple);
   border-color: transparent;
-  color: #ffffff;
+  color: var(--color-white);
 }
 
 .order-arrow {
   font-size: 0.78rem;
-  color: rgba(91, 33, 182, 0.52);
+  color: rgba(36, 20, 54, 0.44);
 }
 
-[data-theme='dark'] .order-step {
-  background-color: rgba(17, 19, 25, 0.55);
-  border-color: rgba(196, 181, 253, 0.22);
-  color: #ede9fe;
-}
-
-[data-theme='dark'] .order-arrow {
-  color: rgba(196, 181, 253, 0.6);
-}
-
-/* Card 4: Inventory */
+/* Card 4: Live Inventory — Matte Powder Blue-Slate */
 .showcase-card--inventory {
-  background: linear-gradient(155deg, #10151d 0%, #16232c 100%);
-  border: 1px solid rgba(52, 211, 153, 0.24);
-  color: var(--color-white);
-  box-shadow: 0 18px 40px -26px rgba(16, 185, 129, 0.36);
+  background-color: var(--p-slate-blue);
+  color: var(--p-charcoal);
 }
 
 .showcase-card--inventory .showcase-card__badge {
-  background-color: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(52, 211, 153, 0.28);
-  color: #6ee7b7;
+  background-color: rgba(255, 255, 255, 0.88);
+  color: var(--p-charcoal);
 }
 
 .showcase-card--inventory .showcase-card__desc {
-  color: rgba(226, 232, 240, 0.82);
+  color: var(--p-ink-muted);
+}
+
+.showcase-art--inventory path {
+  stroke: rgba(30, 31, 33, 0.14);
 }
 
 .stock-meter {
@@ -612,23 +582,23 @@
   width: 100%;
   border-radius: 999px;
   overflow: hidden;
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.72);
   gap: 2px;
 }
 
 .stock-meter__seg--hand {
   width: 58%;
-  background: linear-gradient(90deg, #10b981, #34d399);
+  background-color: #5b9a82;
 }
 
 .stock-meter__seg--reserved {
   width: 28%;
-  background: linear-gradient(90deg, #7c3aed, #a78bfa);
+  background-color: #6c5b8e;
 }
 
 .stock-meter__seg--low {
   width: 14%;
-  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  background-color: #d8a83a;
 }
 
 .stock-meter__legend {
@@ -636,7 +606,8 @@
   flex-wrap: wrap;
   gap: 10px;
   font-size: 0.7rem;
-  color: rgba(226, 232, 240, 0.8);
+  font-weight: var(--weight-medium);
+  color: #2f343d;
 }
 
 .legend-item {
@@ -652,15 +623,15 @@
 }
 
 .legend-dot--hand {
-  background-color: #34d399;
+  background-color: #5b9a82;
 }
 
 .legend-dot--reserved {
-  background-color: #a78bfa;
+  background-color: #6c5b8e;
 }
 
 .legend-dot--low {
-  background-color: #fbbf24;
+  background-color: #d8a83a;
 }
 
 /* =========================================================
@@ -743,7 +714,7 @@
   .hero-side__art {
     width: 104px;
     height: 104px;
-    opacity: 0.22;
+    opacity: 0.34;
   }
 
   .hero-side__value {
@@ -768,14 +739,14 @@
   .showcase-art--inventory {
     width: 126px;
     height: 126px;
-    opacity: 0.68;
+    opacity: 0.55;
   }
 
   .showcase-art--ai,
   .showcase-art--orders {
     width: 168px;
     height: 168px;
-    opacity: 0.5;
+    opacity: 0.45;
   }
 
   .order-flow {
