@@ -1,0 +1,1 @@
+.mobile-nav{display:none}@media(max-width:760px){.mobile-nav{position:fixed;inset:auto 12px 12px;display:flex;justify-content:space-around;gap:8px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 30px #00000012}.mobile-nav a{font-size:13px;font-weight:600}}
