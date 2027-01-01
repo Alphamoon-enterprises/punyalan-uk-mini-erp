@@ -12,7 +12,7 @@ export interface BrandLogoProps {
   width?: number | string;
   /**
    * 'auto' follows --logo-filter (charcoal on white/snow, white on purple/charcoal/dark).
-   * Use 'none' if the SVG already carries its own colors.
+   * Use 'none' if the logo already carries its own colors.
    */
   tone?: BrandLogoTone;
   /** Use 'mask' to tint a transparent monochrome mark to an exact color */
@@ -43,7 +43,7 @@ export function BrandLogo({
   alt = 'Punyalan UK Mini ERP',
   height = 28,
   width,
-  tone = 'none',
+  tone = 'auto',
   mode = 'img',
   maskColor = 'var(--accent-strong)',
   href,
