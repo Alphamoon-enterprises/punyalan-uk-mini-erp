@@ -1,414 +1,876 @@
 // src/pages/DesignSystemPage.tsx
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { SiteChrome } from '../components/SiteChrome';
 import { BrandLogo } from '../components/BrandLogo';
-import { MinimalFooter } from '../components/MinimalFooter';
 import './DesignSystemPage.css';
 
 export interface DesignSystemPageProps {
-  theme: 'light' | 'dark';
-  onToggleTheme: () => void;
+  theme?: 'light' | 'dark';
+  onToggleTheme?: () => void;
 }
 
-const SWATCHES = [
-  { name: 'Purple 900 (Contrast)', token: '--color-purple-900', hex: '#241436' },
-  { name: 'Purple 800 (Primary CTA)', token: '--color-purple-800', hex: '#331D4D' },
-  { name: 'Purple 600 (Dark Accent)', token: '--color-purple-600', hex: '#5B3685' },
-  { name: 'Purple 100 (Soft Tint)', token: '--color-purple-100', hex: '#EFEBF5' },
-  { name: 'Charcoal 950', token: '--color-charcoal-950', hex: '#0E1113' },
-  { name: 'Charcoal 900 (Ink)', token: '--color-charcoal-900', hex: '#16171A' },
-  { name: 'Charcoal 800 (Card)', token: '--color-charcoal-800', hex: '#1E1F21' },
-  { name: 'Charcoal 500 (Muted)', token: '--color-charcoal-500', hex: '#62656D' },
-  { name: 'Pure White', token: '--color-white', hex: '#FFFFFF' },
-  { name: 'Snow 50 (Canvas)', token: '--color-snow-50', hex: '#F9F9FC' },
-  { name: 'Snow 100 (Subtle)', token: '--color-snow-100', hex: '#F2F2F7' },
-  { name: 'Snow 200 (Hairline)', token: '--color-snow-200', hex: '#E7E7EE' },
+interface Swatch {
+  name: string;
+  token: string;
+  hex: string;
+  usage: string;
+  lightSurface?: boolean;
+}
+
+type OrderStatus = 'Draft' | 'Confirmed' | 'Picked' | 'Dispatched';
+
+interface SampleOrder {
+  id: string;
+  sku: string;
+  product: string;
+  cases: number;
+  value: string;
+  status: OrderStatus;
+}
+
+const BRAND_SWATCHES: Swatch[] = [
+  {
+    name: 'Deep Purple',
+    token: '--ds-purple',
+    hex: '#241436',
+    usage: 'Primary CTA, active step, dark anchor',
+  },
+  {
+    name: 'Purple Hover',
+    token: '--ds-purple-hover',
+    hex: '#341D4F',
+    usage: 'Primary hover & pressed state',
+  },
+  {
+    name: 'Charcoal',
+    token: '--ds-charcoal',
+    hex: '#1E1F21',
+    usage: 'Primary ink & secondary dark tile',
+  },
+  {
+    name: 'Pure White',
+    token: '--ds-white',
+    hex: '#FFFFFF',
+    usage: 'ERP cards, inputs & pill badges',
+    lightSurface: true,
+  },
+  {
+    name: 'Snow Canvas',
+    token: '--ds-snow',
+    hex: '#F7F6F9',
+    usage: 'Page background canvas',
+    lightSurface: true,
+  },
+  {
+    name: 'Muted Ink',
+    token: '--ds-muted',
+    hex: '#555861',
+    usage: 'Secondary labels & metadata',
+  },
 ];
 
-const SAMPLE_INVOICES = [
-  { id: 'INV-2027-014', customer: 'Northgate Grocers Ltd', date: '01 Jan 2027', vat: '£240.00', total: '£1,440.00', status: 'Paid', badge: 'badge-success' },
-  { id: 'INV-2027-015', customer: 'Avon Kitchen Supply', date: '01 Jan 2027', vat: '£95.20', total: '£571.20', status: 'Pending', badge: 'badge-warning' },
-  { id: 'INV-2026-489', customer: 'Bayside Foods UK', date: '18 Dec 2026', vat: '£164.00', total: '£984.00', status: 'Overdue', badge: 'badge-danger' },
-  { id: 'DRF-2027-003', customer: 'Oakfield Cafe', date: 'Draft', vat: '£38.00', total: '£228.00', status: 'Draft', badge: 'badge-neutral' },
+const PASTEL_SWATCHES: Swatch[] = [
+  {
+    name: 'Butter Yellow',
+    token: '--ds-butter',
+    hex: '#F6DD8B',
+    usage: 'Catalogues card · low-stock accent',
+    lightSurface: true,
+  },
+  {
+    name: 'Dusty Lavender',
+    token: '--ds-lavender',
+    hex: '#E4D9F0',
+    usage: 'Sales orders card · picked state',
+    lightSurface: true,
+  },
+  {
+    name: 'Powder Blue-Slate',
+    token: '--ds-slate',
+    hex: '#CFE0EC',
+    usage: 'Inventory card · read-only AI pill',
+    lightSurface: true,
+  },
+  {
+    name: 'Sage',
+    token: '--ds-sage',
+    hex: '#CBE4D5',
+    usage: 'Approved gate · dispatched status',
+    lightSurface: true,
+  },
+  {
+    name: 'Muted Rose',
+    token: '--ds-rose',
+    hex: '#F4D6D6',
+    usage: 'Delete approval · inline errors',
+    lightSurface: true,
+  },
 ];
 
-const SECTIONS = [
-  { id: 'colors', label: 'Colors' },
-  { id: 'type', label: 'Typography' },
-  { id: 'logo', label: 'Logo' },
-  { id: 'controls', label: 'Controls' },
-  { id: 'feedback', label: 'Badges & Alerts' },
-  { id: 'table', label: 'Data Table' },
-  { id: 'bento', label: 'Bento & Cards' },
+const METER_SWATCHES: Swatch[] = [
+  {
+    name: 'On Hand',
+    token: '--ds-meter-hand',
+    hex: '#5B9A82',
+    usage: 'Available warehouse stock',
+  },
+  {
+    name: 'Reserved',
+    token: '--ds-meter-reserved',
+    hex: '#6C5B8E',
+    usage: 'Allocated to open sales orders',
+  },
+  {
+    name: 'Reorder Soon',
+    token: '--ds-meter-low',
+    hex: '#D8A83A',
+    usage: 'Below target reorder level',
+  },
 ];
 
-export function DesignSystemPage({ theme, onToggleTheme }: DesignSystemPageProps) {
-  const [vatEnabled, setVatEnabled] = useState(true);
-  const [includeDrafts, setIncludeDrafts] = useState(false);
+const RADII = [
+  { label: 'Controls', value: '12px', className: 'ds-radius-box--12' },
+  { label: 'Action Cards', value: '16px', className: 'ds-radius-box--16' },
+  { label: 'ERP Cards', value: '20px', className: 'ds-radius-box--20' },
+  { label: 'Bento Tiles', value: '24px', className: 'ds-radius-box--24' },
+  { label: 'Hero Cutout', value: '26px', className: 'ds-radius-box--26' },
+  { label: 'Status Pills', value: '999px', className: 'ds-radius-box--pill' },
+];
+
+const SAMPLE_ORDERS: SampleOrder[] = [
+  {
+    id: 'SO-1042',
+    sku: 'SKU-402',
+    product: 'Trade Case · Standard Pack',
+    cases: 24,
+    value: '£1,248.00',
+    status: 'Confirmed',
+  },
+  {
+    id: 'SO-1043',
+    sku: 'SKU-118',
+    product: 'Bulk Carton · 12-Unit',
+    cases: 8,
+    value: '£672.00',
+    status: 'Draft',
+  },
+  {
+    id: 'SO-1044',
+    sku: 'SKU-209',
+    product: 'Retail Sleeve · Mixed Variant',
+    cases: 16,
+    value: '£912.00',
+    status: 'Picked',
+  },
+  {
+    id: 'SO-1045',
+    sku: 'SKU-402',
+    product: 'Trade Case · Standard Pack',
+    cases: 30,
+    value: '£1,560.00',
+    status: 'Dispatched',
+  },
+];
+
+const STATUS_FILTERS: Array<'All' | OrderStatus> = [
+  'All',
+  'Draft',
+  'Confirmed',
+  'Picked',
+  'Dispatched',
+];
+
+const STATUS_CLASS: Record<OrderStatus, string> = {
+  Draft: 'ds-pill--draft',
+  Confirmed: 'ds-pill--confirmed',
+  Picked: 'ds-pill--picked',
+  Dispatched: 'ds-pill--dispatched',
+};
+
+const NAV_ITEMS = [
+  { href: '#colours', label: 'Colours' },
+  { href: '#typography', label: 'Typography' },
+  { href: '#shape', label: 'Shape' },
+  { href: '#controls', label: 'Controls' },
+  { href: '#erp', label: 'ERP' },
+  { href: '#keshu', label: 'Keshu AI' },
+];
+
+function GoogleMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+      />
+    </svg>
+  );
+}
+
+export function DesignSystemPage(_props: DesignSystemPageProps) {
+  const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [ssoLoading, setSsoLoading] = useState(false);
+  const [qty, setQty] = useState(24);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'All' | OrderStatus>('All');
+  const [aiMode, setAiMode] = useState<'update' | 'delete'>('update');
+  const [aiState, setAiState] = useState<'pending' | 'approved' | 'rejected'>('pending');
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  async function handleCopy(hex: string) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(hex);
+      }
+    } catch {
+      // Clipboard may be unavailable on non-HTTPS previews; still show feedback.
+    }
+    setCopiedHex(hex);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => setCopiedHex(null), 1400);
+  }
+
+  const normalizedQuery = search.trim().toLowerCase();
+  const filteredOrders = SAMPLE_ORDERS.filter((order) => {
+    const matchesStatus = statusFilter === 'All' || order.status === statusFilter;
+    const matchesSearch =
+      !normalizedQuery ||
+      order.id.toLowerCase().includes(normalizedQuery) ||
+      order.sku.toLowerCase().includes(normalizedQuery) ||
+      order.product.toLowerCase().includes(normalizedQuery);
+    return matchesStatus && matchesSearch;
+  });
+
+  function renderSwatchGroup(title: string, swatches: Swatch[]) {
+    return (
+      <div className="ds-group">
+        <h3 className="ds-group__title">{title}</h3>
+        <div className="ds-swatch-grid">
+          {swatches.map((swatch) => {
+            const isCopied = copiedHex === swatch.hex;
+            return (
+              <button
+                key={swatch.hex}
+                type="button"
+                className="ds-swatch"
+                onClick={() => handleCopy(swatch.hex)}
+                aria-label={\`Copy \${swatch.name} hex \${swatch.hex}\`}
+              >
+                <span
+                  className={\`ds-swatch__chip\${swatch.lightSurface ? ' ds-swatch__chip--bordered' : ''}\`}
+                  style={{ backgroundColor: swatch.hex }}
+                />
+                <span className="ds-swatch__meta">
+                  <span className="ds-swatch__name">{swatch.name}</span>
+                  <span className="ds-swatch__hex ds-num">
+                    {isCopied ? 'Copied' : swatch.hex}
+                  </span>
+                  <span className="ds-swatch__token">{swatch.token}</span>
+                  <span className="ds-swatch__usage">{swatch.usage}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100dvh' }}>
-      {/* Internal Guideline Header (separate from the logo-only public header) */}
-      <header className="ds-topbar">
-        <div className="container ds-topbar__inner">
-          <div className="ds-topbar__left">
-            <BrandLogo href="#/" height={24} />
-            <span className="badge badge-purple">UI Guidelines</span>
-          </div>
-
-          <div className="ds-topbar__right">
-            <a className="btn btn-ghost btn-sm" href="#/">
-              ← Landing
-            </a>
-            <button
-              type="button"
-              className="btn btn-secondary btn-sm"
-              onClick={onToggleTheme}
-            >
-              {theme === 'light' ? 'Switch to Charcoal' : 'Switch to Snow'}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main style={{ flex: 1 }}>
-        <div className="container">
-          <section className="ds-intro">
-            <span className="bento-eyebrow">Reference · v1.0</span>
-            <h1 className="ds-title" style={{ marginTop: 'var(--space-2)' }}>
-              UI Elements &amp; Component Guideline
-            </h1>
-            <p className="bento-meta" style={{ maxWidth: '62ch', marginTop: 'var(--space-2)' }}>
-              Shared reference for every future ERP screen. Always consume semantic CSS
-              tokens from <code className="mono">theme.css</code> rather than raw hex
-              values so Snow and Charcoal themes stay consistent.
-            </p>
-
-            <nav className="ds-jump-nav" aria-label="Guideline sections">
-              {SECTIONS.map((s) => (
-                <a key={s.id} className="ds-jump-link" href={`#${s.id}`}>
-                  {s.label}
-                </a>
-              ))}
-            </nav>
-          </section>
-
-          {/* 1. Colors */}
-          <section className="ds-section" id="colors">
-            <div className="ds-section__head">
-              <h2 className="ds-section__title">Color Tokens</h2>
-              <p className="bento-meta">Dark purple, charcoal, white, and snow primitives.</p>
+    <SiteChrome>
+      <div className="ds-page">
+        {/* Intro */}
+        <section className="ds-hero" aria-labelledby="ds-title">
+          <div className="container">
+            <div className="ds-hero__head">
+              <span className="ds-eyebrow">Design System · UI Guidelines</span>
+              <h1 id="ds-title" className="ds-title">
+                Punyalan UI Foundations
+              </h1>
+              <p className="ds-lead">
+                Matte dark purple, charcoal, and snow paired with soft pastels—built for
+                Catalogues, Sales Orders, Live Inventory, and approval-gated Keshu AI.
+              </p>
             </div>
 
-            <div className="ds-swatch-grid">
-              {SWATCHES.map((swatch) => (
-                <div key={swatch.token} className="ds-swatch">
-                  <div
-                    className="ds-swatch__color"
-                    style={{ backgroundColor: `var(${swatch.token})` }}
-                  />
-                  <div className="ds-swatch__meta">
-                    <strong>{swatch.name}</strong>
-                    <span className="mono text-muted">{swatch.token}</span>
-                    <span className="mono text-secondary">{swatch.hex}</span>
-                  </div>
+            <div className="ds-split-grid">
+              <article className="ds-split-card ds-split-card--public">
+                <span className="ds-split-card__badge">Public Pages</span>
+                <h2 className="ds-split-card__title">Aesthetic &amp; Editorial</h2>
+                <p className="ds-split-card__copy">
+                  Deep purple and charcoal brand anchors paired with full matte pastel
+                  bento cards. Flat surfaces, hairline edges, zero glow shadows.
+                </p>
+                <div className="ds-dot-row" aria-hidden="true">
+                  <span style={{ backgroundColor: '#F6DD8B' }} />
+                  <span style={{ backgroundColor: '#E4D9F0' }} />
+                  <span style={{ backgroundColor: '#CFE0EC' }} />
+                  <span style={{ backgroundColor: '#CBE4D5' }} />
                 </div>
-              ))}
+              </article>
+
+              <article className="ds-split-card ds-split-card--erp">
+                <span className="ds-split-card__badge ds-split-card__badge--light">
+                  ERP Dashboard
+                </span>
+                <h2 className="ds-split-card__title">Minimal &amp; Scannable</h2>
+                <p className="ds-split-card__copy">
+                  Light snow canvas, pure white cards, and crisp charcoal ink. Pastels
+                  appear strictly as calm accents on KPI tags, pills, and stock meters.
+                </p>
+                <div className="ds-mini-tags" aria-hidden="true">
+                  <span className="ds-pill ds-pill--butter">Catalogues</span>
+                  <span className="ds-pill ds-pill--lavender">Orders</span>
+                  <span className="ds-pill ds-pill--slate">Inventory</span>
+                  <span className="ds-pill ds-pill--sage">Approved</span>
+                </div>
+              </article>
             </div>
+
+            <div className="ds-logo-row" aria-label="Brand mark pairing">
+              <div className="ds-logo-stage ds-logo-stage--light">
+                <BrandLogo height="30px" alt="Punyalan Ltd" />
+                <span className="ds-logo-stage__label">Snow / White · Charcoal Mark</span>
+              </div>
+              <div className="ds-logo-stage ds-logo-stage--dark">
+                <BrandLogo height="30px" alt="Punyalan Ltd" />
+                <span className="ds-logo-stage__label">Dark Purple · White Mark</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Sticky Section Jump Bar */}
+        <nav className="ds-nav" aria-label="Design system sections">
+          <div className="container ds-nav__inner">
+            {NAV_ITEMS.map((item) => (
+              <a key={item.href} href={item.href} className="ds-nav__link">
+                {item.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <div className="container ds-body">
+          {/* 1. Colours */}
+          <section id="colours" className="ds-section" aria-labelledby="ds-colours-title">
+            <div className="ds-section__head">
+              <span className="ds-eyebrow">01 · Palette</span>
+              <h2 id="ds-colours-title" className="ds-section__title">
+                Colours &amp; Tokens
+              </h2>
+              <p className="ds-section__sub">
+                Tap any swatch to copy its hex value. Single light canvas across the app
+                with intentional matte dark surfaces.
+              </p>
+            </div>
+
+            {renderSwatchGroup('Brand Anchors & Neutrals', BRAND_SWATCHES)}
+            {renderSwatchGroup('Matte Pastel Accents', PASTEL_SWATCHES)}
+            {renderSwatchGroup('Stock Meter Series', METER_SWATCHES)}
           </section>
 
           {/* 2. Typography */}
-          <section className="ds-section" id="type">
+          <section
+            id="typography"
+            className="ds-section"
+            aria-labelledby="ds-type-title"
+          >
             <div className="ds-section__head">
-              <h2 className="ds-section__title">Typography &amp; Numbers</h2>
-              <p className="bento-meta">
-                Inter for UI copy, JetBrains Mono for codes, and tabular numerals for every currency column.
+              <span className="ds-eyebrow">02 · Type</span>
+              <h2 id="ds-type-title" className="ds-section__title">
+                Typography Scale
+              </h2>
+              <p className="ds-section__sub">
+                Geometric sans-serif (Inter / system fallback). Enable{' '}
+                <code>tabular-nums</code> on SKUs, quantities, and GBP amounts.
               </p>
             </div>
 
-            <div className="card">
+            <div className="ds-panel">
               <div className="ds-type-row">
-                <span className="mono text-muted">--text-3xl</span>
-                <span style={{ fontSize: 'var(--text-3xl)', fontWeight: 600, letterSpacing: 'var(--tracking-tight)', lineHeight: 1.12 }}>
-                  Every operation. One calm workspace.
+                <span className="ds-type-meta">Display · 600 · -0.03em</span>
+                <span className="ds-type-display">Right stock. Ready orders.</span>
+              </div>
+              <div className="ds-type-row">
+                <span className="ds-type-meta">Heading · 600 · -0.02em</span>
+                <span className="ds-type-h2">Four tools. One flow.</span>
+              </div>
+              <div className="ds-type-row">
+                <span className="ds-type-meta">Card Title · 600 · 18px</span>
+                <span className="ds-type-h3">Sales Orders &amp; Live Inventory</span>
+              </div>
+              <div className="ds-type-row">
+                <span className="ds-type-meta">Body · 400 · 15px / 1.5</span>
+                <span className="ds-type-body">
+                  Every create, update, and delete requested via Keshu AI pauses on a
+                  confirmation card before saving.
                 </span>
               </div>
               <div className="ds-type-row">
-                <span className="mono text-muted">--text-xl</span>
-                <span style={{ fontSize: 'var(--text-xl)', fontWeight: 600, letterSpacing: 'var(--tracking-snug)' }}>
-                  Sales Invoices · January 2027
-                </span>
+                <span className="ds-type-meta">Eyebrow · 600 · 11px</span>
+                <span className="ds-eyebrow">Punyalan Ltd · UK · GBP</span>
               </div>
-              <div className="ds-type-row">
-                <span className="mono text-muted">--text-base</span>
-                <span>Regular body copy stays clear and readable across tables, cards, and mobile sheets.</span>
-              </div>
-              <div className="ds-type-row">
-                <span className="mono text-muted">.bento-eyebrow</span>
-                <span className="bento-eyebrow">Section Eyebrow Label</span>
-              </div>
-              <div className="ds-type-row">
-                <span className="mono text-muted">.tabular-nums</span>
-                <span className="tabular-nums" style={{ fontWeight: 600 }}>
-                  £1,440.00 · £12,850.75 · £99.00
+              <div className="ds-type-row ds-type-row--last">
+                <span className="ds-type-meta">Tabular · SKUs &amp; GBP</span>
+                <span className="ds-type-tabular ds-num">
+                  SKU-402 &nbsp;·&nbsp; 24 cases &nbsp;·&nbsp; £1,248.00
                 </span>
               </div>
             </div>
           </section>
 
-          {/* 3. Logo Polarity Matrix */}
-          <section className="ds-section" id="logo">
+          {/* 3. Shape & Elevation */}
+          <section id="shape" className="ds-section" aria-labelledby="ds-shape-title">
             <div className="ds-section__head">
-              <h2 className="ds-section__title">Brand Logo Polarity (CSS Filter)</h2>
-              <p className="bento-meta">
-                Single transparent white WebP at <code className="mono">/assets/brand/logo-white.webp</code> auto-switches across surfaces via <code className="mono">--logo-filter</code>.
+              <span className="ds-eyebrow">03 · Geometry</span>
+              <h2 id="ds-shape-title" className="ds-section__title">
+                Shape, Spacing &amp; Elevation
+              </h2>
+              <p className="ds-section__sub">
+                4px base spacing grid. Surfaces separate with tone shifts and 1px
+                hairlines (<code>rgba(30, 31, 33, 0.08)</code>)—never heavy drop
+                shadows or neon glows.
               </p>
             </div>
 
-            <div className="ds-logo-grid">
-              <div className="ds-logo-box surface-white">
-                <BrandLogo height={26} />
-                <span className="mono" style={{ fontSize: 'var(--text-xs)' }}>White · auto dark</span>
-              </div>
-              <div className="ds-logo-box surface-snow">
-                <BrandLogo height={26} />
-                <span className="mono" style={{ fontSize: 'var(--text-xs)' }}>Snow · auto dark</span>
-              </div>
-              <div className="ds-logo-box surface-contrast">
-                <BrandLogo height={26} />
-                <span className="mono" style={{ fontSize: 'var(--text-xs)' }}>Dark Purple · native white</span>
-              </div>
-              <div className="ds-logo-box surface-charcoal">
-                <BrandLogo height={26} />
-                <span className="mono" style={{ fontSize: 'var(--text-xs)' }}>Charcoal · native white</span>
-              </div>
+            <div className="ds-radius-grid">
+              {RADII.map((item) => (
+                <div key={item.label} className="ds-radius-card">
+                  <div className={\`ds-radius-box \${item.className}\`} aria-hidden="true" />
+                  <span className="ds-radius-card__label">{item.label}</span>
+                  <span className="ds-radius-card__val ds-num">{item.value}</span>
+                </div>
+              ))}
             </div>
           </section>
 
-          {/* 4. Controls */}
-          <section className="ds-section" id="controls">
+          {/* 4. Controls & Actions */}
+          <section
+            id="controls"
+            className="ds-section"
+            aria-labelledby="ds-controls-title"
+          >
             <div className="ds-section__head">
-              <h2 className="ds-section__title">Buttons &amp; Form Controls</h2>
-              <p className="bento-meta">Use one primary dark-purple action per view or card.</p>
+              <span className="ds-eyebrow">04 · Controls</span>
+              <h2 id="ds-controls-title" className="ds-section__title">
+                Buttons, SSO &amp; Inputs
+              </h2>
+              <p className="ds-section__sub">
+                Minimum 44px touch target across controls; 48px for primary actions and
+                Google Sign-In.
+              </p>
             </div>
 
-            <div className="ds-stack">
-              <div className="card ds-stack">
-                <span className="bento-eyebrow">Buttons</span>
-                <div className="ds-row">
-                  <button type="button" className="btn btn-primary">Primary</button>
-                  <button type="button" className="btn btn-secondary">Secondary</button>
-                  <button type="button" className="btn btn-subtle">Subtle</button>
-                  <button type="button" className="btn btn-ghost">Ghost</button>
-                  <button type="button" className="btn btn-danger">Delete</button>
-                  <button type="button" className="btn btn-primary" disabled>Disabled</button>
+            <div className="ds-two-col">
+              <div className="ds-panel ds-stack">
+                <h3 className="ds-group__title">Action Hierarchy</h3>
+                <div className="ds-btn-row">
+                  <button type="button" className="ds-btn ds-btn--primary">
+                    Save Order
+                  </button>
+                  <button type="button" className="ds-btn ds-btn--secondary">
+                    Cancel
+                  </button>
+                  <button type="button" className="ds-btn ds-btn--ghost">
+                    Reset Filters
+                  </button>
+                  <button type="button" className="ds-btn ds-btn--danger">
+                    Confirm Delete
+                  </button>
                 </div>
-                <div className="ds-row">
-                  <button type="button" className="btn btn-primary btn-sm">Small</button>
-                  <button type="button" className="btn btn-primary">Default</button>
-                  <button type="button" className="btn btn-primary btn-lg">Large</button>
+
+                <div className="ds-divider" />
+
+                <h3 className="ds-group__title">Google Auth Button Spec</h3>
+                <div className="ds-sso-row">
+                  <button
+                    type="button"
+                    className="ds-btn-google"
+                    disabled={ssoLoading}
+                    onClick={() => setSsoLoading((v) => !v)}
+                  >
+                    <GoogleMark />
+                    <span>{ssoLoading ? 'Signing in…' : 'Continue with Google'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="ds-btn ds-btn--ghost ds-btn--sm"
+                    onClick={() => setSsoLoading((v) => !v)}
+                  >
+                    {ssoLoading ? 'Reset state' : 'Preview loading'}
+                  </button>
                 </div>
+                <p className="ds-helper">
+                  Invite-only internal access. Full-color G mark on crisp white with
+                  hairline border.
+                </p>
               </div>
 
-              <div className="card ds-stack">
-                <span className="bento-eyebrow">Inputs, Select &amp; Toggles</span>
-                <div className="ds-form-grid">
-                  <div className="field">
-                    <label className="label" htmlFor="ds-customer">Customer name</label>
-                    <input id="ds-customer" className="input" placeholder="e.g. Northgate Grocers Ltd" />
-                  </div>
+              <div className="ds-panel ds-stack">
+                <h3 className="ds-group__title">Form Inputs</h3>
+                <div className="ds-field">
+                  <label htmlFor="ds-sku-input" className="ds-label">
+                    SKU or Product Search
+                  </label>
+                  <input
+                    id="ds-sku-input"
+                    type="search"
+                    className="ds-input"
+                    placeholder="e.g. SKU-402 or SO-1042"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                  />
+                </div>
 
-                  <div className="field">
-                    <label className="label" htmlFor="ds-vat-rate">UK VAT rate</label>
-                    <select id="ds-vat-rate" className="select" defaultValue="20">
-                      <option value="20">Standard (20%)</option>
-                      <option value="5">Reduced (5%)</option>
-                      <option value="0">Zero-rated (0%)</option>
+                <div className="ds-field-pair">
+                  <div className="ds-field">
+                    <label htmlFor="ds-pack-select" className="ds-label">
+                      Order Stage
+                    </label>
+                    <select
+                      id="ds-pack-select"
+                      className="ds-input"
+                      value={statusFilter}
+                      onChange={(e) =>
+                        setStatusFilter(e.target.value as 'All' | OrderStatus)
+                      }
+                    >
+                      {STATUS_FILTERS.map((stage) => (
+                        <option key={stage} value={stage}>
+                          {stage === 'All' ? 'All stages' : stage}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
-                  <div className="field">
-                    <label className="label" htmlFor="ds-error">Invoice reference (error state)</label>
-                    <input id="ds-error" className="input input--error" defaultValue="INV-???" />
-                    <span className="error-text">Use letters, numbers, and hyphens only.</span>
+                  <div className="ds-field">
+                    <span className="ds-label">Case Quantity</span>
+                    <div className="ds-stepper" role="group" aria-label="Case quantity">
+                      <button
+                        type="button"
+                        className="ds-stepper__btn"
+                        aria-label="Decrease quantity"
+                        onClick={() => setQty((n) => Math.max(1, n - 1))}
+                      >
+                        −
+                      </button>
+                      <span className="ds-stepper__val ds-num">{qty}</span>
+                      <button
+                        type="button"
+                        className="ds-stepper__btn"
+                        aria-label="Increase quantity"
+                        onClick={() => setQty((n) => n + 1)}
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
-
-                  <div className="field">
-                    <label className="label" htmlFor="ds-notes">Notes</label>
-                    <textarea id="ds-notes" className="textarea" placeholder="Payment terms or delivery notes" />
-                  </div>
                 </div>
 
-                <hr className="divider" />
-
-                <div className="ds-row" style={{ gap: 'var(--space-6)' }}>
-                  <label className="check-row">
-                    <input
-                      type="checkbox"
-                      className="checkbox"
-                      checked={includeDrafts}
-                      onChange={(e) => setIncludeDrafts(e.target.checked)}
-                    />
-                    Include draft invoices
-                  </label>
-
-                  <label className="check-row">
-                    <input
-                      type="checkbox"
-                      className="switch"
-                      checked={vatEnabled}
-                      onChange={(e) => setVatEnabled(e.target.checked)}
-                    />
-                    Apply UK VAT automatically
-                  </label>
+                <div className="ds-banner ds-banner--error" role="alert">
+                  Inline error example: Quantity exceeds available unreserved stock.
                 </div>
               </div>
             </div>
           </section>
 
-          {/* 5. Badges, Chips & Alerts */}
-          <section className="ds-section" id="feedback">
+          {/* 5. Minimal ERP Components */}
+          <section id="erp" className="ds-section" aria-labelledby="ds-erp-title">
             <div className="ds-section__head">
-              <h2 className="ds-section__title">Badges, Chips &amp; Callouts</h2>
-              <p className="bento-meta">Always pair status color with text labels for accessibility.</p>
+              <span className="ds-eyebrow">05 · ERP Patterns</span>
+              <h2 id="ds-erp-title" className="ds-section__title">
+                KPI Tiles, Pills &amp; Order List
+              </h2>
+              <p className="ds-section__sub">
+                White cards and charcoal text for daily work—pastels stay subtle on
+                accents, status pills, and bars. Search and filter above sync live with
+                the list below.
+              </p>
             </div>
 
-            <div className="ds-stack">
-              <div className="card ds-row">
-                <span className="badge badge-neutral">Draft</span>
-                <span className="badge badge-purple">Keshu AI</span>
-                <span className="badge badge-success"><span className="badge-dot" aria-hidden="true" />Paid</span>
-                <span className="badge badge-warning"><span className="badge-dot" aria-hidden="true" />Pending</span>
-                <span className="badge badge-danger"><span className="badge-dot" aria-hidden="true" />Overdue</span>
+            <div className="ds-kpi-grid">
+              <article className="ds-kpi">
+                <div className="ds-kpi__top">
+                  <span className="ds-kpi__label">Active SKUs</span>
+                  <span className="ds-pill ds-pill--butter">Catalogue</span>
+                </div>
+                <span className="ds-kpi__value ds-num">148</span>
+                <span className="ds-kpi__meta">12 updated this week</span>
+              </article>
+
+              <article className="ds-kpi">
+                <div className="ds-kpi__top">
+                  <span className="ds-kpi__label">Open Orders</span>
+                  <span className="ds-pill ds-pill--lavender">Sales</span>
+                </div>
+                <span className="ds-kpi__value ds-num">19</span>
+                <span className="ds-kpi__meta">6 awaiting dispatch</span>
+              </article>
+
+              <article className="ds-kpi">
+                <div className="ds-kpi__top">
+                  <span className="ds-kpi__label">Low Stock Lines</span>
+                  <span className="ds-pill ds-pill--slate">Inventory</span>
+                </div>
+                <span className="ds-kpi__value ds-num">5</span>
+                <div className="ds-meter" aria-hidden="true">
+                  <span className="ds-meter__seg--hand" />
+                  <span className="ds-meter__seg--reserved" />
+                  <span className="ds-meter__seg--low" />
+                </div>
+                <div className="ds-meter-legend">
+                  <span>
+                    <i style={{ backgroundColor: '#5B9A82' }} />
+                    On hand 58%
+                  </span>
+                  <span>
+                    <i style={{ backgroundColor: '#6C5B8E' }} />
+                    Reserved 28%
+                  </span>
+                  <span>
+                    <i style={{ backgroundColor: '#D8A83A' }} />
+                    Low 14%
+                  </span>
+                </div>
+              </article>
+            </div>
+
+            <div className="ds-panel ds-table-card">
+              <div className="ds-filter-bar" role="tablist" aria-label="Filter by stage">
+                {STATUS_FILTERS.map((stage) => {
+                  const active = statusFilter === stage;
+                  return (
+                    <button
+                      key={stage}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      className={\`ds-chip\${active ? ' ds-chip--active' : ''}\`}
+                      onClick={() => setStatusFilter(stage)}
+                    >
+                      {stage}
+                    </button>
+                  );
+                })}
               </div>
 
-              <div className="ds-stack">
-                <div className="callout callout--purple">
-                  <strong>Scoped draft ready</strong>
-                  <span>Keshu prepared a draft within your role permissions. Nothing posts until confirmed.</span>
+              {filteredOrders.length === 0 ? (
+                <div className="ds-empty">No matching orders for “{search}”.</div>
+              ) : (
+                <div className="ds-table-wrap">
+                  <table className="ds-table">
+                    <thead>
+                      <tr>
+                        <th>Order</th>
+                        <th>SKU</th>
+                        <th>Item</th>
+                        <th className="ds-align-right">Cases</th>
+                        <th className="ds-align-right">Value</th>
+                        <th>Stage</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {filteredOrders.map((row) => (
+                        <tr key={row.id}>
+                          <td className="ds-cell-strong ds-num" data-label="Order">
+                            {row.id}
+                          </td>
+                          <td className="ds-num" data-label="SKU">
+                            {row.sku}
+                          </td>
+                          <td data-label="Item">{row.product}</td>
+                          <td className="ds-align-right ds-num" data-label="Cases">
+                            {row.cases}
+                          </td>
+                          <td className="ds-align-right ds-num" data-label="Value">
+                            {row.value}
+                          </td>
+                          <td data-label="Stage">
+                            <span className={\`ds-pill \${STATUS_CLASS[row.status]}\`}>
+                              {row.status}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
-                <div className="callout callout--warning">
-                  <strong>VAT check needed</strong>
-                  <span>Confirm whether this customer qualifies for zero-rated items before finalizing.</span>
-                </div>
-                <div className="callout callout--danger">
-                  <strong>Action restricted</strong>
-                  <span>Your current role cannot delete posted financial records.</span>
-                </div>
-              </div>
+              )}
             </div>
           </section>
 
-          {/* 6. Data Table */}
-          <section className="ds-section" id="table">
+          {/* 6. Keshu AI Approval Pattern */}
+          <section id="keshu" className="ds-section" aria-labelledby="ds-keshu-title">
             <div className="ds-section__head">
-              <h2 className="ds-section__title">ERP Data Table</h2>
-              <p className="bento-meta">Hairline rows, right-aligned tabular figures, and horizontal scroll on narrow screens.</p>
+              <span className="ds-eyebrow">06 · Keshu AI</span>
+              <h2 id="ds-keshu-title" className="ds-section__title">
+                Role-Scoped CRUD &amp; Approval Card
+              </h2>
+              <p className="ds-section__sub">
+                Reads return immediately within the user’s role. Every create, update,
+                and delete pauses on a diff card until approved.
+              </p>
             </div>
 
-            <div className="table-wrap">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Reference</th>
-                    <th>Customer</th>
-                    <th>Date</th>
-                    <th className="num">VAT</th>
-                    <th className="num">Total</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {SAMPLE_INVOICES.map((row) => (
-                    <tr key={row.id}>
-                      <td className="mono">{row.id}</td>
-                      <td>{row.customer}</td>
-                      <td className="text-secondary">{row.date}</td>
-                      <td className="num">{row.vat}</td>
-                      <td className="num" style={{ fontWeight: 600 }}>{row.total}</td>
-                      <td>
-                        <span className={`badge ${row.badge}`}>
-                          <span className="badge-dot" aria-hidden="true" />
-                          {row.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* 7. Bento KPI Cards, Radii & Keshu Approval Stub */}
-          <section className="ds-section" id="bento">
-            <div className="ds-section__head">
-              <h2 className="ds-section__title">Bento Cards, Radii &amp; Keshu Action Card</h2>
-              <p className="bento-meta">Consistent surface hierarchy for dashboards and approval prompts.</p>
-            </div>
-
-            <div className="ds-stack">
-              <div className="bento-grid bento-kpi">
-                <article className="bento-tile bento-tile--compact">
-                  <span className="bento-eyebrow">White Surface</span>
-                  <div className="bento-metric">£18,420</div>
-                  <p className="bento-meta">Default KPI tile</p>
-                </article>
-                <article className="bento-tile bento-tile--compact bento-tile--snow">
-                  <span className="bento-eyebrow">Snow Surface</span>
-                  <div className="bento-metric">14</div>
-                  <p className="bento-meta">Secondary recessed tile</p>
-                </article>
-                <article className="bento-tile bento-tile--compact bento-tile--contrast">
-                  <span className="bento-eyebrow">Dark Purple</span>
-                  <div className="bento-metric">£3,684</div>
-                  <p className="bento-meta">Primary highlight tile</p>
-                </article>
-                <article className="bento-tile bento-tile--compact bento-tile--charcoal">
-                  <span className="bento-eyebrow">Charcoal</span>
-                  <div className="bento-metric">£0.00</div>
-                  <p className="bento-meta">Neutral contrast tile</p>
-                </article>
-              </div>
-
-              <div className="ds-radius-grid">
-                <div className="ds-radius-sample" style={{ borderRadius: 'var(--radius-sm)' }}>
-                  <span className="mono">--radius-sm</span>
-                  <span className="text-muted">4px · Badges</span>
-                </div>
-                <div className="ds-radius-sample" style={{ borderRadius: 'var(--radius-md)' }}>
-                  <span className="mono">--radius-md</span>
-                  <span className="text-muted">8px · Inputs / Buttons</span>
-                </div>
-                <div className="ds-radius-sample" style={{ borderRadius: 'var(--radius-lg)' }}>
-                  <span className="mono">--radius-lg</span>
-                  <span className="text-muted">12px · Bento / Cards</span>
-                </div>
-                <div className="ds-radius-sample" style={{ borderRadius: 'var(--radius-pill)' }}>
-                  <span className="mono">--radius-pill</span>
-                  <span className="text-muted">9999px · Switches</span>
-                </div>
-              </div>
-
-              <div className="ds-keshu-card">
-                <div className="ds-row" style={{ justifyContent: 'space-between' }}>
-                  <span className="badge badge-purple">Keshu AI · Approval Preview</span>
-                  <span className="mono text-muted" style={{ fontSize: 'var(--text-xs)' }}>Draft only</span>
-                </div>
-                <p style={{ fontSize: 'var(--text-sm)', color: 'var(--fg-secondary)' }}>
-                  Create draft invoice for <strong style={{ color: 'var(--fg-primary)' }}>Avon Kitchen Supply</strong> totaling{' '}
-                  <strong className="tabular-nums" style={{ color: 'var(--fg-primary)' }}>£571.20</strong> (includes 20% VAT).
+            <div className="ds-keshu-wrap">
+              <div className="ds-panel ds-stack">
+                <span className="ds-pill ds-pill--slate">Read · Instant</span>
+                <p className="ds-type-body">
+                  “How many unreserved cases of SKU-402 are left?”
                 </p>
-                <div className="ds-row">
-                  <button type="button" className="btn btn-primary btn-sm">Confirm Draft</button>
-                  <button type="button" className="btn btn-secondary btn-sm">Edit</button>
-                  <button type="button" className="btn btn-ghost btn-sm">Cancel</button>
+                <div className="ds-read-reply ds-num">
+                  <strong>64 cases free</strong> (96 on hand · 32 reserved on open
+                  orders)
+                </div>
+
+                <div className="ds-divider" />
+
+                <h3 className="ds-group__title">Preview Write Gate</h3>
+                <div className="ds-chip-row">
+                  <button
+                    type="button"
+                    className={\`ds-chip\${aiMode === 'update' ? ' ds-chip--active' : ''}\`}
+                    onClick={() => {
+                      setAiMode('update');
+                      setAiState('pending');
+                    }}
+                  >
+                    Update Order
+                  </button>
+                  <button
+                    type="button"
+                    className={\`ds-chip\${aiMode === 'delete' ? ' ds-chip--active' : ''}\`}
+                    onClick={() => {
+                      setAiMode('delete');
+                      setAiState('pending');
+                    }}
+                  >
+                    Delete Draft
+                  </button>
                 </div>
               </div>
+
+              <article
+                className="ds-action-card"
+                aria-label="Keshu AI approval card preview"
+              >
+                <div className="ds-action-card__top">
+                  <span
+                    className={\`ds-pill \${
+                      aiState === 'approved'
+                        ? 'ds-pill--sage'
+                        : aiState === 'rejected'
+                          ? 'ds-pill--rose'
+                          : aiMode === 'delete'
+                            ? 'ds-pill--rose'
+                            : 'ds-pill--butter'
+                    }\`}
+                  >
+                    {aiState === 'approved'
+                      ? 'Approved'
+                      : aiState === 'rejected'
+                        ? 'Rejected'
+                        : aiMode === 'delete'
+                          ? 'Delete · Approval Required'
+                          : 'Update · Approval Required'}
+                  </span>
+                  <span className="ds-action-card__scope">Role-scoped</span>
+                </div>
+
+                <h3 className="ds-action-card__title">
+                  {aiMode === 'delete'
+                    ? 'Remove draft order SO-1043'
+                    : 'Update case count on SO-1042'}
+                </h3>
+
+                <dl className="ds-diff-list">
+                  <div className="ds-diff-row">
+                    <dt>Target</dt>
+                    <dd className="ds-num">
+                      {aiMode === 'delete' ? 'SO-1043 · SKU-118' : 'SO-1042 · SKU-402'}
+                    </dd>
+                  </div>
+                  <div className="ds-diff-row">
+                    <dt>{aiMode === 'delete' ? 'Action' : 'Before → After'}</dt>
+                    <dd className="ds-num">
+                      {aiMode === 'delete'
+                        ? 'Permanent delete (Draft only)'
+                        : '20 cases → 24 cases'}
+                    </dd>
+                  </div>
+                  <div className="ds-diff-row">
+                    <dt>Stock Impact</dt>
+                    <dd className="ds-num">
+                      {aiMode === 'delete' ? 'No reservation change' : '+4 reserved'}
+                    </dd>
+                  </div>
+                </dl>
+
+                <div className="ds-action-card__footer" role="status">
+                  {aiState === 'pending' ? (
+                    <>
+                      <button
+                        type="button"
+                        className={\`ds-btn \${
+                          aiMode === 'delete' ? 'ds-btn--danger' : 'ds-btn--primary'
+                        }\`}
+                        onClick={() => setAiState('approved')}
+                      >
+                        {aiMode === 'delete' ? 'Approve Delete' : 'Approve Update'}
+                      </button>
+                      <button
+                        type="button"
+                        className="ds-btn ds-btn--secondary"
+                        onClick={() => setAiState('rejected')}
+                      >
+                        Reject
+                      </button>
+                    </>
+                  ) : (
+                    <>
+                      <span className="ds-action-status">
+                        {aiState === 'approved'
+                          ? 'Preview confirmed — ready to commit.'
+                          : 'Cancelled — record left unchanged.'}
+                      </span>
+                      <button
+                        type="button"
+                        className="ds-btn ds-btn--ghost ds-btn--sm"
+                        onClick={() => setAiState('pending')}
+                      >
+                        Reset
+                      </button>
+                    </>
+                  )}
+                </div>
+              </article>
             </div>
           </section>
         </div>
-      </main>
-
-      <MinimalFooter />
-    </div>
+      </div>
+    </SiteChrome>
   );
 }
