@@ -14,5 +14,16 @@
       { "id": "crm", "label": "Customers", "tag": "CRM" },
       { "id": "vat", "label": "VAT Ledger", "tag": "UK" }
     ]
+  },
+  "welcomePage": {
+    "titleLine1": "Welcome,",
+    "titleLine2": "Arjun",
+    "subtitle": "Invite link opened for your workspace.",
+    "cta": "Continue",
+    "invite": {
+      "member": "Arjun Nair",
+      "workspace": "Punyalan",
+      "role": "Operations (Sample)"
+    }
   }
 }
