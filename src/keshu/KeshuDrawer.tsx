@@ -1,0 +1,1 @@
+export function KeshuDrawer(){return <aside aria-label="Keshu assistant"><p className="eyebrow">Keshu</p><p>Assistant panel scaffold — tools and actions will be connected in a later step.</p></aside>}
