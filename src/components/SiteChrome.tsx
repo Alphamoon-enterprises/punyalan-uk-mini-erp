@@ -9,13 +9,6 @@ const NAV_LINKS = [
   { label: 'System', href: '/design-system' },
 ];
 
-const FOOTER_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Welcome', href: '/welcome' },
-  { label: 'Sign In', href: '/login' },
-  { label: 'System', href: '/design-system' },
-];
-
 export interface SiteChromeProps {
   onNavigate?: (path: string) => void;
   onInstallClick?: () => void;
@@ -48,7 +41,7 @@ export const SiteHeader: React.FC<SiteChromeProps> = ({
               alt="Punyalan"
               className="pnl-brand-img"
               width={112}
-              height={28}
+              height={26}
               onError={() => setLogoOk(false)}
             />
           ) : (
@@ -130,29 +123,43 @@ export const SiteFooter: React.FC<{ onNavigate?: (path: string) => void }> = ({
   return (
     <footer className="pnl-ftr">
       <div className="pnl-wrap">
-        <div className="pnl-ftr-top">
-          {logoOk && logoUrl ? (
-            <img
-              src={logoUrl}
-              alt="Punyalan"
-              className="pnl-brand-img"
-              width={112}
-              height={28}
-              onError={() => setLogoOk(false)}
-            />
-          ) : (
-            <span style={{ color: '#ffffff', fontWeight: 700, fontSize: 15 }}>
-              Punyalan
-            </span>
-          )}
-          <div className="pnl-ftr-links">
-            {FOOTER_LINKS.map((item) => (
-              <a key={item.label} href={item.href} onClick={(e) => go(e, item.href)}>
-                {item.label}
-              </a>
-            ))}
+        <div className="pnl-ftr-grid">
+          <div className="pnl-ftr-col">
+            {logoOk && logoUrl ? (
+              <img
+                src={logoUrl}
+                alt="Punyalan"
+                className="pnl-brand-img"
+                width={112}
+                height={26}
+                onError={() => setLogoOk(false)}
+              />
+            ) : (
+              <strong style={{ fontSize: 15 }}>Punyalan</strong>
+            )}
+            <span>Mobile-first Bento workspace.</span>
+          </div>
+
+          <div className="pnl-ftr-col">
+            <strong>Pages</strong>
+            <a href="/" onClick={(e) => go(e, '/')}>Home</a>
+            <a href="/welcome" onClick={(e) => go(e, '/welcome')}>Welcome</a>
+            <a href="/design-system" onClick={(e) => go(e, '/design-system')}>System</a>
+          </div>
+
+          <div className="pnl-ftr-col">
+            <strong>Access</strong>
+            <a href="/login" onClick={(e) => go(e, '/login')}>Sign In</a>
+            <a href="/welcome" onClick={(e) => go(e, '/welcome')}>Invite Link</a>
+          </div>
+
+          <div className="pnl-ftr-col">
+            <strong>Build</strong>
+            <span>PWA Preview</span>
+            <span>GBP · VAT</span>
           </div>
         </div>
+
         <div className="pnl-ftr-base">
           <span>Prototype · Synthetic data</span>
           <span>© 2027 Punyalan</span>
