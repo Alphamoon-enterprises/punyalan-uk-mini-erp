@@ -44,7 +44,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             <p className="pnl-hero-sub">{landingPage.subtitle}</p>
             <button
               type="button"
-              className="pnl-pill-btn"
+              className="pnl-pill-btn is-light"
               onClick={() => onNavigate?.('/login')}
             >
               <span>{landingPage.cta}</span>
@@ -54,43 +54,84 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
         </div>
       </section>
 
-      <main id="modules" className="pnl-wrap pnl-body">
-        <div className="pnl-bento-top">
-          <div className="pnl-card">
-            <span className="pnl-pill">Bento Workspace</span>
-            <h2 style={{ margin: '12px 0 6px', fontSize: 22 }}>
-              One shell for daily dispatch.
-            </h2>
-            <p style={{ margin: 0, color: 'var(--pnl-muted)', fontSize: 14.5 }}>
-              Mobile-first cards for orders, stock movement, and balances.
-            </p>
+      <main className="pnl-surface">
+        <div className="pnl-wrap" style={{ display: 'grid', gap: 28 }}>
+          <div className="pnl-bento-3">
+            <ul className="pnl-index-list">
+              <li className="is-active">Sales Orders</li>
+              <li>Dispatch Queue</li>
+              <li>Stock &amp; SKU</li>
+              <li>VAT Ledger</li>
+              <li>Customers</li>
+              <li>Suppliers</li>
+            </ul>
+
+            <div className="pnl-mid-col">
+              <h2>Bento Dispatch</h2>
+              <p>Orders, stock movement, and balances in one clean pass.</p>
+              <a
+                href="/login"
+                className="pnl-pill-btn"
+                style={{ width: 'fit-content' }}
+                onClick={(e) => go(e, '/login')}
+              >
+                <span>Open App</span>
+                <ArrowUpRight size={14} />
+              </a>
+            </div>
+
+            <div className="pnl-feature-dark">
+              {heroImgOk && media.heroImageUrl && (
+                <img
+                  src={media.heroImageUrl}
+                  alt=""
+                  onError={() => setHeroImgOk(false)}
+                />
+              )}
+              <div className="pnl-feature-content">
+                <h3 style={{ margin: '0 0 6px', fontSize: 22 }}>
+                  Invite your team in seconds.
+                </h3>
+                <p style={{ margin: '0 0 14px', fontSize: 13.5, opacity: 0.82 }}>
+                  Role-scoped onboarding links for warehouse and accounts.
+                </p>
+                <a
+                  href="/welcome"
+                  className="pnl-pill-btn is-light"
+                  style={{ width: 'fit-content' }}
+                  onClick={(e) => go(e, '/welcome')}
+                >
+                  <span>Welcome Flow</span>
+                  <ArrowUpRight size={14} />
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div className="pnl-card-dark">
-            <span className="pnl-pill is-dark">Invite Flow</span>
-            <div style={{ fontSize: 19, fontWeight: 700 }}>
-              New recruit onboarding
+          <section id="modules">
+            <div className="pnl-row-head">
+              <h2>Core Modules</h2>
+              <a
+                href="/design-system"
+                className="pnl-pill-btn"
+                onClick={(e) => go(e, '/design-system')}
+              >
+                <span>System</span>
+              </a>
             </div>
-            <a
-              href="/welcome"
-              className="pnl-pill-btn"
-              style={{ width: 'fit-content', textDecoration: 'none' }}
-              onClick={(e) => go(e, '/welcome')}
-            >
-              <span>Open Welcome</span>
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
-        </div>
 
-        <div className="pnl-bento-tiles">
-          {landingPage.tiles.map((tile) => (
-            <div key={tile.id} className="pnl-tile">
-              <div className="pnl-tile-thumb" />
-              <strong>{tile.label}</strong>
-              <span>{tile.tag}</span>
+            <div className="pnl-bento-tiles">
+              {landingPage.tiles.map((tile, idx) => (
+                <div key={tile.id} className="pnl-tile">
+                  <div className="pnl-tile-thumb">
+                    <span className="pnl-tile-code">0{idx + 1}</span>
+                  </div>
+                  <strong>{tile.label}</strong>
+                  <span>{tile.tag}</span>
+                </div>
+              ))}
             </div>
-          ))}
+          </section>
         </div>
       </main>
 
