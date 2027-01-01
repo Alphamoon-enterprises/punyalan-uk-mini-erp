@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ArrowLeft, Bot, Check, ClipboardList, Copy, Fingerprint, LayoutDashboard, Receipt, Search, ShieldCheck, Sparkles, Truck, Users } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import './Pages.css';
+import './DesignSystemPage.css';
 
 export interface DesignSystemPageProps {
   onNavigate: (route: '/' | '/login' | '/welcome' | '/app' | '/design-system') => void;
