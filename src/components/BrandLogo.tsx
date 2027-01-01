@@ -1,0 +1,1 @@
+export function BrandLogo(){return <a href="/" aria-label="Punyalan home" className="brand-logo"><img src="/assets/brand/punyalan-mark.svg" alt="" width="38" height="38"/><strong>PUNYALAN</strong></a>}
