@@ -70,11 +70,7 @@ export function App() {
 
   if (route === '/404') {
     return (
-      <NotFoundPage
-        locale={locale}
-        onToggleLocale={toggleLocale}
-        onNavigate={navigate}
-      />
+      <NotFoundPage onNavigate={navigate} />
     );
   }
 
