@@ -80,11 +80,9 @@ export function App() {
 
   return (
     <LoginPage
-      locale={locale}
-      onToggleLocale={toggleLocale}
       onNavigate={navigate}
-      onGoogleContinue={(rememberMe) => {
-        console.log('Continue with Google', { rememberMe });
+      onGoogleContinue={() => {
+        console.log('Continue with Google');
         navigate('/app');
       }}
       onBiometricSignIn={() => {
