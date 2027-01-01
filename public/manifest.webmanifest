@@ -1,0 +1,11 @@
+{
+  "name": "Punyalan UK Mini ERP",
+  "short_name": "Punyalan ERP",
+  "description": "Mobile-first business operations workspace for Punyalan UK.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#faf9fc",
+  "theme_color": "#4a3580",
+  "icons": []
+}
