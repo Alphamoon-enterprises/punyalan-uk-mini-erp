@@ -1,12 +1,23 @@
 :root {
-  --pm-cream:#f8f4ec; --pm-cream-deep:#efe8da; --pm-surface:#fff;
-  --pm-charcoal:#1c1b1f; --pm-charcoal-soft:#2e2c33; --pm-ink:#1c1b1f;
-  --pm-muted:#5d5866; --pm-border:rgba(28,27,31,.14);
-  --pm-gold:#b8862d; --pm-gold-bright:#d4a349; --pm-gold-hover:#976b1e;
-  --pm-gold-soft:rgba(184,134,45,.14); --pm-ok-bg:#e7f3ec; --pm-ok-fg:#1b5e38;
-  --pm-radius-sm:10px; --pm-radius-md:14px; --pm-radius-lg:22px; --pm-radius-pill:999px;
-  --pm-shadow:0 12px 32px rgba(28,27,31,.08);
-  --pm-font-sans:'Inter',system-ui,-apple-system,sans-serif;
+  /* Dark Purple, Charcoal & White */
+  --pm-cream: #ffffff;
+  --pm-cream-deep: #f3f1f7;
+  --pm-surface: #ffffff;
+  --pm-charcoal: #1b1822;
+  --pm-charcoal-soft: #23202a;
+  --pm-ink: #1b1822;
+  --pm-muted: #5c5768;
+  --pm-border: rgba(35, 32, 42, 0.16);
+
+  --pm-gold: #4a3580;
+  --pm-gold-bright: #6347ad;
+  --pm-gold-hover: #382664;
+  --pm-gold-soft: rgba(74, 53, 128, 0.12);
+
+  --pm-ok-bg: #ece7f6;
+  --pm-ok-fg: #382664;
+
+  --pm-shadow: 0 12px 32px rgba(27, 24, 34, 0.08);
 }
 .pm-landing,.pm-onboard { color:var(--pm-ink); font-family:var(--pm-font-sans); }
 .pm-landing *, .pm-onboard * { box-sizing:border-box; }
