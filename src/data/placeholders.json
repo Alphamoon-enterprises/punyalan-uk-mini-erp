@@ -1,0 +1,70 @@
+{
+  "landingPage": {
+    "heroBadge": "UI Prototype · Sample Data",
+    "heroTitle": "Run UK ops without spreadsheet noise.",
+    "heroSubtitle": "A mobile-first Bento workspace built for orders, stock visibility, and calm daily dispatch.",
+    "slides": [
+      {
+        "id": "sales",
+        "title": "Sales & Dispatch",
+        "meta": "Sample · SO-1042",
+        "summary": "20% & 5% UK VAT drafts with clean status pills."
+      },
+      {
+        "id": "stock",
+        "title": "Catalogue & Stock",
+        "meta": "Sample · 14 low stock",
+        "summary": "Product records separated from warehouse movements."
+      },
+      {
+        "id": "crm",
+        "title": "Customers & Vendors",
+        "meta": "Sample · GBP (£)",
+        "summary": "Postcodes, terms, and balances in one view."
+      }
+    ],
+    "spotlight": {
+      "eyebrow": "CORE WORKSPACE",
+      "headline": "Built to fill the day with clarity, not menus.",
+      "slogan": "Less clicking. Faster dispatch. Clearer cash.",
+      "supportText": "Every screen keeps the most urgent action front and centre on both phone and desktop."
+    },
+    "capabilities": [
+      {
+        "id": "pillar-1",
+        "badge": "Pillar 01",
+        "title": "Sales, Catalogue & Stock Control",
+        "description": "Draft orders with UK VAT bands, track fulfilment stages, and keep catalogue definitions separate from stock movements.",
+        "points": [
+          "Filterable order queues & status badges",
+          "SKU & reorder threshold alerts",
+          "Purchase order to goods-received flow"
+        ]
+      },
+      {
+        "id": "pillar-2",
+        "badge": "Pillar 02",
+        "title": "Accounts, Team & Keshu AI Readiness",
+        "description": "Review receivables, payables, and VAT summaries alongside role-based settings and admin-gated assistant rules.",
+        "points": [
+          "Customer & vendor balance snapshots",
+          "5-item mobile bottom nav + More drawer",
+          "Installable PWA shell"
+        ]
+      }
+    ]
+  },
+  "welcomePage": {
+    "badge": "Invited via WhatsApp / Email · Shortlink",
+    "headline": "Welcome to the team, Arjun.",
+    "slogan": "Your UK operations workspace is ready to review.",
+    "supportText": "An admin invited you to join Punyalan UK Mini ERP. Check your invite details below before continuing to sign in.",
+    "invite": {
+      "name": "Arjun Nair",
+      "email": "arjun.nair@example.invalid",
+      "workspace": "Punyalan Foods UK Ltd",
+      "role": "Operations Coordinator (Sample)",
+      "expires": "Expires in 6 days (Demo)"
+    }
+  }
+}
