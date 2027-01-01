@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { SiteFooter, SiteHeader } from '../components/SiteChrome';
 import placeholders from '../data/placeholders.json';
-import './PublicPages.css';
 
 export interface LandingPageProps {
   onNavigate?: (path: string) => void;
@@ -55,24 +54,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
       </section>
 
       <main className="pnl-surface">
-        <div className="pnl-wrap" style={{ display: 'grid', gap: 28 }}>
+        <div className="pnl-wrap pnl-surface-stack">
           <div className="pnl-bento-3">
             <ul className="pnl-index-list">
-              <li className="is-active">Sales Orders</li>
-              <li>Dispatch Queue</li>
-              <li>Stock &amp; SKU</li>
-              <li>VAT Ledger</li>
-              <li>Customers</li>
-              <li>Suppliers</li>
+              {landingPage.indexItems.map((item, idx) => (
+                <li key={item} className={idx === 0 ? 'is-active' : undefined}>
+                  {item}
+                </li>
+              ))}
             </ul>
 
             <div className="pnl-mid-col">
-              <h2>Bento Dispatch</h2>
-              <p>Orders, stock movement, and balances in one clean pass.</p>
+              <h2 className="pnl-mid-title">Daily Dispatch</h2>
+              <p className="pnl-mid-copy">
+                Orders, stock movement, and balances in one pass.
+              </p>
               <a
                 href="/login"
                 className="pnl-pill-btn"
-                style={{ width: 'fit-content' }}
                 onClick={(e) => go(e, '/login')}
               >
                 <span>Open App</span>
@@ -89,19 +88,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
                 />
               )}
               <div className="pnl-feature-content">
-                <h3 style={{ margin: '0 0 6px', fontSize: 22 }}>
-                  Invite your team in seconds.
-                </h3>
-                <p style={{ margin: '0 0 14px', fontSize: 13.5, opacity: 0.82 }}>
-                  Role-scoped onboarding links for warehouse and accounts.
+                <h3 className="pnl-feature-title">Team Onboarding</h3>
+                <p className="pnl-feature-copy">
+                  Role-scoped links for warehouse and accounts.
                 </p>
                 <a
                   href="/welcome"
                   className="pnl-pill-btn is-light"
-                  style={{ width: 'fit-content' }}
                   onClick={(e) => go(e, '/welcome')}
                 >
-                  <span>Welcome Flow</span>
+                  <span>Welcome</span>
                   <ArrowUpRight size={14} />
                 </a>
               </div>
@@ -110,7 +106,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
 
           <section id="modules">
             <div className="pnl-row-head">
-              <h2>Core Modules</h2>
+              <h2>Modules</h2>
               <a
                 href="/design-system"
                 className="pnl-pill-btn"
@@ -123,7 +119,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate }) => {
             <div className="pnl-bento-tiles">
               {landingPage.tiles.map((tile, idx) => (
                 <div key={tile.id} className="pnl-tile">
-                  <div className="pnl-tile-thumb">
+                  <div className="pnl-tile-thumb" data-tone={idx % 4}>
                     <span className="pnl-tile-code">0{idx + 1}</span>
                   </div>
                   <strong>{tile.label}</strong>
