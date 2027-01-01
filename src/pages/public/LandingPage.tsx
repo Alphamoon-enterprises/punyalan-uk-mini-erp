@@ -5,7 +5,7 @@ import './PublicPages.css';
 export function LandingPage() {
   return (
     <SiteChrome>
-      {/* Section 1: Signature Cargo Cutout Hero + Vibrant Side Tiles */}
+      {/* Hero */}
       <section className="landing-hero" aria-label="Introduction">
         <div className="container">
           <div className="bento-grid bento-hero">
@@ -22,7 +22,7 @@ export function LandingPage() {
               <div className="hero-cutout__content">
                 <span className="hero-cutout__badge">
                   <span className="hero-live-dot" aria-hidden="true" />
-                  Punyalan Ltd · Internal UK Workspace
+                  Punyalan Ltd · UK
                 </span>
 
                 <h1 className="hero-cutout__title">
@@ -32,16 +32,9 @@ export function LandingPage() {
                 </h1>
 
                 <p className="hero-cutout__lead">
-                  Product catalogues, sales orders, live inventory, and Keshu AI—one fast
-                  internal workspace built for Punyalan Ltd&apos;s UK operations team.
+                  Catalogues, sales orders, live inventory, and Keshu AI—for our internal
+                  team.
                 </p>
-
-                <div className="hero-cutout__tags" aria-label="Workspace highlights">
-                  <span className="hero-tag">Internal Only</span>
-                  <span className="hero-tag">UK · GBP</span>
-                  <span className="hero-tag">CRUD on Approval</span>
-                  <span className="hero-tag">Installable PWA</span>
-                </div>
               </div>
 
               <div className="hero-cutout__notch">
@@ -64,10 +57,8 @@ export function LandingPage() {
               </svg>
               <span className="bento-eyebrow">Trade Flow</span>
               <div className="hero-side__body">
-                <div className="hero-side__value">Browse → Book → Dispatch</div>
-                <p className="bento-meta" style={{ marginTop: '6px' }}>
-                  One clean trail from catalogue to pallet.
-                </p>
+                <div className="hero-side__value">Browse → Dispatch</div>
+                <p className="bento-meta">Internal UK · GBP</p>
               </div>
             </article>
 
@@ -101,34 +92,27 @@ export function LandingPage() {
               </svg>
               <span className="bento-eyebrow">Keshu AI</span>
               <div className="hero-side__body">
-                <div className="hero-side__value">Read. Draft. Confirm.</div>
-                <span className="hero-side__pill">
-                  <span className="hero-live-dot" aria-hidden="true" />
-                  Full CRUD on approval
-                </span>
+                <div className="hero-side__value">CRUD on approval.</div>
+                <p className="bento-meta">Role-scoped assistant.</p>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Asymmetric Capabilities Showcase */}
+      {/* Single Section: Core Capabilities */}
       <section className="landing-features" aria-labelledby="capabilities-heading">
         <div className="container">
           <div className="landing-section-head">
-            <span className="landing-section-eyebrow">What&apos;s inside</span>
+            <span className="landing-section-eyebrow">Workspace</span>
             <h2 id="capabilities-heading" className="landing-section-title">
-              Four essentials. Nothing cluttering the way.
+              Four tools. One flow.
             </h2>
-            <p className="landing-section-sub">
-              Built exclusively for our internal team around catalogues, sales orders,
-              live stock, and an assistant that stays inside your role.
-            </p>
           </div>
 
-          <div className="bento-grid bento-features">
-            {/* Row 1 Left: Product Catalogues */}
-            <article className="showcase-card showcase-card--catalogues bento-span-4 bento-mobile-full">
+          <div className="features-bento">
+            {/* Row 1: 4 + 8 */}
+            <article className="showcase-card showcase-card--catalogues features-bento__narrow">
               <svg
                 className="showcase-art showcase-art--catalogues"
                 viewBox="0 0 220 220"
@@ -154,52 +138,23 @@ export function LandingPage() {
                   rx="18"
                   transform="rotate(-4 48 62)"
                   fill="#EDE9FE"
-                  fillOpacity="0.65"
+                  fillOpacity="0.6"
                   stroke="#7C3AED"
-                  strokeOpacity="0.34"
+                  strokeOpacity="0.32"
                   strokeWidth="2"
-                />
-                <line
-                  x1="68"
-                  y1="100"
-                  x2="132"
-                  y2="96"
-                  stroke="#6D28D9"
-                  strokeOpacity="0.3"
-                  strokeWidth="6"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1="70"
-                  y1="120"
-                  x2="116"
-                  y2="117"
-                  stroke="#6366F1"
-                  strokeOpacity="0.24"
-                  strokeWidth="5"
-                  strokeLinecap="round"
                 />
               </svg>
 
               <div className="showcase-card__content">
-                <span className="showcase-card__badge">01 · Catalogues</span>
-                <h3 className="showcase-card__title">Every SKU, ready to quote.</h3>
+                <span className="showcase-card__badge">Catalogues</span>
+                <h3 className="showcase-card__title">Product Catalogues</h3>
                 <p className="showcase-card__desc">
-                  Specs, pack sizes, variants, and trade pricing in one searchable
-                  library—quick to pull up on mobile or reference on calls.
+                  SKUs, variants, and pack sizes—ready to search.
                 </p>
-              </div>
-
-              <div className="showcase-card__footer">
-                <div className="mini-chips">
-                  <span className="mini-chip">Pack sizes &amp; variants</span>
-                  <span className="mini-chip">Fast SKU search</span>
-                </div>
               </div>
             </article>
 
-            {/* Row 1 Right: Keshu AI Flagship Card */}
-            <article className="showcase-card showcase-card--ai bento-span-8 bento-mobile-full">
+            <article className="showcase-card showcase-card--ai features-bento__wide">
               <svg
                 className="showcase-art showcase-art--ai"
                 viewBox="0 0 300 300"
@@ -244,43 +199,36 @@ export function LandingPage() {
               <div className="showcase-card__content showcase-card__content--wide">
                 <span className="showcase-card__badge">
                   <svg
-                    width="12"
-                    height="12"
+                    width="11"
+                    height="11"
                     viewBox="0 0 24 24"
                     fill="currentColor"
                     aria-hidden="true"
                   >
                     <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
                   </svg>
-                  02 · AI Copilot
+                  Keshu AI
                 </span>
-                <h3 className="showcase-card__title">Keshu AI Assistant</h3>
+                <h3 className="showcase-card__title">Role-scoped AI, full CRUD.</h3>
                 <p className="showcase-card__desc">
-                  Ask in plain English to read live stock, create catalogue entries,
-                  update sales orders, or remove outdated records. Strictly scoped to
-                  your role—every create, update, and delete waits for your approval.
+                  Read live data straight away. Every create, update, or delete waits for
+                  your approval.
                 </p>
               </div>
 
               <div className="showcase-card__footer">
                 <div className="ai-cap-pills">
-                  <span className="ai-cap-pill">Create records</span>
-                  <span className="ai-cap-pill">Read live data</span>
-                  <span className="ai-cap-pill">Update orders</span>
-                  <span className="ai-cap-pill">Approved deletes</span>
-                </div>
-
-                <div className="ai-prompt-preview" aria-label="Example Keshu AI prompt">
-                  <span className="ai-prompt-preview__text">
-                    “Update SO-1042 to 24 cases &amp; check SKU-402 stock”
-                  </span>
-                  <span className="ai-prompt-preview__gate">Needs Approval</span>
+                  <span className="ai-cap-pill">Create</span>
+                  <span className="ai-cap-pill">Read</span>
+                  <span className="ai-cap-pill">Update</span>
+                  <span className="ai-cap-pill">Delete</span>
+                  <span className="ai-cap-pill ai-cap-pill--gate">Approval-gated</span>
                 </div>
               </div>
             </article>
 
-            {/* Row 2 Left: Sales Orders */}
-            <article className="showcase-card showcase-card--orders bento-span-8 bento-mobile-full">
+            {/* Row 2: 8 + 4 */}
+            <article className="showcase-card showcase-card--orders features-bento__wide">
               <svg
                 className="showcase-art showcase-art--orders"
                 viewBox="0 0 300 300"
@@ -308,20 +256,16 @@ export function LandingPage() {
                   cy="150"
                   r="128"
                   stroke="#8B5CF6"
-                  strokeOpacity="0.11"
+                  strokeOpacity="0.1"
                   strokeWidth="10"
                 />
               </svg>
 
               <div className="showcase-card__content showcase-card__content--wide">
-                <span className="showcase-card__badge">03 · Sales Orders</span>
-                <h3 className="showcase-card__title">
-                  Enquiry to dispatch, without the chase.
-                </h3>
+                <span className="showcase-card__badge">Sales Orders</span>
+                <h3 className="showcase-card__title">Draft to dispatch.</h3>
                 <p className="showcase-card__desc">
-                  Turn calls and messages into clean sales orders in seconds. Follow
-                  every line from draft and sign-off right through pick, pack, and
-                  dispatch.
+                  Track every order line cleanly—no spreadsheet chase.
                 </p>
               </div>
 
@@ -338,8 +282,7 @@ export function LandingPage() {
               </div>
             </article>
 
-            {/* Row 2 Right: Inventory */}
-            <article className="showcase-card showcase-card--inventory bento-span-4 bento-mobile-full">
+            <article className="showcase-card showcase-card--inventory features-bento__narrow">
               <svg
                 className="showcase-art showcase-art--inventory"
                 viewBox="0 0 220 220"
@@ -364,22 +307,13 @@ export function LandingPage() {
                   strokeOpacity="0.24"
                   strokeWidth="2"
                 />
-                <path
-                  d="M79 55L141 89"
-                  stroke="#A78BFA"
-                  strokeOpacity="0.22"
-                  strokeWidth="1.5"
-                />
               </svg>
 
               <div className="showcase-card__content">
-                <span className="showcase-card__badge">04 · Inventory</span>
-                <h3 className="showcase-card__title">
-                  Know what&apos;s free before you promise it.
-                </h3>
+                <span className="showcase-card__badge">Inventory</span>
+                <h3 className="showcase-card__title">Live Inventory</h3>
                 <p className="showcase-card__desc">
-                  Track stock on hand, units reserved on open orders, and lines nearing
-                  reorder—so promises match what&apos;s actually in the warehouse.
+                  On hand, reserved, and low stock at a glance.
                 </p>
               </div>
 
@@ -401,120 +335,12 @@ export function LandingPage() {
                     </span>
                     <span className="legend-item">
                       <span className="legend-dot legend-dot--low" />
-                      Reorder soon
+                      Low
                     </span>
                   </div>
                 </div>
               </div>
             </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 3: Keshu AI Safety Guardrails */}
-      <section className="landing-guardrails" aria-labelledby="guardrails-heading">
-        <div className="container">
-          <div className="landing-section-head">
-            <span className="landing-section-eyebrow">How Keshu AI stays safe</span>
-            <h2 id="guardrails-heading" className="landing-section-title">
-              Helpful by default. Controlled by design.
-            </h2>
-          </div>
-
-          <div className="guardrails-grid">
-            <article className="guardrail-card guardrail-card--tint">
-              <div className="guardrail-icon guardrail-icon--violet" aria-hidden="true">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                </svg>
-              </div>
-              <h3 className="guardrail-title">Role-Scoped Context</h3>
-              <p className="guardrail-copy">
-                Keshu AI reads and acts only on the catalogues, sales orders, and stock
-                records your internal account role permits—nothing outside your lane.
-              </p>
-            </article>
-
-            <article className="guardrail-card">
-              <div className="guardrail-icon guardrail-icon--indigo" aria-hidden="true">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 20h9" />
-                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-                </svg>
-              </div>
-              <h3 className="guardrail-title">Full CRUD, Draft-First</h3>
-              <p className="guardrail-copy">
-                Prepares creates, updates, and deletions across daily records so the team
-                reviews clean drafts instead of retyping from scratch.
-              </p>
-            </article>
-
-            <article className="guardrail-card">
-              <div className="guardrail-icon guardrail-icon--emerald" aria-hidden="true">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                  <polyline points="22 4 12 14.01 9 11.01" />
-                </svg>
-              </div>
-              <h3 className="guardrail-title">Approval Before Action</h3>
-              <p className="guardrail-copy">
-                Reads run straight away; every create, update, or delete pauses on a
-                confirmation card until an authorised team member approves.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 4: Invite-Only Internal Access Banner */}
-      <section className="landing-cta-section" aria-label="Workspace access">
-        <div className="container">
-          <div className="cta-banner">
-            <div className="cta-banner__copy">
-              <span className="cta-banner__eyebrow">Internal Access Only</span>
-              <h2 className="cta-banner__title">Open your Punyalan workspace.</h2>
-              <p className="cta-banner__desc">
-                Authorised Punyalan Ltd team members can sign in to manage catalogues,
-                handle sales orders, check live stock, and run approval-gated actions
-                with Keshu AI from phone or desktop.
-              </p>
-            </div>
-
-            <div className="cta-banner__actions">
-              <a className="hero-cutout__cta" href="#/auth">
-                Sign In <span aria-hidden="true">→</span>
-              </a>
-              <a className="cta-btn-secondary" href="#/design-system">
-                UI Guidelines
-              </a>
-            </div>
           </div>
         </div>
       </section>
