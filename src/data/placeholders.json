@@ -1,28 +1,18 @@
 {
   "media": {
-    "heroImageUrl": "https://images.pexels.com/photos/41151069/pexels-photo-41151069.jpeg",
-    "welcomeImageUrl": "https://images.pexels.com/photos/41151069/pexels-photo-41151069.jpeg"
+    "logoWhiteUrl": "https://www.punyalan.uk/images/logo-white.svg",
+    "heroImageUrl": "https://images.pexels.com/photos/41151069/pexels-photo-41151069.jpeg"
   },
   "landingPage": {
     "titleLine1": "Calm UK",
     "titleLine2": "Operations",
-    "subtitle": "Orders, stock, and VAT in one place.",
+    "subtitle": "Orders, stock, and VAT in one Bento workspace.",
     "cta": "Install PWA",
-    "slides": [
-      { "id": "sales", "title": "Sales Orders", "meta": "VAT · GBP" },
-      { "id": "stock", "title": "Stock Health", "meta": "SKUs · Alerts" },
-      { "id": "crm", "title": "Customers", "meta": "CRM · Ledger" }
+    "tiles": [
+      { "id": "orders", "label": "Sales Orders", "tag": "GBP" },
+      { "id": "stock", "label": "Stock & SKU", "tag": "Live" },
+      { "id": "crm", "label": "Customers", "tag": "CRM" },
+      { "id": "vat", "label": "VAT Ledger", "tag": "UK" }
     ]
-  },
-  "welcomePage": {
-    "titleLine1": "Welcome,",
-    "titleLine2": "Arjun",
-    "subtitle": "Invite link opened for your workspace.",
-    "cta": "Continue",
-    "invite": {
-      "member": "Arjun Nair",
-      "workspace": "Punyalan UK Mini ERP",
-      "role": "Operations (Sample)"
-    }
   }
 }
