@@ -1,0 +1,100 @@
+.pnl-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pnl-tile-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid rgba(35, 32, 42, 0.1);
+  box-shadow: 0 10px 28px rgba(27, 24, 34, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 196px;
+}
+
+/* Soft tinted variant (adapt to your purple/charcoal/white KPI vars) */
+.pnl-tile-card--tinted {
+  border-color: transparent;
+  box-shadow: none;
+  background: var(--pnl-tint-purple, #dcd4f0);
+}
+
+/* Dark callout variant */
+.pnl-tile-card--dark {
+  background: var(--pnl-bg-dark, #1b1822);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+/* Subtle glow/ambient wash using radial-gradient */
+.pnl-tile-card--glow::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 88% 85%,
+    rgba(74, 53, 128, 0.22),
+    transparent 55%
+  );
+  pointer-events: none;
+}
+
+.pnl-tile-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pnl-tile-title {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.pnl-tile-copy {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--pnl-muted, #5c5768);
+}
+
+.pnl-tile-card--dark .pnl-tile-copy {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pnl-tile-footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Bottom-right geometric art anchor */
+.pnl-tile-art {
+  position: absolute;
+  right: -12px;
+  bottom: -14px;
+  width: 124px;
+  height: 92px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  .pnl-bento-grid {
+    grid-template-columns: 1fr;
+  }
+}
