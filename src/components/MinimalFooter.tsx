@@ -21,16 +21,15 @@ export interface MinimalFooterProps {
 
 const DEFAULT_GROUPS: FooterLinkGroup[] = [
   {
-    title: 'Product',
+    title: 'Workspace',
     items: [
       { label: 'Sign In', href: '#/auth' },
       { label: 'UI Guidelines', href: '#/design-system' },
     ],
   },
   {
-    title: 'Company',
+    title: 'Policies',
     items: [
-      { label: 'Contact', href: 'mailto:hello@example.com' },
       { label: 'Privacy', href: '#/privacy' },
       { label: 'Terms', href: '#/terms' },
     ],
@@ -38,8 +37,8 @@ const DEFAULT_GROUPS: FooterLinkGroup[] = [
 ];
 
 export function MinimalFooter({
-  brandName = 'Punyalan UK Mini ERP',
-  bio = 'Minimal ERP built for daily UK operations.',
+  brandName = 'Punyalan Ltd',
+  bio = "Internal workspace for Punyalan Ltd's UK team—product catalogues, sales orders, live inventory, and approval-gated Keshu AI.",
   groups = DEFAULT_GROUPS,
   regionTag = 'UK · GBP',
   year = new Date().getFullYear(),
@@ -49,7 +48,14 @@ export function MinimalFooter({
       <div className="container">
         <div className="minimal-footer__top">
           <div className="minimal-footer__brand">
-            <BrandLogo href="#/" height={24} alt={brandName} />
+            <div className="minimal-footer__logo-wrap">
+              <BrandLogo
+                href="#/"
+                height="clamp(30px, 3.5vw, 36px)"
+                alt={brandName}
+                className="minimal-footer__logo"
+              />
+            </div>
             <p className="minimal-footer__bio">{bio}</p>
           </div>
 
@@ -72,8 +78,10 @@ export function MinimalFooter({
         </div>
 
         <div className="minimal-footer__bottom">
-          <span>© {year} {brandName}. All rights reserved.</span>
-          <span>{regionTag}</span>
+          <span>
+            © {year} {brandName}. Internal use only.
+          </span>
+          <span className="minimal-footer__region">{regionTag}</span>
         </div>
       </div>
     </footer>
